@@ -7,9 +7,9 @@ The Lean kernel checks each proof. Each main theorem uses only the axioms `prope
 `Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
 `#print axioms` for each main theorem.
 
-AI tools (Claude) wrote the proofs. An independent AI referee compared five Lean statements with the papers,
-line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, and both items of
-arXiv:2602.17719. All five passed. The other statements use the same definitions, except the Queneau files. A
+AI tools (Claude) wrote the proofs. An independent AI referee compared six Lean statements with the papers,
+line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
+arXiv:2602.17719, and Conjecture 13 of arXiv:2509.19162. All six passed. The other statements use the same definitions, except the Queneau files. A
 human did not review this work yet. If you find a problem, please open an issue.
 
 ## Results
@@ -20,6 +20,7 @@ human did not review this work yet. If you find a problem, please open an issue.
 | van Berkel and Bosma, [arXiv:2609.18522](https://arxiv.org/abs/2609.18522), Conjecture 5 for f = 1, 2 | Queneau's period formulas for bases {1, k} and {2, k} | True for all k | [queneau-periods](queneau-periods) |
 | Finch, [arXiv:2605.03691](https://arxiv.org/abs/2605.03691), Conjectures 1 to 4 | No small unimodular zerofree matrices with given α and β | 1, 2, 3 true; 4 false | [finch-2605.03691](finch-2605.03691) |
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
 
@@ -64,6 +65,20 @@ change under the equivalence (`List203.lean`).
 
 Finch also writes that the 10 × 10 case remains open. `TenByTen.lean` shows that the minimum is 2. The lower
 bound is Proposition 0 of arXiv:2605.03691, a parity argument. An explicit 10 × 10 matrix gives the upper bound.
+
+## Reversals and transposons on binary cosets
+
+Conjecture 13 of arXiv:2509.19162 is about binary words of length n with ⌊n/2⌋ zeros. The start is the sorted
+word 0…01…1. A move is a reversal of a segment, or a transposon, which cuts a segment out and puts it back at a
+different position. The conjecture has nine parts about the number of words at each distance from the start.
+
+`Conjecture13.lean` proves all nine parts for both kinds of move. The key fact is that the distance of a word is
+its number of adjacent pairs 1, 0. Thus the growth is C(m, k)² for n = 2m and C(m, k)·C(m + 1, k) for
+n = 2m + 1, and God's number is ⌊n/2⌋. The file also gives the exact mean, skewness and excess kurtosis, and the
+longest words. Part 9 shows that the normalized distance converges in distribution to the standard Gaussian.
+
+Part 4 needs a correction. The value ⌊(n+1)/4⌋ is always a mode. If n mod 4 = 2, the next value is a second
+mode. The other parts are true as stated.
 
 ## How to check the proofs
 
