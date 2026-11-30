@@ -1,0 +1,27 @@
+Output of #print axioms for each main theorem.
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-clock on a laptop, Mathlib import included.
+
+== vbb-2609.16843/Conjecture4Disproof.lean (exit 0, 35 s)
+'OMA.P_arxiv_2609_16843.conjecture4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+== vbb-2609.16843/Conjecture4Family.lean (exit 0, 20 s)
+'OMA.VBB16843Family.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+== vbb-2609.16843/Conjecture4Small.lean (exit 0, 13 s)
+'OMA.VBB16843Small.small3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.VBB16843Small.small4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.VBB16843Small.small5' depends on axioms: [propext, Classical.choice, Quot.sound]
+== queneau-periods/Base1.lean (exit 0, 17 s)
+'Queneau.queneau1' depends on axioms: [propext, Classical.choice, Quot.sound]
+== queneau-periods/Base2.lean (exit 0, 81 s)
+'Queneau.queneau2' depends on axioms: [propext, Classical.choice, Quot.sound]
+== finch-2605.03691/Conjecture1.lean (exit 0, 9 s)
+'Finch2605.conjecture1_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+== finch-2605.03691/Conjecture2.lean (exit 0, 90 s)
+'Finch2605.conjecture2_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+== finch-2605.03691/Conjecture3.lean (exit 0, 10 s)
+'Finch2605.conjecture3_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+== finch-2605.03691/Conjecture4.lean (exit 0, 6 s)
+'Finch2605.conjecture4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+== finch-2602.17719/List203.lean (exit 0, 15 s)
+'Finch2602.listComplete_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+== finch-2602.17719/TenByTen.lean (exit 0, 6 s)
+'Finch2602.tenByTen' depends on axioms: [propext, Classical.choice, Quot.sound]

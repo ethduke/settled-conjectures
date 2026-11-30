@@ -1,0 +1,87 @@
+# Settled conjectures
+
+This repository contains Lean 4 proofs for claims from recent arXiv papers. Each proof settles one claim
+completely. Some proofs show that a claim is true. Other proofs show that a claim is false.
+
+The Lean kernel checks each proof. Each main theorem uses only the axioms `propext`, `Classical.choice` and
+`Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
+`#print axioms` for each main theorem.
+
+AI tools (Claude) wrote the proofs. An independent AI referee compared five Lean statements with the papers,
+line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, and both items of
+arXiv:2602.17719. All five passed. The other statements use the same definitions, except the Queneau files. A
+human did not review this work yet. If you find a problem, please open an issue.
+
+## Results
+
+| Source | Claim | Result | Files |
+|---|---|---|---|
+| van Berkel and Bosma, [arXiv:2609.16843](https://arxiv.org/abs/2609.16843), Conjecture 4 | Shape of the 3-sumfree sequences S(1, d−1, 2d−1) | False as printed; correct values proved for all d ≥ 3 | [vbb-2609.16843](vbb-2609.16843) |
+| van Berkel and Bosma, [arXiv:2609.18522](https://arxiv.org/abs/2609.18522), Conjecture 5 for f = 1, 2 | Queneau's period formulas for bases {1, k} and {2, k} | True for all k | [queneau-periods](queneau-periods) |
+| Finch, [arXiv:2605.03691](https://arxiv.org/abs/2605.03691), Conjectures 1 to 4 | No small unimodular zerofree matrices with given α and β | 1, 2, 3 true; 4 false | [finch-2605.03691](finch-2605.03691) |
+| Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
+
+## The 3-sumfree sequences S(1, d−1, 2d−1)
+
+A greedy, strict 3-sumfree sequence starts with three numbers. Each next entry is the smallest number above the
+last entry that is not a sum of three different earlier entries. Conjecture 4 of arXiv:2609.16843 says that
+S(1, d−1, 2d−1) is ultimately periodic for every d ≥ 3. It also says that the preperiod is d + 3, the period
+is d and the modulus is 8d − 1, except for d = 3 and d = 5.
+
+The conjecture is false as printed. For d = 4 the period is 3 and the modulus is 27
+(`Conjecture4Disproof.lean`). For d ≥ 6 the preperiod is d + 3, the period is d and the modulus is 8d − 3
+(`Conjecture4Family.lean`). For d = 3, 4 and 5 the values are (5, 1, 5), (7, 3, 27) and (13, 10, 104)
+(`Conjecture4Small.lean`). Thus the periodicity part of the conjecture is true for every d ≥ 3.
+
+## Queneau's periods
+
+A 0-additive sequence with base {a, b} is the greedy, strict 2-sumfree sequence that starts with a and b. Its
+period is the smallest period of its first differences. Queneau gave formulas for this period for the bases
+{1, k} and {2, k}. Van Berkel and Bosma include these formulas in Conjecture 5 of arXiv:2609.18522. They
+checked them by computer for d ≤ 500.
+
+The files `Base1.lean` and `Base2.lean` prove both formulas for every k. Each proof gives an explicit
+description of the sequence: a finite start and a set of residues modulo a modulus that is linear in k.
+`STRUCTURE.md` lists these descriptions for the base {2, k}. Conjecture 5 for f ≥ 3 is still open.
+
+## Unimodular zerofree matrices
+
+An integer matrix M is unimodular if its determinant is 1 or −1. M is zerofree if M and M⁻¹ have no zero entry.
+Let α and β be the largest absolute entries of M and M⁻¹. Finch states four conjectures about small values of
+α and β in arXiv:2605.03691.
+
+Conjectures 1, 2 and 3 are true. A finite search with a symmetry reduction proves Conjectures 1 and 2. A short
+argument modulo 3 proves Conjecture 3. Conjecture 4 is false: a 6 × 6 unimodular zerofree matrix with
+α = β = 3 exists. `Conjecture4.lean` contains this matrix and its inverse.
+
+## Minimal 6 × 6 and 10 × 10 matrices
+
+In arXiv:2602.17719, a unimodular zerofree matrix is minimal if the largest absolute entry of (M M⁻¹) is as
+small as possible. Finch lists 203 classes of minimal 6 × 6 matrices and conjectures that the list is complete.
+The list is not complete. The matrix C + 2I is a 204th class, where C is the conference matrix of order 6. This
+matrix has 6 entries of absolute value 2. Each listed class has 9 or more such entries, and this number does not
+change under the equivalence (`List203.lean`).
+
+Finch also writes that the 10 × 10 case remains open. `TenByTen.lean` shows that the minimum is 2. The lower
+bound is Proposition 0 of arXiv:2605.03691, a parity argument. An explicit 10 × 10 matrix gives the upper bound.
+
+## How to check the proofs
+
+Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. Each file is standalone and
+imports only Mathlib. Run each file in a Lake project that uses this Mathlib version, for example:
+
+```bash
+lake env lean finch-2605.03691/Conjecture4.lean
+```
+
+Each file takes between 10 seconds and 3 minutes on a laptop.
+
+## Notes
+
+The modulus 8d − 1 in Conjecture 4 of arXiv:2609.16843 is possibly a misprint for 8d − 3. The counterexample for
+d = 4 does not use the modulus, because the period is also wrong there. The 10 × 10 result answers a remark in
+the paper, not a numbered conjecture.
+
+## License
+
+The code uses the MIT license (see `LICENSE`). The text uses the CC BY 4.0 license.
