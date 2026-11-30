@@ -7,9 +7,10 @@ The Lean kernel checks each proof. Each main theorem uses only the axioms `prope
 `Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
 `#print axioms` for each main theorem.
 
-AI tools (Claude) wrote the proofs. An independent AI referee compared seven Lean statements with their
+AI tools (Claude) wrote the proofs. An independent AI referee compared ten Lean statements with their
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
-arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162 and Conjecture 2 of OEIS A322069. All seven passed. The
+arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13 and 27 of arXiv:2603.22195 and
+Conjecture 2 of OEIS A322069. All ten passed. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -22,6 +23,7 @@ you find a problem, please open an issue.
 | Finch, [arXiv:2605.03691](https://arxiv.org/abs/2605.03691), Conjectures 1 to 4 | No small unimodular zerofree matrices with given α and β | 1, 2, 3 true; 4 false | [finch-2605.03691](finch-2605.03691) |
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
@@ -82,6 +84,29 @@ longest words. Part 9 shows that the normalized distance converges in distributi
 Part 4 needs a correction. The value ⌊(n+1)/4⌋ is always a mode. If n mod 4 = 2, the next value is a second
 mode. The other parts are true as stated.
 
+## Consecutive cycles in CayleyPy-4
+
+arXiv:2603.22195 states many conjectures about graphs that consecutive k-cycles generate on S_n and on its
+cosets. Three of these conjectures are false as printed.
+
+Conjecture 12 is about the Cayley graph of S_n with the consecutive k-cycles and their inverses. Item 4 says that
+the last layer contains the reversal R or a permutation R' = R ∘ (i, i+1). Item 5 says that the choice between R
+and R' has period k − 1. For k = 3 the two items cannot both be true. All 3-cycles are even, thus the graph
+contains only even permutations. R is even exactly when n mod 4 is 0 or 1, and R' has the opposite sign. Thus the
+period is 4, not 2 (`Conjecture12.lean`). This is a real error. The intended period is possibly 2(k − 1).
+
+Conjecture 13 gives a formula for the diameter of the binary coset graph without inverses. The paper says that
+the formula is correct for all values of k when n is sufficiently large. For k = 2 the formula gives
+⌊n/2⌋·⌈n/2⌉ + 1 for every n. The true diameter is ⌊n/2⌋·⌈n/2⌉, because each word is at most its number of
+inversions away from the start word (`Conjecture13.lean`). The paper gives this k = 2 value in the same
+subsection, thus the error is only in the boundary case k = 2.
+
+Conjecture 27 gives the eccentricity of the word 0101… in the coset graphs of wrapped cycles. Clause (b) says
+that for k = 3 the graphs with and without inverses have the same eccentricity from n = 9. At n = 9 the graph
+without inverses has eccentricity 5, but the formula gives 4. Clause (d) is for k = 4 from n = 7. At n = 8 the
+formula gives 1, but the true eccentricity is 3 (`Conjecture27.lean`). These failures are probably misprints in
+the start values. In our computations the two clauses are correct for 10 ≤ n ≤ 24 and 12 ≤ n ≤ 24.
+
 ## Circles with reciprocal products
 
 Conjecture 2 in OEIS A322069 is by Z.-W. Sun. It says that for every n > 6 there is a circular arrangement of
@@ -104,13 +129,14 @@ imports only Mathlib. Run each file in a Lake project that uses this Mathlib ver
 lake env lean finch-2605.03691/Conjecture4.lean
 ```
 
-Each file takes between 10 seconds and 3 minutes on a laptop.
+Each file takes between 5 seconds and 3 minutes on a laptop.
 
 ## Notes
 
 The modulus 8d − 1 in Conjecture 4 of arXiv:2609.16843 is possibly a misprint for 8d − 3. The counterexample for
 d = 4 does not use the modulus, because the period is also wrong there. The 10 × 10 result answers a remark in
-the paper, not a numbered conjecture.
+the paper, not a numbered conjecture. In a table of arXiv:2603.22195, the value for k = 3 and n = 9 with
+inverses is 5, but the true value is 4.
 
 ## License
 

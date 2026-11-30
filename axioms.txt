@@ -44,3 +44,16 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 
 == sun-oeis-a322069/Conjecture2.lean (exit 0, 15 s)
 'A322069.conjecture2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2603.22195/Conjecture12.lean (exit 0, 7 s)
+'CayleyPy4Conj12.conjecture12_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy4Conj12.conjecture12_false'' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2603.22195/Conjecture13.lean (exit 0, 7 s)
+'CayleyPy4Conj13.conjecture13_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2603.22195/Conjecture27.lean (exit 0, 27 s)
+'CayleyPy4Conj27.clauseB_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy4Conj27.clauseD_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy4Conj27.clauseDNotInv_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy4Conj27.conjecture27_false' depends on axioms: [propext, Classical.choice, Quot.sound]
