@@ -41,3 +41,6 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'CayleyPyConj13.part8_kurtosis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPyConj13.part9_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPyConj13.part9_tendstoInDistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== sun-oeis-a322069/Conjecture2.lean (exit 0, 15 s)
+'A322069.conjecture2' depends on axioms: [propext, Classical.choice, Quot.sound]

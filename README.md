@@ -1,16 +1,17 @@
 # Settled conjectures
 
-This repository contains Lean 4 proofs for claims from recent arXiv papers. Each proof settles one claim
-completely. Some proofs show that a claim is true. Other proofs show that a claim is false.
+This repository contains Lean 4 proofs for claims from recent arXiv papers and from the OEIS. Each proof settles
+one claim completely. Some proofs show that a claim is true. Other proofs show that a claim is false.
 
 The Lean kernel checks each proof. Each main theorem uses only the axioms `propext`, `Classical.choice` and
 `Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
 `#print axioms` for each main theorem.
 
-AI tools (Claude) wrote the proofs. An independent AI referee compared six Lean statements with the papers,
-line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
-arXiv:2602.17719, and Conjecture 13 of arXiv:2509.19162. All six passed. The other statements use the same definitions, except the Queneau files. A
-human did not review this work yet. If you find a problem, please open an issue.
+AI tools (Claude) wrote the proofs. An independent AI referee compared seven Lean statements with their
+sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
+arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162 and Conjecture 2 of OEIS A322069. All seven passed. The
+other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
+you find a problem, please open an issue.
 
 ## Results
 
@@ -21,6 +22,7 @@ human did not review this work yet. If you find a problem, please open an issue.
 | Finch, [arXiv:2605.03691](https://arxiv.org/abs/2605.03691), Conjectures 1 to 4 | No small unimodular zerofree matrices with given α and β | 1, 2, 3 true; 4 false | [finch-2605.03691](finch-2605.03691) |
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
 
@@ -79,6 +81,19 @@ longest words. Part 9 shows that the normalized distance converges in distributi
 
 Part 4 needs a correction. The value ⌊(n+1)/4⌋ is always a mode. If n mod 4 = 2, the next value is a second
 mode. The other parts are true as stated.
+
+## Circles with reciprocal products
+
+Conjecture 2 in OEIS A322069 is by Z.-W. Sun. It says that for every n > 6 there is a circular arrangement of
+1, …, n, different from 1, 2, …, n, such that the sum of 1/(ab) over all adjacent pairs a, b is 1. Sun checked
+it for n ≤ 11. G.-N. Han proved Conjecture 1 of the same entry, which is the version for a line
+([arXiv:1910.02662](https://arxiv.org/abs/1910.02662)).
+
+`Conjecture2.lean` proves Conjecture 2 for every n > 6. For n = 7 to 11 the file gives explicit circles. For
+n ≥ 12 the file uses the circle 1, 2, D, 5, 8, 3, 12, 6, E, 4. Here D contains the odd numbers from the largest odd
+number up to n down to 7, and the number 4j is between 2j + 1 and 2j − 1 when 4j ≤ n. E is 10, 14, 18, … up to
+the largest such number that is not more than n. The key fact is 1/(am) + 1/(mb) = 1/(ab) for m = a + b. With
+this fact, the sum telescopes to 1.
 
 ## How to check the proofs
 
