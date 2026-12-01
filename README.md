@@ -7,10 +7,10 @@ The Lean kernel checks each proof. Each main theorem uses only the axioms `prope
 `Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
 `#print axioms` for each main theorem.
 
-AI tools (Claude) wrote the proofs. An independent AI referee compared ten Lean statements with their
+AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Lean statements with their
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
-arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13 and 27 of arXiv:2603.22195 and
-Conjecture 2 of OEIS A322069. All ten passed. The
+arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
+Conjecture 2 of OEIS A322069. All eleven passed. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -24,6 +24,7 @@ you find a problem, please open an issue.
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
+| Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
@@ -87,7 +88,7 @@ mode. The other parts are true as stated.
 ## Consecutive cycles in CayleyPy-4
 
 arXiv:2603.22195 states many conjectures about graphs that consecutive k-cycles generate on S_n and on its
-cosets. Three of these conjectures are false as printed.
+cosets. Three of these conjectures are false as printed. Conjecture 17 is true.
 
 Conjecture 12 is about the Cayley graph of S_n with the consecutive k-cycles and their inverses. Item 4 says that
 the last layer contains the reversal R or a permutation R' = R ∘ (i, i+1). Item 5 says that the choice between R
@@ -106,6 +107,32 @@ that for k = 3 the graphs with and without inverses have the same eccentricity f
 without inverses has eccentricity 5, but the formula gives 4. Clause (d) is for k = 4 from n = 7. At n = 8 the
 formula gives 1, but the true eccentricity is 3 (`Conjecture27.lean`). These failures are probably misprints in
 the start values. In our computations the two clauses are correct for 10 ≤ n ≤ 24 and 12 ≤ n ≤ 24.
+
+## Conjecture 17 of CayleyPy-4
+
+Conjecture 17 of arXiv:2603.22195 is about words that contain the letters 0, 1, …, n − D − 1 once each and D
+copies of one larger letter. A move rotates three adjacent letters to the left or to the right. The conjecture
+gives the largest distance from the sorted word for D = 4 and for D = 3. For D = 4 the value is (n² − n − 12)/4
+or (n² − n − 10)/4, and for D = 3 it is (n² − n − 4)/4 or (n² − n − 6)/4, as n mod 4 is 0, 1 or 2, 3.
+
+`Conjecture17.lean` proves the conjecture. It also proves a more general result: for every D ≥ 2 and n ≥ D,
+the largest distance is ⌈M/2⌉, where M = C(n, 2) − C(D, 2) is the largest number of inversions. The lower
+bound is true because one move changes the number of inversions by at most 2. For the upper bound, the proof
+moves the letters 0, 1, 2, … to the front, two places per move. When a letter must also move one single place,
+the same move shifts the next letter one place to the left. The proof counts the moves in blocks of four
+letters. For each block the budget is an even number, and the proof saves the one move that the block needs.
+
+Notes on the statement. The paper gives the D = 3 formulas from n = 2, but there the formula gives −1 and no
+such word exists, so the file states them from n = 3. The distance is measured from the sorted start word, as in
+the breadth-first search of CayleyPy. For D = 2 the file gives ⌊n(n − 1)/4⌋. The words with D = 2 correspond to
+the alternating group A_n, thus this value is the diameter in the k = 3 Cayley theorem of the paper; the file
+does not formalize this correspondence. The CayleyPy authors already mark this value as proved
+([arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4).
+
+Related work. Heath and Vergara use the same insertion method for short block-moves, which also allow adjacent
+swaps ([Algorithmica 28 (2000)](https://doi.org/10.1007/s004530010041)). The project
+[trureturing](https://github.com/the-omega-institute/trureturing/blob/main/D5/S3/Combinatorics/ShrunkenGrassmannianThreeCycleDiameter.lean)
+proves the k = 3 clause of Conjecture 16 of the same paper, for binary words.
 
 ## Circles with reciprocal products
 
