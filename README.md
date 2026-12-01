@@ -1,7 +1,8 @@
 # Settled conjectures
 
 This repository contains Lean 4 proofs for claims from recent arXiv papers and from the OEIS. Each proof settles
-one claim completely. Some proofs show that a claim is true. Other proofs show that a claim is false.
+one claim completely. Some proofs show that a claim is true. Other proofs show that a claim is false. One file also
+proves a new, more general theorem (see Words with repeated letters).
 
 The Lean kernel checks each proof. Each main theorem uses only the axioms `propext`, `Classical.choice` and
 `Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
@@ -10,7 +11,8 @@ The Lean kernel checks each proof. Each main theorem uses only the axioms `prope
 AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Lean statements with their
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
-Conjecture 2 of OEIS A322069. All eleven passed. The
+Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
+`RepeatedLetters.lean` and passed it. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -25,6 +27,7 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
+| Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
@@ -133,6 +136,46 @@ Related work. Heath and Vergara use the same insertion method for short block-mo
 swaps ([Algorithmica 28 (2000)](https://doi.org/10.1007/s004530010041)). The project
 [trureturing](https://github.com/the-omega-institute/trureturing/blob/main/D5/S3/Combinatorics/ShrunkenGrassmannianThreeCycleDiameter.lean)
 proves the k = 3 clause of Conjecture 16 of the same paper, for binary words.
+
+## Words with repeated letters
+
+This section is about a new theorem that extends Conjecture 17 of CayleyPy-4. Take a word with n letters in
+which at least one letter occurs two or more times. Let M be the number of position pairs that hold different
+letters. If letter x occurs m_x times, then M = C(n, 2) − Σ C(m_x, 2), and M is the largest possible number of
+inversions. A move rotates three adjacent letters to the left or to the right.
+
+`RepeatedLetters.lean` proves that the largest distance from the sorted word to a rearrangement of the word is
+⌈M/2⌉ (theorem `ecc_eq`). The lower bound is true because one move changes the number of inversions by at most 2.
+For the upper bound (theorem `upperBoundAll`), the proof uses a fixed rule. While the largest letter occurs only
+once, the rule moves it to the right end. After that, the rule moves the leftmost smallest letter to the front.
+A letter moves two places per move. When a letter must move an odd distance, one move moves it one place and
+swaps two other adjacent letters, and the proof selects this pair. Sometimes a step costs one move more than the
+budget gives. Then the swap puts the remaining word into a class where ⌈M/2⌉ − 1 moves are sufficient. These
+classes use the smallest letter that has an odd number of larger letters. One induction on the length proves both
+bounds together.
+
+Prior work. Some special cases have proofs already. `Conjecture17.lean` above covers words where only one letter
+repeats and all other letters occur once. This includes the alternating group A_n, where one letter occurs two
+times. The project
+[trureturing](https://github.com/the-omega-institute/trureturing/blob/main/D5/S3/Combinatorics/ShrunkenGrassmannianThreeCycleDiameter.lean)
+proves the case of binary words (the k = 3 clause of Conjecture 16 of arXiv:2603.22195). For permutations,
+when adjacent swaps are also moves (short block-moves), Heath and Vergara prove that the largest distance is
+⌈C(n, 2)/2⌉ ([Vergara, thesis, 1997, Theorem 6.17](https://vtechworks.lib.vt.edu/items/d72c5306-af41-4e38-af98-fcf5d0dfd52d);
+[Algorithmica 28 (2000)](https://doi.org/10.1007/s004530010041)). Their proof uses the same lower bound and a
+similar insertion method, but with adjacent swaps the parity problem does not occur. Thus the new part of this
+theorem is the types with at least three different letters where two or more letters repeat, or where one
+letter repeats at least three times and is neither the smallest nor the largest letter (for example
+0 1 1 1 2). The other types follow from the earlier results, for some types with the symmetry that reverses
+the word and the order of the letters. We did not find the new part in the literature, in the CayleyPy
+papers and the papers that cite them, in the OEIS, or in public solver repositories. We could not read
+two possibly related sources: a 1998 paper by Heath and Vergara in
+[Discrete Applied Mathematics 88](https://www.sciencedirect.com/science/article/pii/S0166218X98000729) (access
+refused), and the paper On sorting by 3-bounded transpositions
+([link](https://publications.iitm.ac.in/pdf/publisher-pdf-fulltext-on-sorting-by-3-bounded-transpositions-2);
+the server did not answer).
+
+Notes on the statement. The file measures the distance from the sorted word, as the breadth-first search of
+CayleyPy does. The file does not give the distance between two arbitrary words.
 
 ## Circles with reciprocal products
 
