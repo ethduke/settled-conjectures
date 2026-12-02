@@ -1,8 +1,8 @@
 # Settled conjectures
 
 This repository contains Lean 4 proofs for claims from recent arXiv papers and from the OEIS. Each proof settles
-one claim completely. Some proofs show that a claim is true. Other proofs show that a claim is false. One file also
-proves a new, more general theorem (see Words with repeated letters).
+one claim completely. Some proofs show that a claim is true. Other proofs show that a claim is false. Two files also
+prove new results that the papers do not state (see Words with repeated letters and 3-cycles without inverses).
 
 The Lean kernel checks each proof. Each main theorem uses only the axioms `propext`, `Classical.choice` and
 `Quot.sound`. No proof uses `sorry` or `native_decide`. The file `axioms.txt` shows the output of
@@ -12,7 +12,7 @@ AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Le
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
-`RepeatedLetters.lean` and passed it. The
+`RepeatedLetters.lean` and the formula in `CosetWithoutInverses.lean`, and passed both. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -28,6 +28,7 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
+| Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), table of God's numbers without inverses, k = 3 | God's numbers of the 3-cycle coset graph without inverses, with D equal letters at the end | New formula, proved: ⌊n²/4⌋ − ⌊D²/4⌋ + 1 for 2 ≤ D ≤ n − 1 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
@@ -176,6 +177,29 @@ the server did not answer).
 
 Notes on the statement. The file measures the distance from the sorted word, as the breadth-first search of
 CayleyPy does. The file does not give the distance between two arbitrary words.
+
+## 3-cycles without inverses
+
+A table of arXiv:2603.22195 (section Not inverse closed case) gives God's numbers for words that contain the
+letters 0, 1, …, n − D − 1 once each and D copies of the letter n − D. A move rotates three adjacent letters
+in one direction only, as the CayleyPy generators (i, i+1, i+2) without inverses do. God's number is the largest
+distance from the start word 0 1 … (n − D − 1) followed by the D equal letters. The paper prints the values for
+n ≤ 14 and does not give a formula.
+
+`CosetWithoutInverses.lean` proves that for 2 ≤ D ≤ n − 1 God's number is ⌊n²/4⌋ − ⌊D²/4⌋ + 1 (theorem
+`godNumber_eq`). An independent referee computed all 48 printed values for k = 3 and D ≥ 2 again, and all agree.
+The lower bound uses a potential: for each letter x, let r_x be the number of larger letters before x. The sum of
+⌈r_x/2⌉, plus 1 when the number of inversions is odd, decreases by at most 1 in each move. Three explicit words
+reach the bound. For the upper bound, the proof moves the smallest letter to the front. A letter moves two places
+per move; an odd distance costs one extra move, and this move also swaps two other adjacent letters, which the
+proof selects. When a step costs more than the budget gives, the selected swap makes the next step or the step
+after it save the move again. One induction on the length proves the bound.
+
+Scope and prior work. For D = 1 (the column without equal letters) the value is ⌊n²/4⌋, one less than the formula.
+For D = 2 the graph is isomorphic to the Cayley graph of A_n with the same generators, so that column is also
+⌊n²/4⌋. [arXiv:2509.19162](https://arxiv.org/abs/2509.19162) (Table 4) gives this value as a conjecture, and the
+repository [cayley-adj3](https://github.com/logical-intelligence/cayley-adj3) proves it in Lean. Thus the new part
+is 3 ≤ D ≤ n − 1. The file proves all cases 2 ≤ D ≤ n − 1 with the standard axioms only.
 
 ## Circles with reciprocal products
 

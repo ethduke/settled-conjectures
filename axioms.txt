@@ -66,3 +66,8 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 == cayleypy-2603.22195/RepeatedLetters.lean (exit 0, 31 s)
 'CayleyPy4Multiset.ecc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy4Multiset.upperBoundAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2603.22195/CosetWithoutInverses.lean (exit 0, 36 s)
+'DirCoset.godNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirCoset.godNumber_eq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirCoset.godNumber_self' depends on axioms: [propext, Classical.choice, Quot.sound]
