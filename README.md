@@ -12,7 +12,8 @@ AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Le
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
-`RepeatedLetters.lean` and the formula in `CosetWithoutInverses.lean`, and passed both. The
+`RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean` and Conjecture 24 in `Conjecture24.lean`, and
+passed all three. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -29,6 +30,7 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), table of God's numbers without inverses, k = 3 | God's numbers of the 3-cycle coset graph without inverses, with D equal letters at the end | New formula, proved: ⌊n²/4⌋ − ⌊D²/4⌋ + 1 for 2 ≤ D ≤ n − 1 | [cayleypy-2603.22195](cayleypy-2603.22195) |
+| Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 24 | Diameter of the coset graph of binary words that wrapped 3-cycles with inverses generate | True; proved for all n ≥ 4 and 0 ≤ l ≤ n | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
@@ -200,6 +202,31 @@ For D = 2 the graph is isomorphic to the Cayley graph of A_n with the same gener
 ⌊n²/4⌋. [arXiv:2509.19162](https://arxiv.org/abs/2509.19162) (Table 4) gives this value as a conjecture, and the
 repository [cayley-adj3](https://github.com/logical-intelligence/cayley-adj3) proves it in Lean. Thus the new part
 is 3 ≤ D ≤ n − 1. The file proves all cases 2 ≤ D ≤ n − 1 with the standard axioms only.
+
+## Conjecture 24 of CayleyPy-4
+
+Conjecture 24 of arXiv:2603.22195 is about binary words on a circle. A word has l zeros and n − l ones. A move
+rotates the three letters at the positions i, i + 1 and i + 2 (mod n) to the left or to the right. These moves are
+the CayleyPy generators `wrapped_k_cycles(n, 3)` with their inverses. The conjecture gives the diameter
+⌈l(n − l)/4⌉ + [n ≡ 0 mod 4 and l ≡ 2 mod 4].
+
+`Conjecture24.lean` proves this value for every n ≥ 4 and every l from 0 to n. Theorem `conjecture24` gives the
+largest distance from the start word 0^l 1^(n−l). This is the value that CayleyPy calculates. Theorem `diam_eq`
+gives the same value for the largest distance between two words.
+
+On binary words, a move swaps two different letters at distance 1 or 2 on the circle. The lower bound counts the
+zeros in each half of the circle. In one move, the sum of the differences from the start word changes by at most 4.
+The start word turned by half a turn has a sum of l(n − l) or more. When n ≡ 0 mod 4 and l ≡ 2 mod 4, the same sum
+over the halves that start at an even position changes by at most 2 in one move. This gives the extra 1. For the
+upper bound, the proof finds an arc of the circle on which the two words have the same number of zeros. Then the
+proof sorts the arc and the remaining part of the circle as two lines. On a line, two arrangements with a zeros and
+b ones are at most ⌈ab/2⌉ swaps apart. A short calculation shows that a good arc always exists.
+
+Scope and prior work. The k = 3 part of Conjecture 26 of the same paper is the case l = ⌊n/2⌋: its formulas agree
+with the value above for each residue of n mod 8. Thus this part also follows for n ≥ 4, but the Lean file does not
+state it separately. Conjecture 26 also has a k = 4 part, which this file does not prove. The bound for lines
+(`lin_all`) uses the same method as the upper bound in the Lean proof of the k = 3 part of Conjecture 16 (the
+version without wrapped cycles) in [trureturing PR 10248](https://github.com/the-omega-institute/trureturing/pull/10248).
 
 ## Circles with reciprocal products
 
