@@ -13,7 +13,8 @@ sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of 
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
 `RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
-diameter in `DirectedThreeCycles01i.lean` and the refutation in `Conjecture26.lean`, and passed all five. The
+diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
+`DirectedBinaryThreeCycles.lean`, and passed all six. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -27,6 +28,7 @@ you find a problem, please open an issue.
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i) | Diameter of the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses | True; proved for all n ≥ 3; corrects an earlier formula for n ≡ 3 mod 4 | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 5, row (i,i+1,i+2), Bin | God's number of the directed 3-cycle graph on binary words with ⌊n/2⌋ zeros | True; exact value for every n ≥ 3, with the correction I given explicitly | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -128,6 +130,32 @@ Lipman ([Networks 35 (2000) 139–144](https://doi.org/10.1002/%28SICI%291097-00
 who study an orientation of the alternating group graph. We found no complete proof of this diameter in other
 sources. The inverse-closed row (01i)I, with diameter ⌊3(n − 2)/2⌋, is the alternating group graph of Jwo,
 Lakshmivarahan and Dhall ([Networks 23 (1993) 315–326](https://doi.org/10.1002/net.3230230414)).
+
+## Directed 3-cycles on binary words
+
+Table 5 of arXiv:2509.19162 lists the Schreier graph of binary words with ⌊n/2⌋ zeros, where the generators are
+the CayleyPy cycles (i, i+1, i+2) without inverses. Each move rotates three adjacent letters one place to the left.
+The start word is 0…01…1. The table gives God's number n²/8 + I(%4) and marks it as a conjecture. The legend says
+that I is "some quasi-polynomial typically of zero degree". The same graph, with l zeros and m ones, is the k = 3
+case of Conjecture 13 and the k = 3 clause of Conjecture 15 of arXiv:2603.22195.
+
+`DirectedBinaryThreeCycles.lean` proves the exact distance from the start word 0^l 1^m to every word (theorem
+`dist_eq`). Let D_j be the position of the j-th zero minus j. The distance is the sum of ⌈D_j/2⌉, plus 1 when D_0
+is odd and (l = 1 or D_1 is even). The only exception is l = m = 1, where the word 10 cannot be reached. The file
+also proves that the largest distance from the start word is l⌈m/2⌉ + [m even] for l ≥ 2 (`ecc_eq`). For
+l = ⌊n/2⌋ and every n ≥ 3, God's number is (n² + 8)/8, (n − 1)(n + 3)/8, n(n + 2)/8 and (n² + 7)/8 for
+n ≡ 0, 1, 2, 3 (mod 4) (`godNumber_eq`, `eight_mul_godNumber`). Thus the table value n²/8 + I(%4) is correct, with
+I(n) = 1, (2n − 3)/8, n/4 and 7/8. This I has degree one for n ≡ 1, 2 (mod 4).
+
+The k = 3 case of Conjecture 13 of arXiv:2603.22195 is true for all n ≥ 3 (`conj13_k3`; the paper says from
+n = 4). The k = 3 clause of its Conjecture 15 is true for l ≥ 3, n ≥ l + 1, and for l = 2 (`conj15_k3`,
+`conj15_k3_two`). Both conjectures are false as wholes: Conjecture 13 at k = 2 (`Conjecture13.lean`) and
+Conjecture 15 at k = 5 ([trureturing](https://github.com/the-omega-institute/trureturing)). Here the diameter is
+the largest distance from the start word, as CayleyPy calculates it and as the generating function of the paper
+shows. The largest distance between two words can be larger (10 against 9 at n = 8 and l = 4, by breadth-first
+search). The file also proves the same results for the distance to the start word (`distTo_eq`, `eccTo_eq`).
+The inverse-closed version of this graph is the k = 3 part of Conjecture 16, which trureturing proves
+([PR 10248](https://github.com/the-omega-institute/trureturing/pull/10248)).
 
 ## Consecutive cycles in CayleyPy-4
 

@@ -86,3 +86,13 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'CayleyPy4Conj26.conjecture26_k4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy4Conj26.conjecture26_k4_false_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy4Conj26.ecc4_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2509.19162/DirectedBinaryThreeCycles.lean (exit 0, 39 s)
+'DirectedBinaryThreeCycles.dist_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.ecc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.godNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.eight_mul_godNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.conj13_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.conj15_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.conj15_k3_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedBinaryThreeCycles.eccTo_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
