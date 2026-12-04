@@ -103,3 +103,10 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'CayleyPy01iMode.growth_29_28' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy01iMode.growth_29_29' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy01iMode.growth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2509.19162/AllThreeCyclesMode.lean (exit 0, 72 s)
+'CayleyPy3Cyc.both_readings_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy3Cyc.printed_fails_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy3Cyc.swapped_fails_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy3Cyc.dist_eq_cOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy3Cyc.diam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

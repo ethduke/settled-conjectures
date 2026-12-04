@@ -14,7 +14,8 @@ arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
 `RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
 diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
-`DirectedBinaryThreeCycles.lean` and the mode in `DirectedThreeCycles01iMode.lean`, and passed all seven. The
+`DirectedBinaryThreeCycles.lean`, the mode in `DirectedThreeCycles01iMode.lean` and the mode in
+`AllThreeCyclesMode.lean`, and passed all eight. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -30,6 +31,7 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i) | Diameter of the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses | True; proved for all n ≥ 3; corrects an earlier formula for n ≡ 3 mod 4 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i), Mode column | Most frequent distance from the identity in the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses, is n − 1 | False for n = 29: distance 29 occurs more often than distance 28 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 5, row (i,i+1,i+2), Bin | God's number of the directed 3-cycle graph on binary words with ⌊n/2⌋ zeros | True; exact value for every n ≥ 3, with the correction I given explicitly | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row 3-cyc, Mode column | Most frequent distance from the identity in the Cayley graph of A_n with all 3-cycles is D − 0\|1, D = ⌊n/2⌋ | False in both orders of 0\|1: as printed (0 for even n) at n = 4; in the swapped order (0 for odd n), which fits the paper's data, at n = 27 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -175,6 +177,43 @@ shows. The largest distance between two words can be larger (10 against 9 at n =
 search). The file also proves the same results for the distance to the start word (`distTo_eq`, `eccTo_eq`).
 The inverse-closed version of this graph is the k = 3 part of Conjecture 16, which trureturing proves
 ([PR 10248](https://github.com/the-omega-institute/trureturing/pull/10248)).
+
+## All 3-cycles
+
+Table 4 of arXiv:2509.19162 lists the Cayley graph of the alternating group A_n with all 3-cycles as
+generators (the CayleyPy function `three_cycles`, which contains both orientations of each 3-cycle). The
+Diameter column gives D = ⌊n/2⌋. The Mode column gives D − 0|1 and marks it as a conjecture of the CayleyPy
+project. By the legend of the table, a|b means a for even n and b for odd n. Read this way, the most frequent
+distance from the identity is D for even n and D − 1 for odd n.
+
+The distance of an even permutation σ from the identity is (n − c)/2, where c is the number of cycles of odd
+length of σ, fixed points included. This is a classical result of Herzog and Reid
+([J. Austral. Math. Soc. Ser. A 22 (1976) 321–331](https://doi.org/10.1017/S1446788700014774)); see also
+Proposition 3.1 of Mühle and Nadeau ([Algebraic Combinatorics 2 (2019) 1285–1310](https://doi.org/10.5802/alco.83)).
+`AllThreeCyclesMode.lean` proves it again (theorem `dist_eq_cOdd`), and proves the diameter ⌊n/2⌋ for n ≥ 3
+(theorem `diam_eq`). Each layer is then a sum over cycle types (theorem `growth_eq_layer`), which the Lean
+kernel evaluates (`decide +kernel`).
+
+As printed, the entry is false. A_4 has 1, 8 and 3 vertices at distances 0, 1 and 2 (theorem `growth_4`), so
+the most frequent distance is 1, not D = 2 (theorem `printed_fails_4`). A separate computation (not in Lean)
+shows that the printed order fails at every n from 3 to 26, which includes all the data of the paper
+(n ≤ 15). The swapped order (D − 1 for even n, D for odd n) fits every n from 3 to 26. The Mean entry
+≈ D − 0.5|1 of the same row also fits only in the swapped order, and the row LX-Glushkov also puts odd n
+first. So the row probably means the swapped order. The swapped order is false too. In A_27, the number of
+vertices at distance 12 is 2467655415831905227698575625 (theorem `growth_27_12`), and the number at distance
+13 = D is 2410306187667294268195593750 (theorem `growth_27_13`), which is smaller (theorem
+`swapped_fails_27`). Theorem `both_readings_refuted` states both results.
+
+The Lean file proves the failures only for n = 4 and n = 27. It does not prove that the entry fails for all
+large n. A separate computation (not in Lean) gives the most frequent distance for every n ≤ 600. For odd n it
+is D up to n = 25 and D − 1 from n = 27 to 599. For even n it is D − 1 from n = 4 to 236 and D − 2 from
+n = 238 to 600. So even the weaker claim "D or D − 1" fails at n = 238; the Lean file does not prove this. We
+found no earlier statement that this entry fails, and no table of these layer sizes in the OEIS.
+
+The cycle data, the move table of the 3-cycles (0 1 x) and the count of permutations by cycle type are copied
+with their proofs from `DirectedThreeCycles01i.lean` and `DirectedThreeCycles01iMode.lean` in this folder
+(about 1,700 of the 2,351 lines). The new parts are the distance for all 3-cycles, the layer sum, the diameter
+and the two refutations.
 
 ## Consecutive cycles in CayleyPy-4
 
