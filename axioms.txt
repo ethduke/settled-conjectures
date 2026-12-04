@@ -96,3 +96,10 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'DirectedBinaryThreeCycles.conj15_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedBinaryThreeCycles.conj15_k3_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedBinaryThreeCycles.eccTo_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2509.19162/DirectedThreeCycles01iMode.lean (exit 0, 99 s)
+'CayleyPy01iMode.mode_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy01iMode.growth_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy01iMode.growth_29_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy01iMode.growth_29_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPy01iMode.growth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

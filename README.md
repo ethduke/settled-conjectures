@@ -14,7 +14,7 @@ arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
 `RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
 diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
-`DirectedBinaryThreeCycles.lean`, and passed all six. The
+`DirectedBinaryThreeCycles.lean` and the mode in `DirectedThreeCycles01iMode.lean`, and passed all seven. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -28,6 +28,7 @@ you find a problem, please open an issue.
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i) | Diameter of the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses | True; proved for all n ≥ 3; corrects an earlier formula for n ≡ 3 mod 4 | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i), Mode column | Most frequent distance from the identity in the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses, is n − 1 | False for n = 29: distance 29 occurs more often than distance 28 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 5, row (i,i+1,i+2), Bin | God's number of the directed 3-cycle graph on binary words with ⌊n/2⌋ zeros | True; exact value for every n ≥ 3, with the correction I given explicitly | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -130,6 +131,24 @@ Lipman ([Networks 35 (2000) 139–144](https://doi.org/10.1002/%28SICI%291097-00
 who study an orientation of the alternating group graph. We found no complete proof of this diameter in other
 sources. The inverse-closed row (01i)I, with diameter ⌊3(n − 2)/2⌋, is the alternating group graph of Jwo,
 Lakshmivarahan and Dhall ([Networks 23 (1993) 315–326](https://doi.org/10.1002/net.3230230414)).
+
+### Mode column
+
+Table 4 also gives the mode of the growth of this digraph, that is the most frequent distance from the
+identity, as n − 1. It marks this value as a conjecture of the CayleyPy project. The paper fits such values
+on its data for small n (Cayley graphs up to n = 15). It gives them as conjectures for large n.
+`DirectedThreeCycles01iMode.lean` shows that the value is not correct for n = 29. In A_29, the number of
+vertices at distance 28 = n − 1 from the identity is 1178261929523287556251595867655 (theorem
+`growth_29_28`). The number at distance 29 is 1179481813650500948509671836100 (theorem `growth_29_29`), which
+is larger (theorem `growth_lt`). Theorem `mode_refuted` states that distance n − 1 is not a most frequent
+distance for n = 29. The proof uses the exact distance formula `dist_eq_F` of `DirectedThreeCycles01i.lean`
+and counts the permutations with given cycle data. Theorem `growth_eq` gives each layer size as a computable
+sum for every n ≥ 2. The Lean kernel evaluates the two sums for n = 29 (`decide +kernel`).
+
+A separate computation (not in Lean) gives more data. The mode is n − 1 for 5 ≤ n ≤ 28, which agrees with the
+data of the paper. The mode is n for 29 ≤ n ≤ 40. The Lean file proves the failure only for n = 29. It does not
+prove that n − 1 is not the mode for all large n. We found no earlier statement that this value fails, and no
+table of layer sizes for this digraph.
 
 ## Directed 3-cycles on binary words
 
