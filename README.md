@@ -12,8 +12,8 @@ AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Le
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
-`RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean` and the
-diameter in `DirectedThreeCycles01i.lean`, and passed all four. The
+`RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
+diameter in `DirectedThreeCycles01i.lean` and the refutation in `Conjecture26.lean`, and passed all five. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -32,6 +32,7 @@ you find a problem, please open an issue.
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), table of God's numbers without inverses, k = 3 | God's numbers of the 3-cycle coset graph without inverses, with D equal letters at the end | New formula, proved: ⌊n²/4⌋ − ⌊D²/4⌋ + 1 for 2 ≤ D ≤ n − 1 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 24 | Diameter of the coset graph of binary words that wrapped 3-cycles with inverses generate | True; proved for all n ≥ 4 and 0 ≤ l ≤ n | [cayleypy-2603.22195](cayleypy-2603.22195) |
+| Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 26 | Diameters of the coset graphs of binary words with ⌊n/2⌋ zeros that wrapped 3-cycles and 4-cycles with inverses generate | k = 3 part true (Conjecture 24); k = 4 part false: at least 54, not 53, at n = 36 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Sun, [OEIS A322069](https://oeis.org/A322069), Conjecture 2 | A circle of 1, …, n, other than 1, 2, …, n, where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
@@ -261,9 +262,29 @@ b ones are at most ⌈ab/2⌉ swaps apart. A short calculation shows that a good
 
 Scope and prior work. The k = 3 part of Conjecture 26 of the same paper is the case l = ⌊n/2⌋: its formulas agree
 with the value above for each residue of n mod 8. Thus this part also follows for n ≥ 4, but the Lean file does not
-state it separately. Conjecture 26 also has a k = 4 part, which this file does not prove. The bound for lines
+state it separately. Conjecture 26 also has a k = 4 part, which is false (see Conjecture 26 of CayleyPy-4). The bound for lines
 (`lin_all`) uses the same method as the upper bound in the Lean proof of the k = 3 part of Conjecture 16 (the
 version without wrapped cycles) in [trureturing PR 10248](https://github.com/the-omega-institute/trureturing/pull/10248).
+
+## Conjecture 26 of CayleyPy-4
+
+Conjecture 26 of arXiv:2603.22195 gives the diameters for binary words with ⌊n/2⌋ zeros, where a move rotates k
+cyclically consecutive letters to the left or to the right. It has two parts. The part for k = 3 is the case
+l = ⌊n/2⌋ of Conjecture 24. `Conjecture24.lean` proves it for n ≥ 4, and for n = 3 the graph is a triangle with
+diameter 1. The part for k = 4 (from n = 12) gives seven formulas, one for each pair of residues of n mod 12. For
+n ≡ 0 mod 12 it gives (n² − 2n + 48)/24, which is 53 at n = 36.
+
+`Conjecture26.lean` shows that this part is false. At n = 36 the word 1¹⁸0¹⁸ needs at least 54 moves from the
+start word 0¹⁸1¹⁸, and it can be reached (theorems `lower36`, `reach36` and `conjecture26_false`). The same is
+true for the largest distance between two words (`diam4_36`). For every n = 12q with q ≥ 3, both values are at
+least 6q², but the formula gives 6q² − q + 2 (`ecc4_family`). Thus the part is also false if it is read as true
+only for large n (`conjecture26_k4_false_eventually`). The proof uses the window count of Conjecture 24. A
+rotation of 4 letters is three swaps of neighbors, so one move changes the sum by at most 6. The word 1¹⁸0¹⁸ has
+the sum 324 = 6 · 54.
+
+The table in the paper stops at n = 35, and it agrees with the formulas up to this point. An independent referee
+calculated every value up to n = 35 again. The formula for n ≡ 0 mod 12 uses only the values at n = 12 and n = 24.
+The file does not give the exact value at n = 36.
 
 ## Circles with reciprocal products
 
