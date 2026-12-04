@@ -15,7 +15,7 @@ Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also 
 `RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
 diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
 `DirectedBinaryThreeCycles.lean`, the mode in `DirectedThreeCycles01iMode.lean` and the mode in
-`AllThreeCyclesMode.lean`, and passed all eight. The
+`AllThreeCyclesMode.lean` and the growth cells in `PrefixDownCyclesGrowth.lean`, and passed all nine. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -32,6 +32,8 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i), Mode column | Most frequent distance from the identity in the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses, is n − 1 | False for n = 29: distance 29 occurs more often than distance 28 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 5, row (i,i+1,i+2), Bin | God's number of the directed 3-cycle graph on binary words with ⌊n/2⌋ zeros | True; exact value for every n ≥ 3, with the correction I given explicitly | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row 3-cyc, Mode column | Most frequent distance from the identity in the Cayley graph of A_n with all 3-cycles is D − 0\|1, D = ⌊n/2⌋ | False in both orders of 0\|1: as printed (0 for even n) at n = 4; in the swapped order (0 for odd n), which fits the paper's data, at n = 27 | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Pref.cyc, Skew and Kurt columns | For the Cayley digraph of S_n with the prefix cycles (0 1 … j−1), without inverses, the skewness of the growth tends to −1.25 and the (excess) kurtosis tends to 1.55 | Both false. For every n ≥ 7 the skewness is at most −1.268 and the kurtosis at least 1.669; the limits are about −1.272 and 1.705 | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Down.cyc, Mean column | For the Cayley digraph of S_n with the cycles (i i+1 … j), without inverses, the mean distance from the identity is ≈ 0.86n | False as a leading term. The mean is exactly n − H_n, so Mean/n → 1 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -214,6 +216,50 @@ The cycle data, the move table of the 3-cycles (0 1 x) and the count of permutat
 with their proofs from `DirectedThreeCycles01i.lean` and `DirectedThreeCycles01iMode.lean` in this folder
 (about 1,700 of the 2,351 lines). The new parts are the distance for all 3-cycles, the layer sum, the diameter
 and the two refutations.
+
+## Prefix cycles and down cycles
+
+Table 4 of arXiv:2509.19162 lists two Cayley digraphs of S_n without inverses. Pref.cyc uses the prefix cycles
+(0 1 … j−1), j = 2, …, n (the CayleyPy function `prefix_cycles`). Down.cyc uses the cycles (i i+1 … j),
+0 ≤ i < j < n (`down_cycles`). The table gives statistics of the growth, that is of the distance from the
+identity of a random permutation. It marks the following values as conjectures of the CayleyPy project:
+
+* For Pref.cyc, skewness → −1.25 and kurtosis → 1.55.
+* For Down.cyc, mean ≈ 0.86n.
+
+The paper obtains such values as fits for small n and gives them as conjectures for large n. Its kurtosis is
+the excess kurtosis (0 for a Gaussian law).
+
+A Pref.cyc generator moves the first entry to a later position: it is a top-to-random move (Aldous and
+Diaconis 1986). `PrefixDownCyclesGrowth.lean` proves the following for Pref.cyc:
+
+* The distance of w is n − ℓ(w), where ℓ(w) is the largest l such that the values n−l, …, n−1 appear in
+  increasing order (theorem `pref_dist`).
+* There are n!/(n−d)! − n!/(n−d+1)! permutations at distance d, for 1 ≤ d < n (`pref_growth`; OEIS A130477).
+* The skewness is at most −1.268 and the excess kurtosis at least 1.669 for every n ≥ 7
+  (`pref_skewness_le`, `pref_kurtosis_ge`). Hence neither tends to the printed value
+  (`pref_skewness_not_tendsto`, `pref_kurtosis_not_tendsto`).
+
+A separate computation (not in Lean) gives the limits. They are −1.2720 for the skewness and 1.7054 for the
+kurtosis, in closed form −(2e³ − 9e² + 10e)/(e(3−e))^{3/2} and (37e − 40e² + 18e³ − 3e⁴)/(e(3−e))² − 3. The
+printed values are close to the values at n = 6 (−1.2534 and 1.5436). For the skewness the difference is
+only in the second decimal. For the kurtosis it is 0.15.
+
+For Down.cyc the file proves the following:
+
+* The distance of w is n minus the number of left-to-right maxima of w (`down_dist`).
+* The layer d has c(n, n−d) elements, an unsigned Stirling number of the first kind (`down_growth`). This
+  proves the paper's "Stirling" entry.
+* The mean is exactly n − H_n (`down_mean`). So Mean/n → 1 (`down_mean_div_tendsto`), and 0.86 is not the
+  leading coefficient (`down_mean_not_tendsto`).
+
+The value 0.86 matches the slope of a straight line fitted to n ≤ 13. The true slope 1 − 1/(n+1) tends to 1.
+The record counts and their mean H_n are classical (Rényi 1962; Knuth, TAOCP Vol. 1, §1.2.10).
+
+The file also proves these entries of the two rows: the diameter n − 1 of both digraphs (`pref_diameter`,
+`down_diameter`), the mode n − 1 of Pref.cyc for n ≥ 3 (`pref_mode`), and the exact Pref.cyc mean
+n − Σ_{l=1}^{n} 1/l!, printed as n − 1.7 (`pref_mean`). We found no earlier statement that these entries
+fail.
 
 ## Consecutive cycles in CayleyPy-4
 

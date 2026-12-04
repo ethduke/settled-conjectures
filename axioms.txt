@@ -110,3 +110,13 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'CayleyPy3Cyc.swapped_fails_27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy3Cyc.dist_eq_cOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CayleyPy3Cyc.diam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2509.19162/PrefixDownCyclesGrowth.lean (exit 0, 42 s)
+'PrefixDownCyclesGrowth.pref_kurtosis_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.pref_skewness_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.pref_kurtosis_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.pref_skewness_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.pref_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.down_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.down_mean_div_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixDownCyclesGrowth.down_mean_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
