@@ -12,8 +12,8 @@ AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Le
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
-`RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean` and Conjecture 24 in `Conjecture24.lean`, and
-passed all three. The
+`RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean` and the
+diameter in `DirectedThreeCycles01i.lean`, and passed all four. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -26,6 +26,7 @@ you find a problem, please open an issue.
 | Finch, [arXiv:2605.03691](https://arxiv.org/abs/2605.03691), Conjectures 1 to 4 | No small unimodular zerofree matrices with given α and β | 1, 2, 3 true; 4 false | [finch-2605.03691](finch-2605.03691) |
 | Finch, [arXiv:2602.17719](https://arxiv.org/abs/2602.17719), Addenda I and II | The list of 203 classes is complete; the 10 × 10 case is open | List is not complete; 10 × 10 minimum is 2 | [finch-2602.17719](finch-2602.17719) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Conjecture 13 | Growth of reversals and transposons on binary cosets (nine parts) | All nine parts proved; part 4 corrected | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (01i) | Diameter of the Cayley digraph of A_n with the 3-cycles (0 1 i), without inverses | True; proved for all n ≥ 3; corrects an earlier formula for n ≡ 3 mod 4 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -90,6 +91,42 @@ longest words. Part 9 shows that the normalized distance converges in distributi
 
 Part 4 needs a correction. The value ⌊(n+1)/4⌋ is always a mode. If n mod 4 = 2, the next value is a second
 mode. The other parts are true as stated.
+
+## Directed 3-cycles (0 1 i)
+
+Table 4 of arXiv:2509.19162 lists the Cayley digraph of the alternating group A_n with the generators (0 1 i),
+i = 2, …, n − 1, without inverses (the CayleyPy function `three_cycles_01i` with `add_inverses=False`). The table
+gives the diameter (3n − 5)/2 + (iⁿ + (−i)ⁿ)/4 and marks it as a conjecture of the CayleyPy project. This value is
+(3n − 4)/2 for n ≡ 0 mod 4, (3n − 6)/2 for n ≡ 2 mod 4 and (3n − 5)/2 for odd n.
+
+`DirectedThreeCycles01i.lean` proves this value for every n ≥ 3. Theorem `conjecture` uses the three cases,
+theorem `conjecture_formula` uses the printed form, and theorem `conjecture_pairs` gives the same value for the
+diameter over all ordered pairs of vertices. The proof gives an exact distance formula for every even permutation
+(theorem `dist_eq_F`). Look at the cycles of the permutation σ, read as the map j ↦ σ(j). Each cycle of length
+l ≥ 2 that contains neither 0 nor 1 has weight l + 1. If 0 and 1 are in different cycles, let a and b be the
+numbers of other points in the cycles of 0 and of 1. The distance is a + b plus the weights, plus 1 unless the
+weights split into two groups with a + (first group) = b + (second group). If 0 and 1 are in the same cycle, let α
+be the number of points strictly between 0 and 1 when following σ from 0, and β the number strictly between 1 and
+0 when following σ from 1. The distance is α + β + 1 plus the weights, minus 1 if the weights split into two groups
+with β + (first group) = α + 1 + (second group). One move changes this value by at most 1, and a rule selects a
+move that lowers it by exactly 1.
+
+Prior work. This digraph is the uni-directional alternating group graph UAG_n of Jwo and Tuan
+([J. Inf. Sci. Eng. 15 (1999) 419–427](https://doi.org/10.6688/JISE.1999.15.3.6)), defined there with the
+generators (1 2 i), 3 ≤ i ≤ n. It was introduced by Chern, Tuan and Jwo
+([COCOON 1995](https://doi.org/10.1007/BFb0030870)); we have seen only the abstract of that paper. Lemma 7 of
+the 1999 paper states the diameter, obtained from the worst case of a routing algorithm. Its value agrees with
+the formula above when n is not 3 mod 4. For n ≡ 3 mod 4 it gives (3n − 7)/2, which is 1 less than the true
+value: for n = 3 it gives 1, while the digraph is a directed triangle with diameter 2. The 1999 paper also uses
+the weights l + 1 and the balanced split. Its case analysis says, with informal arguments, which of two
+consecutive values occurs, except when (in its numbering) 1 and 2 lie in different nontrivial cycles, a case it
+leaves to the reader; its Theorem 6 states each distance only as one of two consecutive values. Thus the method
+is not new. The new parts are a complete proof of the exact distance in every case and of the diameter for
+every n, and the correction for n ≡ 3 mod 4. We could not read the full text of the 1995 paper, or of Cheng and
+Lipman ([Networks 35 (2000) 139–144](https://doi.org/10.1002/%28SICI%291097-0037%28200003%2935:2%3C139::AID-NET4%3E3.0.CO;2-E)),
+who study an orientation of the alternating group graph. We found no complete proof of this diameter in other
+sources. The inverse-closed row (01i)I, with diameter ⌊3(n − 2)/2⌋, is the alternating group graph of Jwo,
+Lakshmivarahan and Dhall ([Networks 23 (1993) 315–326](https://doi.org/10.1002/net.3230230414)).
 
 ## Consecutive cycles in CayleyPy-4
 
