@@ -1,0 +1,478 @@
+# Details
+
+This file gives the background, the method and the earlier work for each result in `README.md`.
+
+## Review
+
+AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Lean statements with their
+sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
+arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
+Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
+`RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
+diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
+`DirectedBinaryThreeCycles.lean`, the mode in `DirectedThreeCycles01iMode.lean` and the mode in
+`AllThreeCyclesMode.lean`, the growth cells in `PrefixDownCyclesGrowth.lean`, the mean in
+`DownCyclesInverseMean.lean` and the mean in `ZeroIJThreeCyclesMean.lean`, and passed all eleven. The
+other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
+you find a problem, please open an issue.
+
+## The 3-sumfree sequences S(1, d−1, 2d−1)
+
+A greedy, strict 3-sumfree sequence starts with three numbers. Each next entry is the smallest number above the
+last entry that is not a sum of three different earlier entries. Conjecture 4 of arXiv:2609.16843 says that
+S(1, d−1, 2d−1) is ultimately periodic for every d ≥ 3. It also says that the preperiod is d + 3, the period
+is d and the modulus is 8d − 1, except for d = 3 and d = 5.
+
+The conjecture is false as printed. For d = 4 the period is 3 and the modulus is 27
+(`Conjecture4Disproof.lean`). For d ≥ 6 the preperiod is d + 3, the period is d and the modulus is 8d − 3
+(`Conjecture4Family.lean`). For d = 3, 4 and 5 the values are (5, 1, 5), (7, 3, 27) and (13, 10, 104)
+(`Conjecture4Small.lean`). Thus the periodicity part of the conjecture is true for every d ≥ 3.
+
+## Queneau's periods
+
+A 0-additive sequence with base {a, b} is the greedy, strict 2-sumfree sequence that starts with a and b. Its
+period is the smallest period of its first differences. Queneau gave formulas for this period for the bases
+{1, k} and {2, k}. Van Berkel and Bosma include these formulas in Conjecture 5 of arXiv:2609.18522. They
+checked them by computer for d ≤ 500.
+
+The files `Base1.lean` and `Base2.lean` prove both formulas for every k. Each proof gives an explicit
+description of the sequence: a finite start and a set of residues modulo a modulus that is linear in k.
+`STRUCTURE.md` lists these descriptions for the base {2, k}. Conjecture 5 for f ≥ 3 is still open.
+
+## Unimodular zerofree matrices
+
+An integer matrix M is unimodular if its determinant is 1 or −1. M is zerofree if M and M⁻¹ have no zero entry.
+Let α and β be the largest absolute entries of M and M⁻¹. Finch states four conjectures about small values of
+α and β in arXiv:2605.03691.
+
+Conjectures 1, 2 and 3 are true. A finite search with a symmetry reduction proves Conjectures 1 and 2. A short
+argument modulo 3 proves Conjecture 3 (`Conjecture3.lean`). Conjecture 4 is false: a 6 × 6 unimodular zerofree
+matrix with α = β = 3 exists. `Conjecture4.lean` contains this matrix and its inverse.
+
+## Minimal 6 × 6 and 10 × 10 matrices
+
+In arXiv:2602.17719, a unimodular zerofree matrix is minimal if the largest absolute entry of (M M⁻¹) is as
+small as possible. Finch lists 203 classes of minimal 6 × 6 matrices and conjectures that the list is complete.
+The list is not complete. The matrix C + 2I is a 204th class, where C is the conference matrix of order 6. This
+matrix has 6 entries of absolute value 2. Each listed class has 9 or more such entries, and this number does not
+change under the equivalence (`List203.lean`).
+
+Finch also writes that the 10 × 10 case remains open. `TenByTen.lean` shows that the minimum is 2. The lower
+bound is Proposition 0 of arXiv:2605.03691, a parity argument. An explicit 10 × 10 matrix gives the upper bound.
+
+## Reversals and transposons on binary cosets
+
+Conjecture 13 of arXiv:2509.19162 is about binary words of length n with ⌊n/2⌋ zeros. The start is the sorted
+word 0…01…1. A move is a reversal of a segment, or a transposon, which cuts a segment out and puts it back at a
+different position. The conjecture has nine parts about the number of words at each distance from the start.
+
+`Conjecture13.lean` proves all nine parts for both kinds of move. The key fact is that the distance of a word is
+its number of adjacent pairs 1, 0. Thus the growth is C(m, k)² for n = 2m and C(m, k)·C(m + 1, k) for
+n = 2m + 1, and God's number is ⌊n/2⌋. The file also gives the exact mean, skewness and excess kurtosis, and the
+longest words. Part 9 shows that the normalized distance converges in distribution to the standard Gaussian.
+
+Part 4 needs a correction. The value ⌊(n+1)/4⌋ is always a mode. If n mod 4 = 2, the next value is a second
+mode. The other parts are true as stated.
+
+## Directed 3-cycles (0 1 i)
+
+Table 4 of arXiv:2509.19162 lists the Cayley digraph of the alternating group A_n with the generators (0 1 i),
+i = 2, …, n − 1, without inverses (the CayleyPy function `three_cycles_01i` with `add_inverses=False`). The table
+gives the diameter (3n − 5)/2 + (iⁿ + (−i)ⁿ)/4 and marks it as a conjecture of the CayleyPy project. This value is
+(3n − 4)/2 for n ≡ 0 mod 4, (3n − 6)/2 for n ≡ 2 mod 4 and (3n − 5)/2 for odd n.
+
+`DirectedThreeCycles01i.lean` proves this value for every n ≥ 3. Theorem `conjecture` uses the three cases,
+theorem `conjecture_formula` uses the printed form, and theorem `conjecture_pairs` gives the same value for the
+diameter over all ordered pairs of vertices. The proof gives an exact distance formula for every even permutation
+(theorem `dist_eq_F`). Look at the cycles of the permutation σ, read as the map j ↦ σ(j). Each cycle of length
+l ≥ 2 that contains neither 0 nor 1 has weight l + 1. If 0 and 1 are in different cycles, let a and b be the
+numbers of other points in the cycles of 0 and of 1. The distance is a + b plus the weights, plus 1 unless the
+weights split into two groups with a + (first group) = b + (second group). If 0 and 1 are in the same cycle, let α
+be the number of points strictly between 0 and 1 when following σ from 0, and β the number strictly between 1 and
+0 when following σ from 1. The distance is α + β + 1 plus the weights, minus 1 if the weights split into two groups
+with β + (first group) = α + 1 + (second group). One move changes this value by at most 1, and a rule selects a
+move that lowers it by exactly 1.
+
+Prior work. This digraph is the uni-directional alternating group graph UAG_n of Jwo and Tuan
+([J. Inf. Sci. Eng. 15 (1999) 419–427](https://doi.org/10.6688/JISE.1999.15.3.6)), defined there with the
+generators (1 2 i), 3 ≤ i ≤ n. It was introduced by Chern, Tuan and Jwo
+([COCOON 1995](https://doi.org/10.1007/BFb0030870)); we have seen only the abstract of that paper. Lemma 7 of
+the 1999 paper states the diameter, obtained from the worst case of a routing algorithm. Its value agrees with
+the formula above when n is not 3 mod 4. For n ≡ 3 mod 4 it gives (3n − 7)/2, which is 1 less than the true
+value: for n = 3 it gives 1, while the digraph is a directed triangle with diameter 2. The 1999 paper also uses
+the weights l + 1 and the balanced split. Its case analysis says, with informal arguments, which of two
+consecutive values occurs, except when (in its numbering) 1 and 2 lie in different nontrivial cycles, a case it
+leaves to the reader; its Theorem 6 states each distance only as one of two consecutive values. Thus the method
+is not new. The new parts are a complete proof of the exact distance in every case and of the diameter for
+every n, and the correction for n ≡ 3 mod 4. We could not read the full text of the 1995 paper, or of Cheng and
+Lipman ([Networks 35 (2000) 139–144](https://doi.org/10.1002/%28SICI%291097-0037%28200003%2935:2%3C139::AID-NET4%3E3.0.CO;2-E)),
+who study an orientation of the alternating group graph. We found no complete proof of this diameter in other
+sources. The inverse-closed row (01i)I, with diameter ⌊3(n − 2)/2⌋, is the alternating group graph of Jwo,
+Lakshmivarahan and Dhall ([Networks 23 (1993) 315–326](https://doi.org/10.1002/net.3230230414)).
+
+### Mode column
+
+Table 4 also gives the mode of the growth of this digraph, that is the most frequent distance from the
+identity, as n − 1. It marks this value as a conjecture of the CayleyPy project. The paper fits such values
+on its data for small n (Cayley graphs up to n = 15). It gives them as conjectures for large n.
+`DirectedThreeCycles01iMode.lean` shows that the value is not correct for n = 29. In A_29, the number of
+vertices at distance 28 = n − 1 from the identity is 1178261929523287556251595867655 (theorem
+`growth_29_28`). The number at distance 29 is 1179481813650500948509671836100 (theorem `growth_29_29`), which
+is larger (theorem `growth_lt`). Theorem `mode_refuted` states that distance n − 1 is not a most frequent
+distance for n = 29. The proof uses the exact distance formula `dist_eq_F` of `DirectedThreeCycles01i.lean`
+and counts the permutations with given cycle data. Theorem `growth_eq` gives each layer size as a computable
+sum for every n ≥ 2. The Lean kernel evaluates the two sums for n = 29 (`decide +kernel`).
+
+A separate computation (not in Lean) gives more data. The mode is n − 1 for 5 ≤ n ≤ 28, which agrees with the
+data of the paper. The mode is n for 29 ≤ n ≤ 40. The Lean file proves the failure only for n = 29. It does not
+prove that n − 1 is not the mode for all large n. We found no earlier statement that this value fails, and no
+table of layer sizes for this digraph.
+
+## Directed 3-cycles on binary words
+
+Table 5 of arXiv:2509.19162 lists the Schreier graph of binary words with ⌊n/2⌋ zeros, where the generators are
+the CayleyPy cycles (i, i+1, i+2) without inverses. Each move rotates three adjacent letters one place to the left.
+The start word is 0…01…1. The table gives God's number n²/8 + I(%4) and marks it as a conjecture. The legend says
+that I is "some quasi-polynomial typically of zero degree". The same graph, with l zeros and m ones, is the k = 3
+case of Conjecture 13 and the k = 3 clause of Conjecture 15 of arXiv:2603.22195.
+
+`DirectedBinaryThreeCycles.lean` proves the exact distance from the start word 0^l 1^m to every word (theorem
+`dist_eq`). Let D_j be the position of the j-th zero minus j. The distance is the sum of ⌈D_j/2⌉, plus 1 when D_0
+is odd and (l = 1 or D_1 is even). The only exception is l = m = 1, where the word 10 cannot be reached. The file
+also proves that the largest distance from the start word is l⌈m/2⌉ + [m even] for l ≥ 2 (`ecc_eq`). For
+l = ⌊n/2⌋ and every n ≥ 3, God's number is (n² + 8)/8, (n − 1)(n + 3)/8, n(n + 2)/8 and (n² + 7)/8 for
+n ≡ 0, 1, 2, 3 (mod 4) (`godNumber_eq`, `eight_mul_godNumber`). Thus the table value n²/8 + I(%4) is correct, with
+I(n) = 1, (2n − 3)/8, n/4 and 7/8. This I has degree one for n ≡ 1, 2 (mod 4).
+
+The k = 3 case of Conjecture 13 of arXiv:2603.22195 is true for all n ≥ 3 (`conj13_k3`; the paper says from
+n = 4). The k = 3 clause of its Conjecture 15 is true for l ≥ 3, n ≥ l + 1, and for l = 2 (`conj15_k3`,
+`conj15_k3_two`). Both conjectures are false as wholes: Conjecture 13 at k = 2 (`Conjecture13.lean`) and
+Conjecture 15 at k = 5 ([trureturing](https://github.com/the-omega-institute/trureturing)). Here the diameter is
+the largest distance from the start word, as CayleyPy calculates it and as the generating function of the paper
+shows. The largest distance between two words can be larger (10 against 9 at n = 8 and l = 4, by breadth-first
+search). The file also proves the same results for the distance to the start word (`distTo_eq`, `eccTo_eq`).
+The inverse-closed version of this graph is the k = 3 part of Conjecture 16, which trureturing proves
+([PR 10248](https://github.com/the-omega-institute/trureturing/pull/10248)).
+
+## All 3-cycles
+
+Table 4 of arXiv:2509.19162 lists the Cayley graph of the alternating group A_n with all 3-cycles as
+generators (the CayleyPy function `three_cycles`, which contains both orientations of each 3-cycle). The
+Diameter column gives D = ⌊n/2⌋. The Mode column gives D − 0|1 and marks it as a conjecture of the CayleyPy
+project. By the legend of the table, a|b means a for even n and b for odd n. Read this way, the most frequent
+distance from the identity is D for even n and D − 1 for odd n.
+
+The distance of an even permutation σ from the identity is (n − c)/2, where c is the number of cycles of odd
+length of σ, fixed points included. This is a classical result of Herzog and Reid
+([J. Austral. Math. Soc. Ser. A 22 (1976) 321–331](https://doi.org/10.1017/S1446788700014774)); see also
+Proposition 3.1 of Mühle and Nadeau ([Algebraic Combinatorics 2 (2019) 1285–1310](https://doi.org/10.5802/alco.83)).
+`AllThreeCyclesMode.lean` proves it again (theorem `dist_eq_cOdd`), and proves the diameter ⌊n/2⌋ for n ≥ 3
+(theorem `diam_eq`). Each layer is then a sum over cycle types (theorem `growth_eq_layer`), which the Lean
+kernel evaluates (`decide +kernel`).
+
+As printed, the entry is false. A_4 has 1, 8 and 3 vertices at distances 0, 1 and 2 (theorem `growth_4`), so
+the most frequent distance is 1, not D = 2 (theorem `printed_fails_4`). A separate computation (not in Lean)
+shows that the printed order fails at every n from 3 to 26, which includes all the data of the paper
+(n ≤ 15). The swapped order (D − 1 for even n, D for odd n) fits every n from 3 to 26. The Mean entry
+≈ D − 0.5|1 of the same row also fits only in the swapped order, and the row LX-Glushkov also puts odd n
+first. So the row probably means the swapped order. The swapped order is false too. In A_27, the number of
+vertices at distance 12 is 2467655415831905227698575625 (theorem `growth_27_12`), and the number at distance
+13 = D is 2410306187667294268195593750 (theorem `growth_27_13`), which is smaller (theorem
+`swapped_fails_27`). Theorem `both_readings_refuted` states both results.
+
+The Lean file proves the failures only for n = 4 and n = 27. It does not prove that the entry fails for all
+large n. A separate computation (not in Lean) gives the most frequent distance for every n ≤ 600. For odd n it
+is D up to n = 25 and D − 1 from n = 27 to 599. For even n it is D − 1 from n = 4 to 236 and D − 2 from
+n = 238 to 600. So even the weaker claim "D or D − 1" fails at n = 238; the Lean file does not prove this. We
+found no earlier statement that this entry fails, and no table of these layer sizes in the OEIS.
+
+The cycle data, the move table of the 3-cycles (0 1 x) and the count of permutations by cycle type are copied
+with their proofs from `DirectedThreeCycles01i.lean` and `DirectedThreeCycles01iMode.lean` in this folder
+(about 1,700 of the 2,351 lines). The new parts are the distance for all 3-cycles, the layer sum, the diameter
+and the two refutations.
+
+## Prefix cycles and down cycles
+
+Table 4 of arXiv:2509.19162 lists two Cayley digraphs of S_n without inverses. Pref.cyc uses the prefix cycles
+(0 1 … j−1), j = 2, …, n (the CayleyPy function `prefix_cycles`). Down.cyc uses the cycles (i i+1 … j),
+0 ≤ i < j < n (`down_cycles`). The table gives statistics of the growth, that is of the distance from the
+identity of a random permutation. It marks the following values as conjectures of the CayleyPy project:
+
+* For Pref.cyc, skewness → −1.25 and kurtosis → 1.55.
+* For Down.cyc, mean ≈ 0.86n.
+
+The paper obtains such values as fits for small n and gives them as conjectures for large n. Its kurtosis is
+the excess kurtosis (0 for a Gaussian law).
+
+A Pref.cyc generator moves the first entry to a later position: it is a top-to-random move (Aldous and
+Diaconis 1986). `PrefixDownCyclesGrowth.lean` proves the following for Pref.cyc:
+
+* The distance of w is n − ℓ(w), where ℓ(w) is the largest l such that the values n−l, …, n−1 appear in
+  increasing order (theorem `pref_dist`).
+* There are n!/(n−d)! − n!/(n−d+1)! permutations at distance d, for 1 ≤ d < n (`pref_growth`; OEIS A130477).
+* The skewness is at most −1.268 and the excess kurtosis at least 1.669 for every n ≥ 7
+  (`pref_skewness_le`, `pref_kurtosis_ge`). Hence neither tends to the printed value
+  (`pref_skewness_not_tendsto`, `pref_kurtosis_not_tendsto`).
+
+A separate computation (not in Lean) gives the limits. They are −1.2720 for the skewness and 1.7054 for the
+kurtosis, in closed form −(2e³ − 9e² + 10e)/(e(3−e))^{3/2} and (37e − 40e² + 18e³ − 3e⁴)/(e(3−e))² − 3. The
+printed values are close to the values at n = 6 (−1.2534 and 1.5436). For the skewness the difference is
+only in the second decimal. For the kurtosis it is 0.15.
+
+For Down.cyc the file proves the following:
+
+* The distance of w is n minus the number of left-to-right maxima of w (`down_dist`).
+* The layer d has c(n, n−d) elements, an unsigned Stirling number of the first kind (`down_growth`). This
+  proves the paper's "Stirling" entry.
+* The mean is exactly n − H_n (`down_mean`). So Mean/n → 1 (`down_mean_div_tendsto`), and 0.86 is not the
+  leading coefficient (`down_mean_not_tendsto`).
+
+The value 0.86 matches the slope of a straight line fitted to n ≤ 13. The true slope 1 − 1/(n+1) tends to 1.
+The record counts and their mean H_n are classical (Rényi 1962; Knuth, TAOCP Vol. 1, §1.2.10).
+
+The file also proves these entries of the two rows: the diameter n − 1 of both digraphs (`pref_diameter`,
+`down_diameter`), the mode n − 1 of Pref.cyc for n ≥ 3 (`pref_mode`), and the exact Pref.cyc mean
+n − Σ_{l=1}^{n} 1/l!, printed as n − 1.7 (`pref_mean`). We found no earlier statement that these entries
+fail.
+
+## Down cycles with inverses
+
+Table 4 of arXiv:2509.19162 also lists the Cayley graph of S_n that the cycles (i i+1 … j), 0 ≤ i < j < n,
+and their inverses generate. This is row Down.cyc+I: the CayleyPy function `down_cycles` with inverses added.
+Its Mean cell is ≈ 0.75n. The table marks this value as a conjecture of the CayleyPy project. The paper obtains
+such values as fits for small n and gives them as conjectures for the leading term at large n.
+
+One generator moves one entry of the array to a different position. So the distance of w from the identity is
+n − LIS(w), where LIS(w) is the length of a longest increasing subsequence of w. This is Ulam's metric (Ulam
+1972; see [Aldous and Diaconis 1999](https://doi.org/10.1090/S0273-0979-99-00796-X)).
+`DownCyclesInverseMean.lean` proves the following:
+
+* The distance of w is n − LIS(w) (theorem `downI_dist`). The layer d is the set of permutations with
+  LIS = n − d (`downI_growth`). The diameter is n − 1 (`downI_diameter`), as the row says.
+* The mean of LIS over all n! permutations is at most 6⌊√n⌋ + 7 (`expected_lis_le`). This is a first-moment
+  bound. The argument goes back to Hammersley (1972).
+* Hence n − 6⌊√n⌋ − 7 ≤ Mean ≤ n (`downI_mean_ge`, `downI_mean_le`), and Mean/n ≥ 0.9 for every n ≥ 10000
+  (`downI_mean_div_ge`). So Mean/n → 1 (`downI_mean_div_tendsto`), and Mean/n does not tend to 0.75
+  (`downI_mean_not_tendsto`).
+
+By Logan and Shepp (1977) and Vershik and Kerov (1977), the mean of LIS is asymptotic to 2√n. So the mean
+distance is n − 2√n + o(√n). [Baik, Deift and Johansson (1999)](https://arxiv.org/abs/math/9810105) give the
+next term, of order n^{1/6}. This file does not prove these asymptotics. A Lean proof that the mean of LIS is
+asymptotic to 2√n is in [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
+(`Equiv.Perm.vershikKerov_uniformExpectedLis_tendsto`). The bound in this file is a short self-contained one.
+
+A separate computation (not in Lean) gives the exact mean n − E[LIS]. Mean/n is 0.567 at n = 10 and 0.629 at
+n = 15. It reaches 0.75 first at n = 40. The increments of the mean are 0.72 to 0.77 for n = 10 to 15. So 0.75
+matches the slope of the data for small n. It is not the leading coefficient, which is 1. We found no earlier
+statement that this entry fails.
+
+## 3-cycles through 0
+
+Table 4 of arXiv:2509.19162 has a row (0ij). This is the Cayley graph of A_n that all 3-cycles (0 i j)
+generate (the CayleyPy function `three_cycles_0ij`; its docstring says S_n, but the graph has n!/2 vertices).
+In the literature this graph is the extended alternating group graph EAG_n
+([Huang and Huang 2019](https://arxiv.org/abs/1711.08944)). Its Mean cell is ≈ 0.55n. The table marks this
+value as a conjecture of the CayleyPy project. The paper obtains such values as fits for small n and gives them
+as conjectures for the leading term at large n.
+
+`ZeroIJThreeCyclesMean.lean` proves the following:
+
+* Exactly the even permutations are reached (`reach_iff`), and the mean is the sum of their distances divided
+  by n!/2 (`mean_eq`).
+* For an even w with m moved points and c nontrivial cycles, 2·dist(w) ≤ m + c − 2[w(0) ≠ 0]
+  (`zeroij_dist_le`), and 2·dist(w) is at least the number of moved points other than 0 (`zeroij_dist_ge`).
+* The total number of cycles of all permutations of n points is n!·H_n (`sum_cyc`).
+* Hence (n − 1)/2 − H_n ≤ Mean ≤ n/2 − 1 + H_n for every n ≥ 2 (`zeroij_mean_ge`, `zeroij_mean_le`), and
+  Mean/n ≤ 0.54 for every n ≥ 130 (`zeroij_mean_div_le`). So Mean/n → 1/2 (`zeroij_mean_div_tendsto`), and
+  Mean/n does not tend to 0.55 (`zeroij_mean_not_tendsto`).
+
+So 0.55 is not the leading coefficient. The difference is small (0.50 against 0.55). The value 0.55 is a fair
+slope for small n: the mean grows by 0.48 to 0.59 for each step from n = 4 to n = 10. We claim nothing about
+the cell as a fit for small n, and nothing about the other cells of the row.
+
+The true leading term n/2 is not new. A 3-cycle (0 i j) is a product of two transpositions (0 i), so the
+distance is half the distance in the star graph of Akers, Harel and Krishnamurthy (1987) and Akers and
+Krishnamurthy (IEEE Trans. Comput. 38 (1989), 555–566). The average distance of the star graph is
+n + H_n − 4 + 2/n. Only the comparison with the printed cell is new. We found no earlier statement that this
+entry fails.
+
+A separate computation (not in Lean) gives the exact distance (m + c − 2[w(0) ≠ 0])/2 for n ≤ 10, and the
+exact mean (n + H_n − 4 + 2/n)/2 + (−1)^n/(2n(n − 1)) for n ≤ 400. With this formula, Mean/n is largest at
+n = 78, where it is 0.5062.
+
+## Consecutive cycles in CayleyPy-4
+
+arXiv:2603.22195 states many conjectures about graphs that consecutive k-cycles generate on S_n and on its
+cosets. Three of these conjectures are false as printed. Conjecture 17 is true.
+
+Conjecture 12 is about the Cayley graph of S_n with the consecutive k-cycles and their inverses. Item 4 says that
+the last layer contains the reversal R or a permutation R' = R ∘ (i, i+1). Item 5 says that the choice between R
+and R' has period k − 1. For k = 3 the two items cannot both be true. All 3-cycles are even, thus the graph
+contains only even permutations. R is even exactly when n mod 4 is 0 or 1, and R' has the opposite sign. Thus the
+period is 4, not 2 (`Conjecture12.lean`). This is a real error. The intended period is possibly 2(k − 1).
+
+Conjecture 13 gives a formula for the diameter of the binary coset graph without inverses. The paper says that
+the formula is correct for all values of k when n is sufficiently large. For k = 2 the formula gives
+⌊n/2⌋·⌈n/2⌉ + 1 for every n. The true diameter is ⌊n/2⌋·⌈n/2⌉, because each word is at most its number of
+inversions away from the start word (`Conjecture13.lean`). The paper gives this k = 2 value in the same
+subsection, thus the error is only in the boundary case k = 2.
+
+Conjecture 27 gives the eccentricity of the word 0101… in the coset graphs of wrapped cycles. Clause (b) says
+that for k = 3 the graphs with and without inverses have the same eccentricity from n = 9. At n = 9 the graph
+without inverses has eccentricity 5, but the formula gives 4. Clause (d) is for k = 4 from n = 7. At n = 8 the
+formula gives 1, but the true eccentricity is 3 (`Conjecture27.lean`). These failures are probably misprints in
+the start values. In our computations the two clauses are correct for 10 ≤ n ≤ 24 and 12 ≤ n ≤ 24.
+
+## Conjecture 17 of CayleyPy-4
+
+Conjecture 17 of arXiv:2603.22195 is about words that contain the letters 0, 1, …, n − D − 1 once each and D
+copies of one larger letter. A move rotates three adjacent letters to the left or to the right. The conjecture
+gives the largest distance from the sorted word for D = 4 and for D = 3. For D = 4 the value is (n² − n − 12)/4
+or (n² − n − 10)/4, and for D = 3 it is (n² − n − 4)/4 or (n² − n − 6)/4, as n mod 4 is 0, 1 or 2, 3.
+
+`Conjecture17.lean` proves the conjecture. It also proves a more general result: for every D ≥ 2 and n ≥ D,
+the largest distance is ⌈M/2⌉, where M = C(n, 2) − C(D, 2) is the largest number of inversions. The lower
+bound is true because one move changes the number of inversions by at most 2. For the upper bound, the proof
+moves the letters 0, 1, 2, … to the front, two places per move. When a letter must also move one single place,
+the same move shifts the next letter one place to the left. The proof counts the moves in blocks of four
+letters. For each block the budget is an even number, and the proof saves the one move that the block needs.
+
+Notes on the statement. The paper gives the D = 3 formulas from n = 2, but there the formula gives −1 and no
+such word exists, so the file states them from n = 3. The distance is measured from the sorted start word, as in
+the breadth-first search of CayleyPy. For D = 2 the file gives ⌊n(n − 1)/4⌋. The words with D = 2 correspond to
+the alternating group A_n, thus this value is the diameter in the k = 3 Cayley theorem of the paper; the file
+does not formalize this correspondence. The CayleyPy authors already mark this value as proved
+([arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4).
+
+Related work. Heath and Vergara use the same insertion method for short block-moves, which also allow adjacent
+swaps ([Algorithmica 28 (2000)](https://doi.org/10.1007/s004530010041)). The project
+[trureturing](https://github.com/the-omega-institute/trureturing/blob/main/D5/S3/Combinatorics/ShrunkenGrassmannianThreeCycleDiameter.lean)
+proves the k = 3 clause of Conjecture 16 of the same paper, for binary words.
+
+## Words with repeated letters
+
+This section is about a new theorem that extends Conjecture 17 of CayleyPy-4. Take a word with n letters in
+which at least one letter occurs two or more times. Let M be the number of position pairs that hold different
+letters. If letter x occurs m_x times, then M = C(n, 2) − Σ C(m_x, 2), and M is the largest possible number of
+inversions. A move rotates three adjacent letters to the left or to the right.
+
+`RepeatedLetters.lean` proves that the largest distance from the sorted word to a rearrangement of the word is
+⌈M/2⌉ (theorem `ecc_eq`). The lower bound is true because one move changes the number of inversions by at most 2.
+For the upper bound (theorem `upperBoundAll`), the proof uses a fixed rule. While the largest letter occurs only
+once, the rule moves it to the right end. After that, the rule moves the leftmost smallest letter to the front.
+A letter moves two places per move. When a letter must move an odd distance, one move moves it one place and
+swaps two other adjacent letters, and the proof selects this pair. Sometimes a step costs one move more than the
+budget gives. Then the swap puts the remaining word into a class where ⌈M/2⌉ − 1 moves are sufficient. These
+classes use the smallest letter that has an odd number of larger letters. One induction on the length proves both
+bounds together.
+
+Prior work. Some special cases have proofs already. `Conjecture17.lean` above covers words where only one letter
+repeats and all other letters occur once. This includes the alternating group A_n, where one letter occurs two
+times. The project
+[trureturing](https://github.com/the-omega-institute/trureturing/blob/main/D5/S3/Combinatorics/ShrunkenGrassmannianThreeCycleDiameter.lean)
+proves the case of binary words (the k = 3 clause of Conjecture 16 of arXiv:2603.22195). For permutations,
+when adjacent swaps are also moves (short block-moves), Heath and Vergara prove that the largest distance is
+⌈C(n, 2)/2⌉ ([Vergara, thesis, 1997, Theorem 6.17](https://vtechworks.lib.vt.edu/items/d72c5306-af41-4e38-af98-fcf5d0dfd52d);
+[Algorithmica 28 (2000)](https://doi.org/10.1007/s004530010041)). Their proof uses the same lower bound and a
+similar insertion method, but with adjacent swaps the parity problem does not occur. Thus the new part of this
+theorem is the types with at least three different letters where two or more letters repeat, or where one
+letter repeats at least three times and is neither the smallest nor the largest letter (for example
+0 1 1 1 2). The other types follow from the earlier results, for some types with the symmetry that reverses
+the word and the order of the letters. We did not find the new part in the literature, in the CayleyPy
+papers and the papers that cite them, in the OEIS, or in public solver repositories. We could not read
+two possibly related sources: a 1998 paper by Heath and Vergara in
+[Discrete Applied Mathematics 88](https://www.sciencedirect.com/science/article/pii/S0166218X98000729) (access
+refused), and the paper On sorting by 3-bounded transpositions
+([link](https://publications.iitm.ac.in/pdf/publisher-pdf-fulltext-on-sorting-by-3-bounded-transpositions-2);
+the server did not answer).
+
+Notes on the statement. The file measures the distance from the sorted word, as the breadth-first search of
+CayleyPy does. The file does not give the distance between two arbitrary words.
+
+## 3-cycles without inverses
+
+A table of arXiv:2603.22195 (section Not inverse closed case) gives God's numbers for words that contain the
+letters 0, 1, …, n − D − 1 once each and D copies of the letter n − D. A move rotates three adjacent letters
+in one direction only, as the CayleyPy generators (i, i+1, i+2) without inverses do. God's number is the largest
+distance from the start word 0 1 … (n − D − 1) followed by the D equal letters. The paper prints the values for
+n ≤ 14 and does not give a formula.
+
+`CosetWithoutInverses.lean` proves that for 2 ≤ D ≤ n − 1 God's number is ⌊n²/4⌋ − ⌊D²/4⌋ + 1 (theorem
+`godNumber_eq`). An independent referee computed all 48 printed values for k = 3 and D ≥ 2 again, and all agree.
+The lower bound uses a potential: for each letter x, let r_x be the number of larger letters before x. The sum of
+⌈r_x/2⌉, plus 1 when the number of inversions is odd, decreases by at most 1 in each move. Three explicit words
+reach the bound. For the upper bound, the proof moves the smallest letter to the front. A letter moves two places
+per move; an odd distance costs one extra move, and this move also swaps two other adjacent letters, which the
+proof selects. When a step costs more than the budget gives, the selected swap makes the next step or the step
+after it save the move again. One induction on the length proves the bound.
+
+Scope and prior work. For D = 1 (the column without equal letters) the value is ⌊n²/4⌋, one less than the formula.
+For D = 2 the graph is isomorphic to the Cayley graph of A_n with the same generators, so that column is also
+⌊n²/4⌋. [arXiv:2509.19162](https://arxiv.org/abs/2509.19162) (Table 4) gives this value as a conjecture, and the
+repository [cayley-adj3](https://github.com/logical-intelligence/cayley-adj3) proves it in Lean. Thus the new part
+is 3 ≤ D ≤ n − 1. The file proves all cases 2 ≤ D ≤ n − 1 with the standard axioms only.
+
+## Conjecture 24 of CayleyPy-4
+
+Conjecture 24 of arXiv:2603.22195 is about binary words on a circle. A word has l zeros and n − l ones. A move
+rotates the three letters at the positions i, i + 1 and i + 2 (mod n) to the left or to the right. These moves are
+the CayleyPy generators `wrapped_k_cycles(n, 3)` with their inverses. The conjecture gives the diameter
+⌈l(n − l)/4⌉ + [n ≡ 0 mod 4 and l ≡ 2 mod 4].
+
+`Conjecture24.lean` proves this value for every n ≥ 4 and every l from 0 to n. Theorem `conjecture24` gives the
+largest distance from the start word 0^l 1^(n−l). This is the value that CayleyPy calculates. Theorem `diam_eq`
+gives the same value for the largest distance between two words.
+
+On binary words, a move swaps two different letters at distance 1 or 2 on the circle. The lower bound counts the
+zeros in each half of the circle. In one move, the sum of the differences from the start word changes by at most 4.
+The start word turned by half a turn has a sum of l(n − l) or more. When n ≡ 0 mod 4 and l ≡ 2 mod 4, the same sum
+over the halves that start at an even position changes by at most 2 in one move. This gives the extra 1. For the
+upper bound, the proof finds an arc of the circle on which the two words have the same number of zeros. Then the
+proof sorts the arc and the remaining part of the circle as two lines. On a line, two arrangements with a zeros and
+b ones are at most ⌈ab/2⌉ swaps apart. A short calculation shows that a good arc always exists.
+
+Scope and prior work. The k = 3 part of Conjecture 26 of the same paper is the case l = ⌊n/2⌋: its formulas agree
+with the value above for each residue of n mod 8. Thus this part also follows for n ≥ 4, but the Lean file does not
+state it separately. Conjecture 26 also has a k = 4 part, which is false (see Conjecture 26 of CayleyPy-4). The bound for lines
+(`lin_all`) uses the same method as the upper bound in the Lean proof of the k = 3 part of Conjecture 16 (the
+version without wrapped cycles) in [trureturing PR 10248](https://github.com/the-omega-institute/trureturing/pull/10248).
+
+## Conjecture 26 of CayleyPy-4
+
+Conjecture 26 of arXiv:2603.22195 gives the diameters for binary words with ⌊n/2⌋ zeros, where a move rotates k
+cyclically consecutive letters to the left or to the right. It has two parts. The part for k = 3 is the case
+l = ⌊n/2⌋ of Conjecture 24. `Conjecture24.lean` proves it for n ≥ 4, and for n = 3 the graph is a triangle with
+diameter 1. The part for k = 4 (from n = 12) gives seven formulas, one for each pair of residues of n mod 12. For
+n ≡ 0 mod 12 it gives (n² − 2n + 48)/24, which is 53 at n = 36.
+
+`Conjecture26.lean` shows that this part is false. At n = 36 the word 1¹⁸0¹⁸ needs at least 54 moves from the
+start word 0¹⁸1¹⁸, and it can be reached (theorems `lower36`, `reach36` and `conjecture26_false`). The same is
+true for the largest distance between two words (`diam4_36`). For every n = 12q with q ≥ 3, both values are at
+least 6q², but the formula gives 6q² − q + 2 (`ecc4_family`). Thus the part is also false if it is read as true
+only for large n (`conjecture26_k4_false_eventually`). The proof uses the window count of Conjecture 24. A
+rotation of 4 letters is three swaps of neighbors, so one move changes the sum by at most 6. The word 1¹⁸0¹⁸ has
+the sum 324 = 6 · 54.
+
+The table in the paper stops at n = 35, and it agrees with the formulas up to this point. An independent referee
+calculated every value up to n = 35 again. The formula for n ≡ 0 mod 12 uses only the values at n = 12 and n = 24.
+The file does not give the exact value at n = 36.
+
+## Circles with reciprocal products
+
+Conjecture 2 in OEIS A322069 is by Z.-W. Sun. It says that for every n > 6 there is a circular arrangement of
+1, …, n, different from 1, 2, …, n, such that the sum of 1/(ab) over all adjacent pairs a, b is 1. Sun checked
+it for n ≤ 11. G.-N. Han proved Conjecture 1 of the same entry, which is the version for a line
+([arXiv:1910.02662](https://arxiv.org/abs/1910.02662)).
+
+`Conjecture2.lean` proves Conjecture 2 for every n > 6. For n = 7 to 11 the file gives explicit circles. For
+n ≥ 12 the file uses the circle 1, 2, D, 5, 8, 3, 12, 6, E, 4. Here D contains the odd numbers from the largest odd
+number up to n down to 7, and the number 4j is between 2j + 1 and 2j − 1 when 4j ≤ n. E is 10, 14, 18, … up to
+the largest such number that is not more than n. The key fact is 1/(am) + 1/(mb) = 1/(ab) for m = a + b. With
+this fact, the sum telescopes to 1.
+
+## Notes
+
+The modulus 8d − 1 in Conjecture 4 of arXiv:2609.16843 is possibly a misprint for 8d − 3. The counterexample for
+d = 4 does not use the modulus, because the period is also wrong there. The 10 × 10 result answers a remark in
+the paper, not a numbered conjecture. In a table of arXiv:2603.22195, the value for k = 3 and n = 9 with
+inverses is 5, but the true value is 4.
