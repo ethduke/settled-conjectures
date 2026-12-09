@@ -130,3 +130,13 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'DownCyclesInverseMean.downI_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DownCyclesInverseMean.downI_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DownCyclesInverseMean.downI_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== cayleypy-2509.19162/ZeroIJThreeCyclesMean.lean (exit 0, 18 s)
+'ZeroIJThreeCyclesMean.zeroij_mean_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.zeroij_mean_div_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.zeroij_mean_div_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.zeroij_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.zeroij_mean_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.zeroij_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.zeroij_dist_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroIJThreeCyclesMean.sum_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]

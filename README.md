@@ -36,6 +36,7 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Pref.cyc, Skew and Kurt columns | For the Cayley digraph of S_n with the prefix cycles (0 1 … j−1), without inverses, the skewness of the growth tends to −1.25 and the (excess) kurtosis tends to 1.55 | Both false. For every n ≥ 7 the skewness is at most −1.268 and the kurtosis at least 1.669; the limits are about −1.272 and 1.705 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Down.cyc, Mean column | For the Cayley digraph of S_n with the cycles (i i+1 … j), without inverses, the mean distance from the identity is ≈ 0.86n | False as a leading term. The mean is exactly n − H_n, so Mean/n → 1 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Down.cyc+I, Mean column | For the Cayley graph of S_n with the cycles (i i+1 … j) and their inverses, the mean distance from the identity is ≈ 0.75n | False as a leading term. The distance is n − LIS (Ulam's metric), so n − 6⌊√n⌋ − 7 ≤ Mean ≤ n and Mean/n → 1 | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row (0ij), Mean column | For the Cayley graph of A_n with all 3-cycles (0 i j), the mean distance from the identity is ≈ 0.55n | False as a leading term. (n − 1)/2 − H_n ≤ Mean ≤ n/2 − 1 + H_n, so Mean/n → 1/2 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -293,6 +294,40 @@ A separate computation (not in Lean) gives the exact mean n − E[LIS]. Mean/n i
 n = 15. It reaches 0.75 first at n = 40. The increments of the mean are 0.72 to 0.77 for n = 10 to 15. So 0.75
 matches the slope of the data for small n. It is not the leading coefficient, which is 1. We found no earlier
 statement that this entry fails.
+
+## 3-cycles through 0
+
+Table 4 of arXiv:2509.19162 has a row (0ij). This is the Cayley graph of A_n that all 3-cycles (0 i j)
+generate (the CayleyPy function `three_cycles_0ij`; its docstring says S_n, but the graph has n!/2 vertices).
+In the literature this graph is the extended alternating group graph EAG_n
+([Huang and Huang 2019](https://arxiv.org/abs/1711.08944)). Its Mean cell is ≈ 0.55n. The table marks this
+value as a conjecture of the CayleyPy project. The paper obtains such values as fits for small n and gives them
+as conjectures for the leading term at large n.
+
+`ZeroIJThreeCyclesMean.lean` proves the following:
+
+* Exactly the even permutations are reached (`reach_iff`), and the mean is the sum of their distances divided
+  by n!/2 (`mean_eq`).
+* For an even w with m moved points and c nontrivial cycles, 2·dist(w) ≤ m + c − 2[w(0) ≠ 0]
+  (`zeroij_dist_le`), and 2·dist(w) is at least the number of moved points other than 0 (`zeroij_dist_ge`).
+* The total number of cycles of all permutations of n points is n!·H_n (`sum_cyc`).
+* Hence (n − 1)/2 − H_n ≤ Mean ≤ n/2 − 1 + H_n for every n ≥ 2 (`zeroij_mean_ge`, `zeroij_mean_le`), and
+  Mean/n ≤ 0.54 for every n ≥ 130 (`zeroij_mean_div_le`). So Mean/n → 1/2 (`zeroij_mean_div_tendsto`), and
+  Mean/n does not tend to 0.55 (`zeroij_mean_not_tendsto`).
+
+So 0.55 is not the leading coefficient. The difference is small (0.50 against 0.55). The value 0.55 is a fair
+slope for small n: the mean grows by 0.48 to 0.59 for each step from n = 4 to n = 10. We claim nothing about
+the cell as a fit for small n, and nothing about the other cells of the row.
+
+The true leading term n/2 is not new. A 3-cycle (0 i j) is a product of two transpositions (0 i), so the
+distance is half the distance in the star graph of Akers, Harel and Krishnamurthy (1987) and Akers and
+Krishnamurthy (IEEE Trans. Comput. 38 (1989), 555–566). The average distance of the star graph is
+n + H_n − 4 + 2/n. Only the comparison with the printed cell is new. We found no earlier statement that this
+entry fails.
+
+A separate computation (not in Lean) gives the exact distance (m + c − 2[w(0) ≠ 0])/2 for n ≤ 10, and the
+exact mean (n + H_n − 4 + 2/n)/2 + (−1)^n/(2n(n − 1)) for n ≤ 400. With this formula, Mean/n is largest at
+n = 78, where it is 0.5062.
 
 ## Consecutive cycles in CayleyPy-4
 
