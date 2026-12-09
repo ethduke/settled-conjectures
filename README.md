@@ -15,7 +15,8 @@ Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also 
 `RepeatedLetters.lean`, the formula in `CosetWithoutInverses.lean`, Conjecture 24 in `Conjecture24.lean`, the
 diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
 `DirectedBinaryThreeCycles.lean`, the mode in `DirectedThreeCycles01iMode.lean` and the mode in
-`AllThreeCyclesMode.lean` and the growth cells in `PrefixDownCyclesGrowth.lean`, and passed all nine. The
+`AllThreeCyclesMode.lean`, the growth cells in `PrefixDownCyclesGrowth.lean` and the mean in
+`DownCyclesInverseMean.lean`, and passed all ten. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -34,6 +35,7 @@ you find a problem, please open an issue.
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row 3-cyc, Mode column | Most frequent distance from the identity in the Cayley graph of A_n with all 3-cycles is D − 0\|1, D = ⌊n/2⌋ | False in both orders of 0\|1: as printed (0 for even n) at n = 4; in the swapped order (0 for odd n), which fits the paper's data, at n = 27 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Pref.cyc, Skew and Kurt columns | For the Cayley digraph of S_n with the prefix cycles (0 1 … j−1), without inverses, the skewness of the growth tends to −1.25 and the (excess) kurtosis tends to 1.55 | Both false. For every n ≥ 7 the skewness is at most −1.268 and the kurtosis at least 1.669; the limits are about −1.272 and 1.705 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Down.cyc, Mean column | For the Cayley digraph of S_n with the cycles (i i+1 … j), without inverses, the mean distance from the identity is ≈ 0.86n | False as a leading term. The mean is exactly n − H_n, so Mean/n → 1 | [cayleypy-2509.19162](cayleypy-2509.19162) |
+| Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162), Table 4, row Down.cyc+I, Mean column | For the Cayley graph of S_n with the cycles (i i+1 … j) and their inverses, the mean distance from the identity is ≈ 0.75n | False as a leading term. The distance is n − LIS (Ulam's metric), so n − 6⌊√n⌋ − 7 ≤ Mean ≤ n and Mean/n → 1 | [cayleypy-2509.19162](cayleypy-2509.19162) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjectures 12, 13 and 27 | Last layers, diameters and eccentricities of graphs that consecutive cycles generate | All three false as printed | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195), Conjecture 17 | Diameter of the 3-rotation graph on words where only the largest letter repeats | True; proved for every repeat count D ≥ 2 | [cayleypy-2603.22195](cayleypy-2603.22195) |
 | Extension of Conjecture 17 of [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) | Largest distance from the sorted word for every word with a repeated letter | New theorem: ⌈M/2⌉ for every such word | [cayleypy-2603.22195](cayleypy-2603.22195) |
@@ -260,6 +262,37 @@ The file also proves these entries of the two rows: the diameter n − 1 of both
 `down_diameter`), the mode n − 1 of Pref.cyc for n ≥ 3 (`pref_mode`), and the exact Pref.cyc mean
 n − Σ_{l=1}^{n} 1/l!, printed as n − 1.7 (`pref_mean`). We found no earlier statement that these entries
 fail.
+
+## Down cycles with inverses
+
+Table 4 of arXiv:2509.19162 also lists the Cayley graph of S_n that the cycles (i i+1 … j), 0 ≤ i < j < n,
+and their inverses generate. This is row Down.cyc+I: the CayleyPy function `down_cycles` with inverses added.
+Its Mean cell is ≈ 0.75n. The table marks this value as a conjecture of the CayleyPy project. The paper obtains
+such values as fits for small n and gives them as conjectures for the leading term at large n.
+
+One generator moves one entry of the array to a different position. So the distance of w from the identity is
+n − LIS(w), where LIS(w) is the length of a longest increasing subsequence of w. This is Ulam's metric (Ulam
+1972; see [Aldous and Diaconis 1999](https://doi.org/10.1090/S0273-0979-99-00796-X)).
+`DownCyclesInverseMean.lean` proves the following:
+
+* The distance of w is n − LIS(w) (theorem `downI_dist`). The layer d is the set of permutations with
+  LIS = n − d (`downI_growth`). The diameter is n − 1 (`downI_diameter`), as the row says.
+* The mean of LIS over all n! permutations is at most 6⌊√n⌋ + 7 (`expected_lis_le`). This is a first-moment
+  bound. The argument goes back to Hammersley (1972).
+* Hence n − 6⌊√n⌋ − 7 ≤ Mean ≤ n (`downI_mean_ge`, `downI_mean_le`), and Mean/n ≥ 0.9 for every n ≥ 10000
+  (`downI_mean_div_ge`). So Mean/n → 1 (`downI_mean_div_tendsto`), and Mean/n does not tend to 0.75
+  (`downI_mean_not_tendsto`).
+
+By Logan and Shepp (1977) and Vershik and Kerov (1977), the mean of LIS is asymptotic to 2√n. So the mean
+distance is n − 2√n + o(√n). [Baik, Deift and Johansson (1999)](https://arxiv.org/abs/math/9810105) give the
+next term, of order n^{1/6}. This file does not prove these asymptotics. A Lean proof that the mean of LIS is
+asymptotic to 2√n is in [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
+(`Equiv.Perm.vershikKerov_uniformExpectedLis_tendsto`). The bound in this file is a short self-contained one.
+
+A separate computation (not in Lean) gives the exact mean n − E[LIS]. Mean/n is 0.567 at n = 10 and 0.629 at
+n = 15. It reaches 0.75 first at n = 40. The increments of the mean are 0.72 to 0.77 for n = 10 to 15. So 0.75
+matches the slope of the data for small n. It is not the leading coefficient, which is 1. We found no earlier
+statement that this entry fails.
 
 ## Consecutive cycles in CayleyPy-4
 
