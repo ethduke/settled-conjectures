@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these proofs, please cite this repository."
+title: "Settled conjectures: Lean 4 proofs of claims from arXiv papers and the OEIS"
+type: software
+authors:
+  - name: "ethduke"
+repository-code: "https://github.com/ethduke/settled-conjectures"
+license: MIT
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal proof
+  - Cayley graphs
+  - AI-written proofs
+abstract: >-
+  Lean 4 proofs that settle open claims from recent arXiv papers and the OEIS. AI tools (Claude) wrote the
+  proofs. The Lean kernel checked them. No human compared the Lean statements with the sources.

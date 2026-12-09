@@ -3,7 +3,9 @@
 This repository contains Lean 4 proofs that settle open claims from seven sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
-[DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
+- [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
+- [STATEMENTS.md](STATEMENTS.md) gives the file and line of each main theorem.
+- [AI_REPORT.md](AI_REPORT.md) tells you how the proofs were made, what was checked and what the gaps are.
 
 ## Sources
 
