@@ -8,7 +8,7 @@ short "AI proof report" in place of a paper.
 - AI tools wrote all Lean code and all text in this repository. The AI is not an author.
 - One person (GitHub account `ethduke`) selected the goals, approved each publication and is responsible for the
   repository.
-- Models: Claude models from Anthropic. The helper agents were Claude Opus and Claude Sonnet.
+- Models: Claude Fable 5.2 (Anthropic) as the primary agent. The helper agents were Claude Opus and Claude Sonnet.
 - Harness: Claude Code, with Lean 4.33.1 and Mathlib on a laptop.
 - Dates: 2026-11-29 to 2026-12-09.
 
