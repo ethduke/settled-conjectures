@@ -1,5 +1,7 @@
 # Settled conjectures
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
+
 This repository contains Lean 4 proofs that settle open claims from seven sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
@@ -90,6 +92,10 @@ Each main theorem uses only the axioms `propext`, `Classical.choice` and `Quot.s
 AI tools (Claude) wrote the proofs. An independent AI referee compared most Lean statements with their sources
 (see [DETAILS.md](DETAILS.md#review)). A human did not review this work yet. If you find a problem, please open
 an issue.
+
+## How to cite
+
+Cite the Zenodo record: [doi:10.5281/zenodo.25024813](https://doi.org/10.5281/zenodo.25024813). This DOI always gives the latest version.
 
 ## License
 

@@ -4,6 +4,7 @@ title: "Settled conjectures: Lean 4 proofs of claims from arXiv papers and the O
 type: software
 authors:
   - name: "ethduke"
+doi: 10.5281/zenodo.25024813
 repository-code: "https://github.com/ethduke/settled-conjectures"
 license: MIT
 keywords:
