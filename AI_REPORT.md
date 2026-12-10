@@ -10,6 +10,8 @@ short "AI proof report" in place of a paper.
   repository.
 - Models: Claude Fable 5.2 (Anthropic) as the primary agent. The helper agents were Claude Opus and Claude Sonnet.
   The AI referee for `CubicPancakeGirth.lean` was GLM-5.4 (Z.ai), a model from a different company.
+  GLM-5.4 agents also found the candidate claim for `IntervalTransmissionIrregular.lean`; Claude agents
+  checked it, wrote the proof and refereed it.
 - Harness: Claude Code, with Lean 4.33.1 and Mathlib on a laptop.
 - Dates: 2026-11-29 to 2026-12-10.
 

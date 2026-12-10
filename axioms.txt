@@ -168,3 +168,7 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'MostarOdd.levelGraph_mostar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MostarOdd.mostar_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MostarOdd.F9_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== transmission-2010.11014/IntervalTransmissionIrregular.lean (exit 0, 27 s)
+'IntervalTransmissionIrregular.conjecture_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTransmissionIrregular.not_isIntervalTransmissionIrregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTransmissionIrregular.G7_isIntervalTransmissionIrregular' depends on axioms: [propext, Classical.choice, Quot.sound]

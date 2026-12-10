@@ -17,7 +17,7 @@ model (GLM-5.4) was the referee for `CubicPancakeGirth.lean`. It compared the st
 the paper and checked the method by hand, and it passed the file. It did not compile the file. An independent
 AI referee checked `TrotignonSelfComplementary.lean`. At first it failed the file: the Lean statement allowed
 k = 0, so the empty graph refuted it trivially. After the fix (k ≥ 1), it passed the file. An independent AI referee also checked `MostarOddRealizable.lean`
-and passed it. The
+and passed it. An independent AI referee also checked `IntervalTransmissionIrregular.lean` and passed it. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -553,6 +553,26 @@ finds three cells that differ: the paper lists no 9-vertex graph with Mostar ind
 9-vertex member of the p = 7 family in the file is one of them); for Mostar index 6 on 6 vertices the paper
 gives 3 and the enumeration 7; for Mostar index 9 on 8 vertices the paper gives 5 and the enumeration 3. These
 counts are a computer check, not in Lean. We found no earlier answer to Problem 1.
+
+## Transmission irregular graphs
+
+The transmission of a vertex v is the sum of the distances from v to all other vertices. A graph is
+transmission irregular if no two vertices have the same transmission. It is interval transmission irregular if,
+in addition, the transmissions are consecutive integers. S. Al-Yakoob and D. Stevanović, On interval
+transmission irregular graphs ([arXiv:2010.11014](https://arxiv.org/abs/2010.11014), v1, 2020), found no such
+graph on 10, 14, 18 or 22 vertices. In the last paragraph of the paper they conjecture that no interval
+transmission irregular graph has 4k + 2 vertices.
+
+The conjecture is true, and the proof is short. The sum of all transmissions is twice the Wiener index, so it is
+even. If the transmissions are a, a + 1, …, a + n − 1, their sum is na + n(n − 1)/2. For n = 4k + 2 this sum
+is odd. `IntervalTransmissionIrregular.lean` proves this for every graph on 4k + 2 vertices, connected or not
+(theorem `not_isIntervalTransmissionIrregular`), and for the conjecture as stated (`conjecture_true`). To show
+that the definition is not empty, the file also checks the 7-vertex interval transmission irregular graph with
+transmissions 7, 8, …, 13 (`G7_isIntervalTransmissionIrregular`).
+
+We read the papers that cite the source and found no earlier proof. The journal version (J. Appl. Math. Comput.
+68 (2022) 45-68, [doi:10.1007/s12190-021-01513-0](https://doi.org/10.1007/s12190-021-01513-0)) was not
+available to us. Thus we settle the conjecture as it is stated in arXiv v1.
 
 ## Circles with reciprocal products
 

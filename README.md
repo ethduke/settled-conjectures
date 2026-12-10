@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from ten sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from eleven sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -23,6 +23,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
+| ITI | Al-Yakoob and Stevanović, [arXiv:2010.11014](https://arxiv.org/abs/2010.11014) |
 
 ## Results
 
@@ -88,6 +89,12 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Claim | Result | Files |
 |---|---|---|
 | Mostar, Problem 1: are any odd integers greater than one infinitely realizable by the Mostar index? Are all of them? | Yes, all of them: every odd p > 1 is the Mostar index of infinitely many non-isomorphic finite simple connected graphs | [mostar-2312.13083](mostar-2312.13083) |
+
+### Transmission irregular graphs
+
+| Claim | Result | Files |
+|---|---|---|
+| ITI, conjecture at the end of arXiv v1: no interval transmission irregular graph has 4k + 2 vertices | True for all k. The proof also covers graphs that are not connected | [transmission-2010.11014](transmission-2010.11014) |
 
 ### Circles of integers
 
