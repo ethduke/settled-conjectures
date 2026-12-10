@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from eight sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from nine sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -21,6 +21,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | CayleyPy-4 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) |
 | A322069 | Sun, [OEIS A322069](https://oeis.org/A322069) |
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
+| Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
 
 ## Results
 
@@ -74,6 +75,12 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 |---|---|---|
 | KS: the girth of the cubic pancake graph with the generators r_(n−3), r_(n−2), r_n is 28 for 19 ≤ n ≤ 33, and possibly for all n ≥ 19 | False. The girth is 24 for all n ≥ 16 | [pancake-2201.05733](pancake-2201.05733) |
 | KS: the table of computed girths for 5 ≤ n ≤ 19 | Correct for n ≤ 18. Wrong at n = 19 | [pancake-2201.05733](pancake-2201.05733) |
+
+### Self-complementary graphs
+
+| Claim | Result | Files |
+|---|---|---|
+| Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. A 16-vertex graph has none of the three | [trotignon-1308.6139](trotignon-1308.6139) |
 
 ### Circles of integers
 

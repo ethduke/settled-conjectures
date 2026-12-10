@@ -14,7 +14,9 @@ diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean`
 `AllThreeCyclesMode.lean`, the growth cells in `PrefixDownCyclesGrowth.lean`, the mean in
 `DownCyclesInverseMean.lean` and the mean in `ZeroIJThreeCyclesMean.lean`, and passed all eleven. A different AI
 model (GLM-5.4) was the referee for `CubicPancakeGirth.lean`. It compared the statements with quotations from
-the paper and checked the method by hand, and it passed the file. It did not compile the file. The
+the paper and checked the method by hand, and it passed the file. It did not compile the file. An independent
+AI referee checked `TrotignonSelfComplementary.lean`. At first it failed the file: the Lean statement allowed
+k = 0, so the empty graph refuted it trivially. After the fix (k ≥ 1), it passed the file. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -489,6 +491,30 @@ for n + 1 into the same walk for n. A pair of words with the same product for n 
 We found no earlier correction of the value 28 and no earlier statement of the girth 24. A later paper with the
 same first author ([arXiv:2511.16959](https://arxiv.org/abs/2511.16959)) gives girths of such graphs for
 n ≤ 10 only.
+
+## Self-complementary graphs
+
+A graph is self-complementary if it is isomorphic to its complement. N. Trotignon,
+[On the structure of self-complementary graphs](https://arxiv.org/abs/1308.6139) (extended abstract in Electron.
+Notes Discrete Math. 22 (2005) 79-82), states Conjecture 3.2: every self-complementary graph on 4k vertices
+has an induced 5-cycle, a skew partition or a symmetric partition. Both partitions have four non-empty parts A,
+B, C and D. In a skew partition, A has no edge to B and C is complete to D. In a symmetric partition, A is
+complete to B, C is complete to D, A has no edge to D and B has no edge to C.
+
+`TrotignonSelfComplementary.lean` gives a self-complementary graph `G16` on 16 vertices with none of the three
+(theorem `G16_counterexample`). It has 60 edges, and the permutation (0 1 … 7)(8 9 … 15) maps it onto its
+complement. The theorem `not_conjecture` is the negation of the conjecture, with k ≥ 1 as in the paper. The
+kernel checks the three negative properties by computation. For the partitions, the file proves that a short
+search is sound: for skew partitions it uses the form of Chvátal (`hasSkewPartition_iff`), and for symmetric
+partitions it searches the set A ∪ C.
+
+Y. Cao, H. Chen and S. Wang ([Self-complementary (pseudo-)split graphs](https://arxiv.org/abs/2312.10413), LATIN
+2024) prove the conjecture for split graphs. They state it without the condition on 4k vertices. That form
+already fails on 9 vertices, for the Paley graph K3 □ K3 (a computer check, not in Lean). So the new point here
+is the form with 4k vertices. A computer search shows that every self-complementary graph on 4, 8 or 12 vertices
+satisfies the conjecture, so 16 is the smallest order of a counterexample. This search uses Gibbs's theorem on
+antimorphisms, and it is not proved in Lean. We found no earlier published counterexample. An unpublished 2023
+manuscript of Cao, Chen and Wang on this conjecture was not available to us.
 
 ## Circles with reciprocal products
 
