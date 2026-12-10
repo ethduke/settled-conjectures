@@ -16,7 +16,8 @@ diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean`
 model (GLM-5.4) was the referee for `CubicPancakeGirth.lean`. It compared the statements with quotations from
 the paper and checked the method by hand, and it passed the file. It did not compile the file. An independent
 AI referee checked `TrotignonSelfComplementary.lean`. At first it failed the file: the Lean statement allowed
-k = 0, so the empty graph refuted it trivially. After the fix (k ≥ 1), it passed the file. The
+k = 0, so the empty graph refuted it trivially. After the fix (k ≥ 1), it passed the file. An independent AI referee also checked `MostarOddRealizable.lean`
+and passed it. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -515,6 +516,43 @@ is the form with 4k vertices. A computer search shows that every self-complement
 satisfies the conjecture, so 16 is the smallest order of a counterexample. This search uses Gibbs's theorem on
 antimorphisms, and it is not proved in Lean. We found no earlier published counterexample. An unpublished 2023
 manuscript of Cao, Chen and Wang on this conjecture was not available to us.
+
+## Mostar index
+
+The Mostar index of a connected graph is the sum over all edges uv of |n_u − n_v|, where n_u is the number of
+vertices closer to u than to v. A. Alizadeh, N. Bašić, I. Damnjanović, T. Došlić, T. Pisanski, D. Stevanović
+and K. Xu, Solving the Mostar index inverse problem, J. Math. Chem. 62 (2024) 1079-1093
+([arXiv:2312.13083](https://arxiv.org/abs/2312.13083), [doi:10.1007/s10910-024-01581-0](https://doi.org/10.1007/s10910-024-01581-0)),
+call an integer p infinitely realizable if infinitely many graphs have Mostar index p. They prove that every
+even integer is infinitely realizable (Proposition 9) and that no graph has Mostar index 1 (Proposition 7).
+Their Problem 1 asks: are there any odd integers greater than one that are infinitely realizable, are all of
+them, and if not all, which ones? They write that they do not know a single such odd integer.
+L. Alex and K. C. Das, Symmetry 17 (2025) 291 ([doi:10.3390/sym17020291](https://doi.org/10.3390/sym17020291)),
+still list this case as open.
+
+The answer is yes for every odd p > 1. `MostarOddRealizable.lean` proves the following:
+
+* For every odd p > 1 there are connected simple graphs with Mostar index p on infinitely many numbers of
+  vertices (theorem `main_all`). Graphs of different orders are not isomorphic, so these are infinitely many
+  different graphs. The theorem `main` is the case p = 9.
+* The graphs are cyclic level graphs: the levels form a cycle, each level is a clique or an independent set,
+  and consecutive levels are completely joined. The file proves the distance formula for these graphs
+  (`levelGraph_dist`) and a formula for the Mostar index as a sum over consecutive levels (`levelGraph_mostar`).
+* F9(k) has 6k + 3 vertices and Mostar index 9 for every k ≥ 1 (`F9_mostar`), and its maximum degree is 4
+  (`F9_degree_le`). Q3(k) has 10k + 9 vertices and Mostar index 3 (`Q3_mostar`). Q5(t) has 8t + 6 vertices
+  and Mostar index 5 (`Q5_mostar`). F9(k) with some odd levels made independent gives every odd p ≥ 7
+  (`F9holes_mostar_3`, `F9holes_mostar_9`).
+
+With Propositions 7 and 9 of the paper, which are not formalized here, every nonnegative integer except 1 is
+infinitely realizable. A computer search found the families. The search is not part of the proof: the file
+proves each family for all sizes. The paper itself uses layered graphs, with one graph for each odd p, and
+cyclic level graphs for the even case.
+
+Table 2 of the paper counts the graphs with a given small Mostar index on n vertices. A computer enumeration
+finds three cells that differ: the paper lists no 9-vertex graph with Mostar index 7, but there are 4 (the
+9-vertex member of the p = 7 family in the file is one of them); for Mostar index 6 on 6 vertices the paper
+gives 3 and the enumeration 7; for Mostar index 9 on 8 vertices the paper gives 5 and the enumeration 3. These
+counts are a computer check, not in Lean. We found no earlier answer to Problem 1.
 
 ## Circles with reciprocal products
 

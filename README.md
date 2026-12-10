@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from nine sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from ten sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -22,6 +22,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | A322069 | Sun, [OEIS A322069](https://oeis.org/A322069) |
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
+| Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
 
 ## Results
 
@@ -81,6 +82,12 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Claim | Result | Files |
 |---|---|---|
 | Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. A 16-vertex graph has none of the three | [trotignon-1308.6139](trotignon-1308.6139) |
+
+### Mostar index
+
+| Claim | Result | Files |
+|---|---|---|
+| Mostar, Problem 1: are any odd integers greater than one infinitely realizable by the Mostar index? Are all of them? | Yes, all of them: every odd p > 1 is the Mostar index of infinitely many connected graphs | [mostar-2312.13083](mostar-2312.13083) |
 
 ### Circles of integers
 

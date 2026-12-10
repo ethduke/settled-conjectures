@@ -155,3 +155,16 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'Trotignon.not_conjectureCCW' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Trotignon.isSelfComplementary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Trotignon.hasSkewPartition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== mostar-2312.13083/MostarOddRealizable.lean (exit 0, 64 s)
+'MostarOdd.main_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.F9_mostar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.Q3_mostar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.Q5_mostar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.F9holes_mostar_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.F9holes_mostar_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.levelGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.levelGraph_mostar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.mostar_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarOdd.F9_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
