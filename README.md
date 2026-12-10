@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from seven sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from eight sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -20,6 +20,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | CayleyPy-3 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162) |
 | CayleyPy-4 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) |
 | A322069 | Sun, [OEIS A322069](https://oeis.org/A322069) |
+| KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 
 ## Results
 
@@ -67,6 +68,13 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Conjecture 24: diameter for wrapped 3-cycles | True for all n ≥ 4 | `Conjecture24.lean` |
 | Conjecture 26: diameters for wrapped 3-cycles and 4-cycles | k = 3 part true. k = 4 part false at n = 36 | `Conjecture26.lean` |
 
+### Pancake graphs
+
+| Claim | Result | Files |
+|---|---|---|
+| KS: the girth of the cubic pancake graph with the generators r_(n−3), r_(n−2), r_n is 28 for 19 ≤ n ≤ 33, and possibly for all n ≥ 19 | False. The girth is 24 for all n ≥ 16 | [pancake-2201.05733](pancake-2201.05733) |
+| KS: the table of computed girths for 5 ≤ n ≤ 19 | Correct for n ≤ 18. Wrong at n = 19 | [pancake-2201.05733](pancake-2201.05733) |
+
 ### Circles of integers
 
 | Claim | Result | Files |
@@ -82,7 +90,8 @@ Mathlib. Run each file in a Lake project that uses this Mathlib version:
 lake env lean finch-2605.03691/Conjecture4.lean
 ```
 
-Each file takes between 5 seconds and 3 minutes on a laptop.
+Each file takes between 5 seconds and 3 minutes on a laptop, except `CubicPancakeGirth.lean`, which takes
+about 6 minutes.
 
 Each main theorem uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. No proof uses `sorry` or
 `native_decide`. The file `axioms.txt` shows the output of `#print axioms` for each main theorem.

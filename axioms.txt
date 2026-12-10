@@ -140,3 +140,11 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'ZeroIJThreeCyclesMean.zeroij_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroIJThreeCyclesMean.zeroij_dist_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroIJThreeCyclesMean.sum_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== pancake-2201.05733/CubicPancakeGirth.lean (exit 0, 336 s)
+'CubicPancakeGirth.girth_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPancakeGirth.printed_computation_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPancakeGirth.printed_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPancakeGirth.girth_P6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPancakeGirth.girth_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicPancakeGirth.girth_15' depends on axioms: [propext, Classical.choice, Quot.sound]

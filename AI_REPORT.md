@@ -9,6 +9,7 @@ short "AI proof report" in place of a paper.
 - One person (GitHub account `ethduke`) selected the goals, approved each publication and is responsible for the
   repository.
 - Models: Claude Fable 5.2 (Anthropic) as the primary agent. The helper agents were Claude Opus and Claude Sonnet.
+  The AI referee for `CubicPancakeGirth.lean` was GLM-5.4 (Z.ai), a model from a different company.
 - Harness: Claude Code, with Lean 4.33.1 and Mathlib on a laptop.
 - Dates: 2026-11-29 to 2026-12-09.
 
@@ -47,6 +48,8 @@ These proofs were completed, but a check found earlier work. They are not publis
 - No human compared the Lean statements with the sources. This is the most important gap. A proof can be
   correct while its statement is different from the claim in the paper.
 - The AI referee is not independent of the AI that wrote the proofs in the full sense: both are Claude models.
+  The exception is `CubicPancakeGirth.lean`. Its referee was GLM-5.4, which read the file and the quotations
+  from the paper but did not compile the file and did not run its own computation.
 - The AI referee did not compare each statement. It did not compare the Queneau files (`queneau-periods`) and
   some of the Finch and VBB files with their sources.
 - The searches for earlier work can be incomplete. Some CayleyPy table entries are results from older papers

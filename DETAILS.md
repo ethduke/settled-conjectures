@@ -12,7 +12,9 @@ Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also 
 diameter in `DirectedThreeCycles01i.lean`, the refutation in `Conjecture26.lean` and the God's number in
 `DirectedBinaryThreeCycles.lean`, the mode in `DirectedThreeCycles01iMode.lean` and the mode in
 `AllThreeCyclesMode.lean`, the growth cells in `PrefixDownCyclesGrowth.lean`, the mean in
-`DownCyclesInverseMean.lean` and the mean in `ZeroIJThreeCyclesMean.lean`, and passed all eleven. The
+`DownCyclesInverseMean.lean` and the mean in `ZeroIJThreeCyclesMean.lean`, and passed all eleven. A different AI
+model (GLM-5.4) was the referee for `CubicPancakeGirth.lean`. It compared the statements with quotations from
+the paper and checked the method by hand, and it passed the file. It did not compile the file. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -456,6 +458,37 @@ the sum 324 = 6 · 54.
 The table in the paper stops at n = 35, and it agrees with the formulas up to this point. An independent referee
 calculated every value up to n = 35 again. The formula for n ≡ 0 mod 12 uses only the values at n = 12 and n = 24.
 The file does not give the exact value at n = 36.
+
+## Cubic pancake graphs
+
+The pancake graph is the Cayley graph of S_n that the prefix reversals r_2, …, r_n generate. The reversal r_i
+reverses the first i entries of a permutation. [Konstantinova and Son En Gun](https://arxiv.org/abs/2201.05733)
+(Trudy Inst. Mat. Mekh. UrO RAN 28(2), 2022) study the cubic subgraphs that three prefix reversals generate.
+They prove the girths for five generating sets. For the sixth set, {r_(n−3), r_(n−2), r_n}, they give computed
+girths only. This graph is P_n^6. Their table for 5 ≤ n ≤ 19 is 6, 8, 10, 12, 12, 16, 16, 16, 20, 20, 20, 24,
+24, 24, 28. The paper then says that the computations show the girth 28 for every n from 19 to 33, and that one
+can conjecture the same value for all n ≥ 19.
+
+`CubicPancakeGirth.lean` proves the following:
+
+* The girth of P_n^6 is 24 for all n ≥ 16 (theorem `girth_eq_24`). Thus the value 28 is wrong for every n from
+  19 to 33 (`printed_computation_false`), and the conjecture is false (`printed_conjecture_false`).
+* The girth for n = 5 to 15 is as in the table (`girth_5` to `girth_15`). Theorem `girth_P6` gives the girth
+  for every n ≥ 5. So the table is correct for n ≤ 18, and the first wrong value is at n = 19.
+
+The upper bound has a short reason. The word w = r_(n−2) r_(n−3) r_(n−2) r_n r_(n−2) r_(n−3) moves four
+positions in a cycle and does not move the other positions. Thus w⁴ is the identity. For n ≥ 11 the 24 prefixes
+of w⁴ are different permutations, and they make a cycle of length 24.
+
+For the lower bound, a cycle shorter than 24 gives two different reduced words of length at most 12 with the
+same product. For n = 16 to 36 the Lean kernel lists all such words, about 12,000 for each n, and finds no such
+pair. For larger n the proof is by induction. In 12 reversals the entry that starts at position 18 does not
+come to the last three positions. Thus each reversal moves it, and the deletion of this entry changes a walk
+for n + 1 into the same walk for n. A pair of words with the same product for n + 1 is then such a pair for n.
+
+We found no earlier correction of the value 28 and no earlier statement of the girth 24. A later paper with the
+same first author ([arXiv:2511.16959](https://arxiv.org/abs/2511.16959)) gives girths of such graphs for
+n ≤ 10 only.
 
 ## Circles with reciprocal products
 
