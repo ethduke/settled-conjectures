@@ -1,0 +1,72 @@
+{
+  "title": "Settled conjectures: Lean 4 proofs of claims from arXiv papers and the OEIS",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "ethduke"
+    }
+  ],
+  "description": "<p>Lean 4 proofs that settle open claims from recent arXiv papers and the OEIS. Each folder is for one source. <code>README.md</code> lists the results and <code>STATEMENTS.md</code> gives the file and line of each main theorem.</p><p>Folder <code>mostar-2312.13083</code> answers Problem 1 of Alizadeh et al., Solving the Mostar index inverse problem (arXiv:2312.13083): for every odd p &gt; 1 there are infinitely many non-isomorphic finite simple connected graphs with Mostar index p. The graphs are cyclic level graphs: the levels form a cycle, each level is a clique or an independent set, and consecutive levels are completely joined.</p><p>To check a proof, use Lean 4.33.1 and Mathlib at commit 0df444a360eaa60ab8c11dca51a86af692955474 and run, for example, <code>lake env lean mostar-2312.13083/MostarOddRealizable.lean</code>. <code>axioms.txt</code> gives the output of <code>#print axioms</code> for each main theorem.</p><p>AI tools (Claude) wrote the proofs. The Lean kernel checked them. No human compared the Lean statements with the sources. See <code>AI_REPORT.md</code>.</p>",
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal proof",
+    "Mostar index",
+    "inverse problem",
+    "Cayley graphs",
+    "AI-written proofs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2609.16843",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.18522",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2605.03691",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2602.17719",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2509.19162",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2603.22195",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2312.13083",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2201.05733",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1308.6139",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s10910-024-01581-0",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

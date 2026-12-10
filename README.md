@@ -87,7 +87,7 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 
 | Claim | Result | Files |
 |---|---|---|
-| Mostar, Problem 1: are any odd integers greater than one infinitely realizable by the Mostar index? Are all of them? | Yes, all of them: every odd p > 1 is the Mostar index of infinitely many connected graphs | [mostar-2312.13083](mostar-2312.13083) |
+| Mostar, Problem 1: are any odd integers greater than one infinitely realizable by the Mostar index? Are all of them? | Yes, all of them: every odd p > 1 is the Mostar index of infinitely many non-isomorphic finite simple connected graphs | [mostar-2312.13083](mostar-2312.13083) |
 
 ### Circles of integers
 

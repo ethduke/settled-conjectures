@@ -12,6 +12,8 @@ keywords:
   - Mathlib
   - formal proof
   - Cayley graphs
+  - Mostar index
+  - inverse problem
   - AI-written proofs
 abstract: >-
   Lean 4 proofs that settle open claims from recent arXiv papers and the OEIS. AI tools (Claude) wrote the
