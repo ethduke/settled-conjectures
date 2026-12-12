@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from eleven sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from twelve sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -24,6 +24,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
 | ITI | Al-Yakoob and Stevanović, [arXiv:2010.11014](https://arxiv.org/abs/2010.11014) |
+| Smolensky | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
 
 ## Results
 
@@ -95,6 +96,13 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Claim | Result | Files |
 |---|---|---|
 | ITI, conjecture at the end of arXiv v1: no interval transmission irregular graph has 4k + 2 vertices | True for all k. The proof also covers graphs that are not connected | [transmission-2010.11014](transmission-2010.11014) |
+
+### Diameters of symmetric groups
+
+| Claim | Result | Files |
+|---|---|---|
+| Smolensky, Section 3, conjectural formula: the Cayley graph of S_n with the involutions of at most k transpositions has diameter ⌈(n−1)/k⌉ | True for all k ≥ 1 and n ≥ k + 2. For 3 ≤ n ≤ k + 1, below the range of the tables of the paper, the diameter is 2 | [smolensky-2610.08385](smolensky-2610.08385) |
+| Smolensky, Section 3, printed formula for the permutations that move exactly k letters | Misprint. At k = 4, n = 9 the diameter is 3, as in the table of the paper; the printed formula gives 4 | [smolensky-2610.08385](smolensky-2610.08385) |
 
 ### Circles of integers
 

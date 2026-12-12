@@ -17,7 +17,9 @@ model (GLM-5.4) was the referee for `CubicPancakeGirth.lean`. It compared the st
 the paper and checked the method by hand, and it passed the file. It did not compile the file. An independent
 AI referee checked `TrotignonSelfComplementary.lean`. At first it failed the file: the Lean statement allowed
 k = 0, so the empty graph refuted it trivially. After the fix (k ≥ 1), it passed the file. An independent AI referee also checked `MostarOddRealizable.lean`
-and passed it. An independent AI referee also checked `IntervalTransmissionIrregular.lean` and passed it. The
+and passed it. An independent AI referee also checked `IntervalTransmissionIrregular.lean` and passed it. An
+independent AI referee also checked `ExplicitDiameters.lean` (Smolensky) and passed it after corrections to the
+comments. The
 other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
 you find a problem, please open an issue.
 
@@ -573,6 +575,45 @@ transmissions 7, 8, …, 13 (`G7_isIntervalTransmissionIrregular`).
 We read the papers that cite the source and found no earlier proof. The journal version (J. Appl. Math. Comput.
 68 (2022) 45-68, [doi:10.1007/s12190-021-01513-0](https://doi.org/10.1007/s12190-021-01513-0)) was not
 available to us. Thus we settle the conjecture as it is stated in arXiv v1.
+
+## Diameters for involutions
+
+Section 3 of [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) (A. Smolensky, version 1) gives explicit
+formulas for diameters of Cayley graphs of S_n. The paper calls them conjectural and gives no proofs for them.
+One formula is for the involutions that have at most k transpositions: the diameter is ⌈(n−1)/k⌉. A second
+formula is for the permutations that move exactly k letters: ⌈n/(k−1)⌉ for odd k, and
+⌈n/(k−1)⌉ + [n ≡ k−1 mod 2(k−1)] for even k. The tables of the paper start at n = 6.
+
+`ExplicitDiameters.lean` proves the following:
+
+* For every k ≥ 1 and every n ≥ k + 2, the diameter for the involutions with at most k transpositions is
+  ⌈(n−1)/k⌉ (theorem `invol_diameter`). This includes every n ≥ 2k, which is the range of the tables.
+* For every n ≥ 3 the diameter is max(2, ⌈(n−1)/k⌉) (`invol_diameter_max`). Thus for 3 ≤ n ≤ k + 1 the
+  diameter is 2 and the formula gives 1 (`invol_diameter_small`). In this range the generators are all the
+  involutions, and the paper has no table entries there. This shows where the formula is correct. It is not an
+  error in the paper.
+* For the permutations that move exactly 4 of 9 letters, the diameter is 3 (`supp_four_nine`). The printed
+  formula gives 4 (`printed_supp_formula_fails`).
+
+The second formula has a misprint. The table of the paper has the value 3 at k = 4, n = 9. A separate
+computation (not in Lean) compares the printed formula with the table rows for k = 4 to 8 and n ≤ 42. They
+disagree exactly when n ≡ k−1 mod 2(k−1). When the cases for odd k and even k are exchanged, the formula agrees
+with all these entries. The Lean file proves only the case k = 4, n = 9. It does not prove a corrected formula.
+It does not treat the third family of the section, the cycles of length at most k.
+
+The proof of the first formula uses the rank of a permutation: n minus the number of its cycles. A
+transposition changes the rank by at most 1, so a generator changes it by at most k, and an n-cycle has rank
+n − 1. This gives the lower bound. For the upper bound, every permutation is a product of two involutions
+whose ranks add up to its rank and differ by at most 1. Thus two generators are sufficient when the rank is at
+most 2k. When the rank is larger, one generator decreases it by k.
+
+The proof is elementary. That every permutation is a product of two involutions is classical. The result is
+near to known results: Subercaseaux (2026, Lemma 14) gives ⌈(n−1)/(k−1)⌉ for the permutations that move at
+most k letters, Phongpattanacharoen and Siemons treat one class of involutions, and Ghaffari and Mostaghim
+(Trans. Comb. 6(3), 2017) treat products of k transpositions. The generating set here is different from each
+of these. We found no earlier proof of this formula and no earlier note of the misprint. We could not read
+MathOverflow question 512777, which the paper cites. Two Lean projects formalize the main theorem of the paper
+(one by the author, one in google-deepmind/formal-papers-2026). They do not include Section 3.
 
 ## Circles with reciprocal products
 

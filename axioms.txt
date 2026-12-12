@@ -172,3 +172,12 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'IntervalTransmissionIrregular.conjecture_true' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalTransmissionIrregular.not_isIntervalTransmissionIrregular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalTransmissionIrregular.G7_isIntervalTransmissionIrregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== smolensky-2610.08385/ExplicitDiameters.lean (exit 0, 30 s)
+'SmolenskyExplicitDiameters.invol_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmolenskyExplicitDiameters.invol_diameter_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmolenskyExplicitDiameters.invol_diameter_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmolenskyExplicitDiameters.invol_diameter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmolenskyExplicitDiameters.ceil_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmolenskyExplicitDiameters.supp_four_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmolenskyExplicitDiameters.printed_supp_formula_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
