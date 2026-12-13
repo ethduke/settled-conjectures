@@ -200,3 +200,9 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'A403472.uniqueRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A403472.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A403472.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== oeis-a001840/A001840.lean (exit 0, 5 s)
+'A001840.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A001840.floor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A001840.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A001840.main' depends on axioms: [propext, Classical.choice, Quot.sound]

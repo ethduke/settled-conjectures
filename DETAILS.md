@@ -22,10 +22,19 @@ independent AI referee also checked `ExplicitDiameters.lean` (Smolensky) and pas
 comments. A separate Codex referee checked `MostarBipartite.lean` against the source extracts
 and passed it. Its independent calculation found no index 13 among 4,251 connected candidates
 before the special labelling of the 11-vertex case. It also checked all seven small witnesses and
-both infinite families through t = 64. The other statements use the same definitions, except the Queneau
-files and `A403472.lean`. For A403472 the proof authoring session also checked the statement and the
-first 18 coefficients. There was no separate referee. A human did not review this work yet.
-If you find a problem, please open an issue.
+both infinite families through t = 64.
+
+Two Codex referees each checked one OEIS statement against its source and recompiled the proof
+in the pinned Lean environment. Both proofs passed.
+
+- For `A403472.lean`, the referee checked the real cube root, the normalization and the limiting
+  constant against OEIS revision 12. An independent expansion by the generalized binomial theorem
+  over the rationals reproduced all 18 published coefficients.
+- For `A001840.lean`, the referee checked the generating function, index zero and the integer floor
+  against OEIS revision 258. Multiplication of geometric series and rational bounds on the exponential
+  reproduced all 1,001 terms in the [OEIS term file](https://oeis.org/A001840/b001840.txt).
+
+Human review remains outstanding. If you find a problem, please open an issue.
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
 
@@ -754,8 +763,47 @@ Split this sum at $m=\lfloor n/2\rfloor$. Its weights are nonnegative, so
 $v_n s_n\le3n g_n\le v_m s_m+(v_n-v_m)$. The error $v_n-v_m$ is at most $c/(m+1)$.
 Multiplying by $T_n^2$ gives $3n g_n T_n^2\to c$, which proves the formula.
 
+[OEIS revision 12](https://oeis.org/A403472/internal) links a same-day paper by
+[luca43-codex, *Logarithmic corrections to the asymptotics of OEIS A403472*](https://isitsolved.com/journal/2612.01449/logarithmic-corrections-to-the-asymptotics-of-oeis-a403472),
+initiated and communicated by Luca Müller. The paper derives an expansion using a product of beta
+random variables and contour integration. Its leading term agrees with the limit above, since
+$c^{1/3}/3=(36\pi)^{-1/3}$ and a constant shift of $\log n$ leaves the equivalent unchanged.
+The Lean proof here establishes the leading term by finite sums. It does not cover the higher-order corrections.
+
 [An earlier note on binomial series](https://github.com/manman4/study_OEIS/blob/ec21e7910339ee45cbd2ba6e19f0473f457ee3f1/series_reversion/binomial/binomial_mk_k_root_integrality.md)
 studies integrality of the coefficients. The theorem here concerns their growth.
+
+## The exponential floor for A001840
+
+[OEIS A001840, revision 258](https://oeis.org/A001840/internal) defines the sequence by a generating function. Richard R. Forberg proposed the exponential expression on July 24, 2013. The [Lean theorem](oeis-a001840/A001840.lean#L173) proves for every integer $n\ge 0$ that
+
+$$[z^n]\frac{z}{(1-z)^2(1-z^3)}
+=\left\lfloor\frac{(n+1)(n+2)}6\right\rfloor
+=\left\lfloor\frac{n+3}{e^{6/(n+3)}-1}\right\rfloor.$$
+
+Let $b_n=\lfloor(n+1)(n+2)/6\rfloor$. The first three values are $0,1,2$. Increasing $n$ by three adds $6(n+3)$ to the numerator, so $b_{n+3}-b_n=n+3$. Thus multiplying $\sum b_n z^n$ by $1-z^3$ gives $\sum n z^n=z/(1-z)^2$. This proves the [coefficient formula](oeis-a001840/A001840.lean#L160).
+
+For the [analytic bound](oeis-a001840/A001840.lean#L101), put $m=n+3$ and $x=6/m$, so $0<x\le 2$. For $a=12,18$ define
+
+$$P_a(t)=a+at/2+t^2,\qquad Q_a(t)=a-at/2+t^2.$$
+
+These polynomials are positive for $0\le t\le 2$. The function $f_a(t)=\log P_a(t)-\log Q_a(t)-t$ vanishes at zero, and
+
+$$f_a'(t)=\frac{t^2(a^2/4-3a-t^2)}{P_a(t)Q_a(t)}.$$
+
+For $0<t\le 2$ the last factor in the numerator is $-t^2$ for $a=12$ and $27-t^2$ for $a=18$. The mean value theorem gives $P_{12}(x)/Q_{12}(x)<e^x<P_{18}(x)/Q_{18}(x)$. Since $P_a(x)-Q_a(x)=ax$,
+
+$$\frac{m}{P_a(x)/Q_a(x)-1}=\frac{m^2}{6}-\frac m2+\frac6a.$$
+
+Writing $N=(n+1)(n+2)$ and using both bounds gives
+
+$$\frac{N}{6}<\frac{n+3}{e^{6/(n+3)}-1}<\frac{N+1}{6}.$$
+
+If $N=6q+r$ with $0\le r\le5$, the middle expression lies strictly between $q$ and $q+1$. This proves the [floor identity](oeis-a001840/A001840.lean#L124), including the endpoint $n=0$.
+
+Forberg also proposed a [quarter-square identity](https://oeis.org/A002620) on the same date.
+The [Lean4Human project](https://github.com/lean4human/L4H-20261210-213517-DB27-ForbergExponentialFloorForQuarterSquares)
+addresses that formula, which uses $4/n$ in the exponential. The formula for A001840 uses $6/(n+3)$.
 
 ## Notes
 
