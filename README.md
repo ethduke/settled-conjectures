@@ -92,11 +92,18 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Mostar, Problem 1: are any odd integers greater than one infinitely realizable by the Mostar index? Are all of them? | Yes, all of them: every odd p > 1 is the Mostar index of infinitely many non-isomorphic finite simple connected graphs | [mostar-2312.13083](mostar-2312.13083) |
 | Mostar, Problem 6 in arXiv v1. Which indices occur for connected bipartite graphs? | Every nonnegative integer except 1, 3, 5 and 13 | [mostar-bipartite-2312.13083](mostar-bipartite-2312.13083) |
 
+**Formal verification of the exclusion of 13.** To our knowledge,
+[`MostarBip.no_thirteen`](mostar-bipartite-2312.13083/MostarBipartite.lean#L1772)
+is the first formally verified proof that no finite simple connected bipartite graph has
+Mostar index 13. Lean checks the [reduction to ten cases](DETAILS.md#why-the-four-exceptions-cannot-occur),
+proves that the enumeration covers every candidate and verifies the index computation.
+
+[vmoney12's earlier computational solution](https://github.com/vmoney12/math-conjecture-hunts/blob/951b339f8ed1de7762f0ec15cd6d4ce139039f8d/chemical-indices/mostar-inverse/README.md)
+already gives the [full classification for Problem 6](DETAILS.md#mostar-indices-of-connected-bipartite-graphs),
+including the exclusion of 13 and a witness for 9.
 The [source paper](https://arxiv.org/abs/2312.13083v1) gives the even values and excludes 1.
 [Alex and Indulal](https://pjm.ppu.edu/paper/1828-inverse-problem-mostar-index-chemical-trees-and-unicyclic-graphs)
 give the parity rule and constructions that cover 7, 11 and all odd values from 15 onwards.
-The [proof of Problem 6](DETAILS.md#mostar-indices-of-connected-bipartite-graphs) also gives a
-bipartite graph of index 9 and excludes 3, 5 and 13.
 
 ### Transmission irregular graphs
 

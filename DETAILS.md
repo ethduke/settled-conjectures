@@ -576,8 +576,16 @@ prove the parity rule for bipartite graphs in Theorem 2.2. The even cycles with 
 in their proof of Theorem 2.11 are bipartite. These constructions already give 7, 11 and every
 odd value at least 15. Their exclusion of 9 and 13 applies to unicyclic graphs.
 
-We found no earlier solution of Problem 6. The additional steps for the classification are a
-bipartite witness for 9 and exclusions of 3, 5 and 13. The file proves both directions in Lean.
+[vmoney12's computational solution](https://github.com/vmoney12/math-conjecture-hunts/blob/951b339f8ed1de7762f0ec15cd6d4ce139039f8d/chemical-indices/mostar-inverse/README.md)
+in a snapshot dated 27 November 2026 (UTC) already gives the full classification. It reports
+an exhaustive search excluding 13 and supplies a bipartite witness for 9.
+
+Our Lean proof verifies both directions of the classification. In particular,
+[`MostarBip.no_thirteen`](mostar-bipartite-2312.13083/MostarBipartite.lean#L1772)
+proves the exclusion of 13 for graphs of every finite order. Lean checks the reduction to
+ten cases, the completeness of the enumeration and the computation of the index from the
+graph distances. As of 13 December 2026, we know of no earlier proof-assistant verification
+of this exclusion.
 
 ### Why the four exceptions cannot occur
 

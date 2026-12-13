@@ -13,8 +13,11 @@ keywords:
   - formal proof
   - Cayley graphs
   - Mostar index
+  - bipartite graphs
   - inverse problem
   - AI-written proofs
 abstract: >-
-  Lean 4 proofs that settle open claims from recent arXiv papers and the OEIS. AI tools (Claude) wrote the
-  proofs. The Lean kernel checked them. No human compared the Lean statements with the sources.
+  Lean 4 proofs of claims from arXiv papers and the OEIS. The collection includes a formal
+  classification of the Mostar indices of finite simple connected bipartite graphs and a
+  verified exhaustive proof that 13 cannot occur. Claude and Codex wrote the proofs.
+  The Lean kernel checked them. No human compared the Lean statements with the sources.
