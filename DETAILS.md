@@ -4,7 +4,7 @@ This file gives the background, the method and the earlier work for each result 
 
 ## Review
 
-AI tools (Claude) wrote the proofs. An independent AI referee compared eleven Lean statements with their
+AI tools (Claude and Codex) wrote the proofs. An independent AI referee compared eleven Lean statements with their
 sources, line by line: Conjecture 4 of arXiv:2609.16843, Conjectures 3 and 4 of arXiv:2605.03691, both items of
 arXiv:2602.17719, Conjecture 13 of arXiv:2509.19162, Conjectures 12, 13, 17 and 27 of arXiv:2603.22195 and
 Conjecture 2 of OEIS A322069. All eleven passed. An independent AI referee also checked the general theorem in
@@ -19,9 +19,11 @@ AI referee checked `TrotignonSelfComplementary.lean`. At first it failed the fil
 k = 0, so the empty graph refuted it trivially. After the fix (k ≥ 1), it passed the file. An independent AI referee also checked `MostarOddRealizable.lean`
 and passed it. An independent AI referee also checked `IntervalTransmissionIrregular.lean` and passed it. An
 independent AI referee also checked `ExplicitDiameters.lean` (Smolensky) and passed it after corrections to the
-comments. The
-other statements use the same definitions, except the Queneau files. A human did not review this work yet. If
-you find a problem, please open an issue.
+comments. A separate Codex referee checked `MostarBipartite.lean` against the source extracts
+and passed it. Its independent calculation found no index 13 among 4,251 connected candidates
+before the special labelling of the 11-vertex case. It also checked all seven small witnesses and
+both infinite families through t = 64. The other statements use the same definitions, except the Queneau
+files. A human did not review this work yet. If you find a problem, please open an issue.
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
 
@@ -555,6 +557,80 @@ finds three cells that differ: the paper lists no 9-vertex graph with Mostar ind
 9-vertex member of the p = 7 family in the file is one of them); for Mostar index 6 on 6 vertices the paper
 gives 3 and the enumeration 7; for Mostar index 9 on 8 vertices the paper gives 5 and the enumeration 3. These
 counts are a computer check, not in Lean. We found no earlier answer to Problem 1.
+
+## Mostar indices of connected bipartite graphs
+
+Problem 6 in [arXiv:2312.13083v1](https://arxiv.org/abs/2312.13083v1) asks which nonnegative
+integers occur as Mostar indices of bipartite graphs. Section 2 assumes that the graphs are finite,
+simple and connected. Under that convention the answer is **every nonnegative integer except
+1, 3, 5 and 13**. The theorem [`MostarBip.main`](mostar-bipartite-2312.13083/MostarBipartite.lean#L2558)
+uses Mathlib's `SimpleGraph.IsBipartite`. Connectedness matters. If the index were added over
+components, a graph with index 7 and a graph with index 6 would give 13.
+
+### Earlier work
+
+The [source paper](https://doi.org/10.1007/s10910-024-01581-0) excludes 1 for all graphs, realizes
+every even value by a tree and uses an even cycle with a leaf to realize 4k − 1 for k ≥ 2.
+[Alex and Indulal](https://pjm.ppu.edu/paper/1828-inverse-problem-mostar-index-chemical-trees-and-unicyclic-graphs)
+prove the parity rule for bipartite graphs in Theorem 2.2. The even cycles with attached trees
+in their proof of Theorem 2.11 are bipartite. These constructions already give 7, 11 and every
+odd value at least 15. Their exclusion of 9 and 13 applies to unicyclic graphs.
+
+We found no earlier solution of Problem 6. The additional steps for the classification are a
+bipartite witness for 9 and exclusions of 3, 5 and 13. The file proves both directions in Lean.
+
+### Why the four exceptions cannot occur
+
+Write n for the number of vertices and m for the number of edges. Across an edge, distances
+to any fixed vertex differ by one. Thus the two closer counts add to n. Each edge term has
+the parity of n, so an odd index forces n and m to be odd. Every edge then contributes at
+least one. Connectivity gives m ≥ n − 1, so parity gives n ≤ m ≤ Mo(G).
+
+A leaf edge contributes n − 2. A graph with a leaf and odd index therefore has index at least
+n + m − 3. If every degree is at least two, each colour class has at most (m − 1)/2 vertices
+because its degree sum is m. Since n is odd, this gives m ≥ n + 2. These bounds and m ≤ ab
+for colour class sizes a ≤ b imply a ≥ 2 and hence n ≥ 5. In either case the index is at least 7.
+
+For index 13 the same bounds leave ten cases. The last column gives the lower bound on every
+degree used in the check.
+
+| a | b | Possible m | Degree bound |
+|---|---|---|---|
+| 2 | 3 | 5 | 1 |
+| 2 | 5 | 7, 9 | 1 |
+| 3 | 4 | 7, 9, 11 | 1 |
+| 3 | 6 | 13 | 2 |
+| 4 | 5 | 11, 13 | 2 |
+| 5 | 6 | 13 | 2 |
+
+Represent each vertex of the larger class by a column of bits that records its neighbours in
+the smaller class. Sort these columns, allowing repetitions. In the last case the six column
+weights sum to 13. Five are two and one is three. Number the three neighbours of that vertex
+0, 1 and 2. The column then has code 7. This reduces the last case from 20,020 to 2,002
+column multisets.
+
+The Lean proof shows that the enumeration covers every candidate. For each connected candidate
+it computes the sum of distances from each vertex by breadth-first search. The absolute difference
+of these sums across an edge equals the edge term. Lean verifies the computation against the
+definition of the index and checks the cases in separate kernel computations. None gives 13.
+
+### Constructions
+
+Delete one vertex of the cube. The resulting bipartite graph has nine edges and each contributes
+one. The file checks this witness in `nine`. It also checks paths for 0, 2 and 4 and even cycles
+with a leaf for 7, 11 and 15.
+
+For the two infinite families, start with a cycle of length 2t and number its vertices from 0.
+To double a vertex, replace it by two nonadjacent vertices with the same neighbours. Join all
+vertices in each level to all vertices in the next level, including the last and first levels.
+The parity of the level gives a proper colouring.
+
+* Double level 0 for t ≥ 2. All 2t + 2 edges contribute one.
+* Double levels 0, 1 and t for t ≥ 3. There are 2t + 7 edges. The two edges between levels
+  t − 1 and t contribute three each. Every other edge contributes one. The index is 2t + 11.
+
+The distance and edge-sum lemmas for these constructions come from the
+[proof of Problem 1](mostar-2312.13083/MostarOddRealizable.lean).
 
 ## Transmission irregular graphs
 

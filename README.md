@@ -90,6 +90,13 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Claim | Result | Files |
 |---|---|---|
 | Mostar, Problem 1: are any odd integers greater than one infinitely realizable by the Mostar index? Are all of them? | Yes, all of them: every odd p > 1 is the Mostar index of infinitely many non-isomorphic finite simple connected graphs | [mostar-2312.13083](mostar-2312.13083) |
+| Mostar, Problem 6 in arXiv v1. Which indices occur for connected bipartite graphs? | Every nonnegative integer except 1, 3, 5 and 13 | [mostar-bipartite-2312.13083](mostar-bipartite-2312.13083) |
+
+The [source paper](https://arxiv.org/abs/2312.13083v1) gives the even values and excludes 1.
+[Alex and Indulal](https://pjm.ppu.edu/paper/1828-inverse-problem-mostar-index-chemical-trees-and-unicyclic-graphs)
+give the parity rule and constructions that cover 7, 11 and all odd values from 15 onwards.
+The [proof of Problem 6](DETAILS.md#mostar-indices-of-connected-bipartite-graphs) also gives a
+bipartite graph of index 9 and excludes 3, 5 and 13.
 
 ### Transmission irregular graphs
 
@@ -127,7 +134,7 @@ Each main theorem uses only the axioms `propext`, `Classical.choice` and `Quot.s
 
 ## Review
 
-AI tools (Claude) wrote the proofs. An independent AI referee compared most Lean statements with their sources
+AI tools (Claude and Codex) wrote the proofs. An independent AI referee compared most Lean statements with their sources
 (see [DETAILS.md](DETAILS.md#review)). A human did not review this work yet. If you find a problem, please open
 an issue.
 

@@ -181,3 +181,17 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'SmolenskyExplicitDiameters.ceil_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SmolenskyExplicitDiameters.supp_four_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SmolenskyExplicitDiameters.printed_supp_formula_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== mostar-bipartite-2312.13083/MostarBipartite.lean (exit 0, 57 s)
+'MostarBip.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.no_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.odd_index_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.ten_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.mostar_eq_moT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.cells_ok' depends on axioms: [propext]
+'MostarBip.enumL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.even_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MostarBip.odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

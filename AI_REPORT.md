@@ -12,8 +12,12 @@ short "AI proof report" in place of a paper.
   The AI referee for `CubicPancakeGirth.lean` was GLM-5.4 (Z.ai), a model from a different company.
   GLM-5.4 agents also found the candidate claim for `IntervalTransmissionIrregular.lean`; Claude agents
   checked it, wrote the proof and refereed it.
-- Harness: Claude Code, with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-10.
+  For `MostarBipartite.lean`, Codex agents used the earlier mathematical analysis, Lean prototypes
+  and the level graph lemmas from Problem 1. They completed the proof and checked the standalone file.
+  A separate Codex agent reviewed the statement against local source extracts and ran independent
+  calculations. It used the build and axiom reports from the proof team.
+- The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
+- Dates: 2026-11-29 to 2026-12-13.
 
 ## How the claims were selected
 
@@ -49,9 +53,10 @@ These proofs were completed, but a check found earlier work. They are not publis
 
 - No human compared the Lean statements with the sources. This is the most important gap. A proof can be
   correct while its statement is different from the claim in the paper.
-- The AI referee is not independent of the AI that wrote the proofs in the full sense: both are Claude models.
-  The exception is `CubicPancakeGirth.lean`. Its referee was GLM-5.4, which read the file and the quotations
-  from the paper but did not compile the file and did not run its own computation.
+- Most proofs and reviews used models from the same family. This limits the independence of the review.
+  The proof and review of Problem 6 used Codex. The referee for `CubicPancakeGirth.lean` was GLM-5.4,
+  which read the file and the quotations from the paper but did not compile the file or run its own
+  computation.
 - The AI referee did not compare each statement. It did not compare the Queneau files (`queneau-periods`) and
   some of the Finch and VBB files with their sources.
 - The searches for earlier work can be incomplete. Some CayleyPy table entries are results from older papers
