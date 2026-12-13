@@ -23,7 +23,9 @@ comments. A separate Codex referee checked `MostarBipartite.lean` against the so
 and passed it. Its independent calculation found no index 13 among 4,251 connected candidates
 before the special labelling of the 11-vertex case. It also checked all seven small witnesses and
 both infinite families through t = 64. The other statements use the same definitions, except the Queneau
-files. A human did not review this work yet. If you find a problem, please open an issue.
+files and `A403472.lean`. For A403472 the proof authoring session also checked the statement and the
+first 18 coefficients. There was no separate referee. A human did not review this work yet.
+If you find a problem, please open an issue.
 
 ## The 3-sumfree sequences S(1, d−1, 2d−1)
 
@@ -711,6 +713,49 @@ n ≥ 12 the file uses the circle 1, 2, D, 5, 8, 3, 12, 6, E, 4. Here D contains
 number up to n down to 7, and the number 4j is between 2j + 1 and 2j − 1 when 4j ≤ n. E is 10, 14, 18, … up to
 the largest such number that is not more than n. The key fact is 1/(am) + 1/(mb) = 1/(ab) for m = a + b. With
 this fact, the sum telescopes to 1.
+
+## The cube-root asymptotic for A403472
+
+Seiichi Manyama's [OEIS A403472](https://oeis.org/A403472) gives the coefficients $a_n$ of the
+formal cube root of $\sum_{k\ge0}\binom{3k}{k}^2x^k$. On December 13, 2026, Václav Kotěšovec
+conjectured their asymptotic growth. The [main theorem](oeis-a403472/A403472.lean#L713)
+proves that the ratio to the following expression tends to one.
+
+$$\frac{(729/16)^n}{(36\pi)^{1/3}\,n(\log n)^{2/3}}$$
+
+This is the OEIS formula with $729=3^6$, $16=2^4$ and $36=3^2\cdot2^2$.
+The [existence and uniqueness theorem](oeis-a403472/A403472.lean#L684) shows that exactly
+one real formal power series has the prescribed cube.
+
+Put $R=729/16$, $b_n=\binom{3n}{n}^2/R^n$, $v_n=n b_n$ and $c=3/(4\pi)$. Stirling's formula gives
+$v_n\to c$. Comparing consecutive terms shows that $v_n$ increases and $(n+1)b_n$ decreases
+to the same limit. Thus $c/(n+1)\le b_n\le c/n$ for positive $n$. Summing gives
+$B_n=\sum_{j=0}^n b_j=c\log n+O(1)$.
+
+Let $F$ have coefficients $b_n$ and let $G$ be its cube root, with coefficients $g_n=a_n/R^n$.
+The ratios $b_{n+1}/b_n$ increase. By [Kaluza's sign criterion](https://arxiv.org/abs/1010.5337),
+proved in the file, $L=1-1/F$ has nonnegative coefficients. The identity $3G'=L'G^4$ then gives
+$g_n\ge0$ by induction. Write $s_n$ for the sum of coefficients through degree $n$ of $H=G/F$.
+Since $3H'=-2L'G$, the sums $s_n$ decrease from 1.
+
+Put $U_n=\sum_{j=0}^n g_j$ and $T_n=(c\log n)^{1/3}$. In the product $G^3=F$, every triple
+of indices with sum at most $n$ lies in the cube $[0,n]^3$, and every triple in the cube has
+sum at most $3n$. Therefore $B_n\le U_n^3\le B_{3n}$, which gives $U_n/T_n\to1$.
+Summing $FH=G$ through degrees $n$ and $2n$ yields
+
+$$U_n-(B_{2n}-B_n)\le B_n s_n\le U_n.$$
+
+The difference $B_{2n}-B_n$ is bounded, so $T_n^2s_n\to1$. To recover individual coefficients,
+use $3G'=F'H$ and summation by parts to obtain
+
+$$3n g_n=\sum_{j=1}^n(v_j-v_{j-1})s_{n-j}.$$
+
+Split this sum at $m=\lfloor n/2\rfloor$. Its weights are nonnegative, so
+$v_n s_n\le3n g_n\le v_m s_m+(v_n-v_m)$. The error $v_n-v_m$ is at most $c/(m+1)$.
+Multiplying by $T_n^2$ gives $3n g_n T_n^2\to c$, which proves the formula.
+
+[An earlier note on binomial series](https://github.com/manman4/study_OEIS/blob/ec21e7910339ee45cbd2ba6e19f0473f457ee3f1/series_reversion/binomial/binomial_mk_k_root_integrality.md)
+studies integrality of the coefficients. The theorem here concerns their growth.
 
 ## Notes
 

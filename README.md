@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from twelve sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from thirteen sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -20,6 +20,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | CayleyPy-3 | Chervov et al., [arXiv:2509.19162](https://arxiv.org/abs/2509.19162) |
 | CayleyPy-4 | Chervov et al., [arXiv:2603.22195](https://arxiv.org/abs/2603.22195) |
 | A322069 | Sun, [OEIS A322069](https://oeis.org/A322069) |
+| A403472 | Manyama, [OEIS A403472](https://oeis.org/A403472), asymptotic conjectured by Kotěšovec |
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
@@ -123,6 +124,16 @@ give the parity rule and constructions that cover 7, 11 and all odd values from 
 | Claim | Result | Files |
 |---|---|---|
 | A322069, Conjecture 2: a circle of 1, …, n where the reciprocals of the adjacent products add up to 1 | True for all n > 6 | [sun-oeis-a322069](sun-oeis-a322069) |
+
+### Generating functions
+
+For [OEIS A403472](https://oeis.org/A403472), let $a_n$ be the coefficient of $x^n$ in the cube
+root of $\sum_{k\ge0}\binom{3k}{k}^2 x^k$. [The Lean proof](oeis-a403472/A403472.lean#L713)
+establishes Kotěšovec's asymptotic formula
+
+$$a_n\sim\frac{(729/16)^n}{(36\pi)^{1/3}\,n(\log n)^{2/3}}.$$
+
+The [argument](DETAILS.md#the-cube-root-asymptotic-for-a403472) uses Stirling's formula and bounds on finite sums.
 
 ## How to check the proofs
 

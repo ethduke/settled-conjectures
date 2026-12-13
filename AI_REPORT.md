@@ -16,6 +16,9 @@ short "AI proof report" in place of a paper.
   and the level graph lemmas from Problem 1. They completed the proof and checked the standalone file.
   A separate Codex agent reviewed the statement against local source extracts and ran independent
   calculations. It used the build and axiom reports from the proof team.
+  For `A403472.lean`, OpenAI Codex developed the argument, wrote the Lean proof and checked
+  the statement against OEIS revision 10. The same session recovered all 18 published
+  coefficients by direct cubing in Python. No separate referee reviewed this result.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
 - Dates: 2026-11-29 to 2026-12-13.
 
@@ -58,7 +61,7 @@ These proofs were completed, but a check found earlier work. They are not publis
   which read the file and the quotations from the paper but did not compile the file or run its own
   computation.
 - The AI referee did not compare each statement. It did not compare the Queneau files (`queneau-periods`) and
-  some of the Finch and VBB files with their sources.
+  some of the Finch and VBB files with their sources. A403472 also had no separate referee.
 - The searches for earlier work can be incomplete. Some CayleyPy table entries are results from older papers
   on interconnection networks with different names. `DETAILS.md` gives the earlier work that the agents found.
 - Some results refute a printed value only as a limit for large n. They do not show that the value is a bad fit

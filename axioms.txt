@@ -195,3 +195,8 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'MostarBip.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MostarBip.even_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MostarBip.odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== oeis-a403472/A403472.lean (exit 0, 6 s)
+'A403472.uniqueRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403472.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403472.main' depends on axioms: [propext, Classical.choice, Quot.sound]
