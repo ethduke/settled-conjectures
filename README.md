@@ -107,6 +107,20 @@ The [source paper](https://arxiv.org/abs/2312.13083v1) gives the even values and
 [Alex and Indulal](https://pjm.ppu.edu/paper/1828-inverse-problem-mostar-index-chemical-trees-and-unicyclic-graphs)
 give the parity rule and constructions that cover 7, 11 and all odd values from 15 onwards.
 
+#### Further research on the Mostar index
+
+The [Mostar research overview](https://ethduke.github.io/mostar/) connects the two proofs above
+to a counting question. How many nonisomorphic connected bipartite graphs have the same index?
+The two manuscripts below have independent AI reviews and Python checks. Their enumeration
+theorems have no Lean verification or external peer review.
+
+- [Paper I · Growing odd index](https://ethduke.github.io/mostar-enumeration/) counts across all orders.
+  As the odd index $p$ grows, the leading term of the logarithm of the count is
+  $\tfrac13 p\log p$ at diameter three and $p\log p$ at diameter four.
+- [Paper II · Fixed index](https://ethduke.github.io/mostar-fixed-index/) counts by order.
+  Fix an even index $p\ge 16$ and let the even order $n$ grow. At diameter three the count is
+  eventually quasipolynomial. At diameter four the count is $2^{n^2/8+o(n^2)}$.
+
 ### Transmission irregular graphs
 
 | Claim | Result | Files |
