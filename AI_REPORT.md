@@ -20,8 +20,11 @@ short "AI proof report" in place of a paper.
   The authoring session checked 18 coefficients of A403472 by direct cubing. For A001840 it compared
   series division with rational Taylor bounds through index 100,000. Two other Codex sessions
   reviewed one proof each, recompiled the files and checked the published terms independently.
+  For `BoundedCycles.lean`, Codex derived the formula, wrote the proof and checked it in the
+  pinned Lean environment. It also tested the diameter and word lengths by character sums.
+  The file reuses the rank and word-distance arguments in `ExplicitDiameters.lean`.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-13.
+- Dates: 2026-11-29 to 2026-12-14.
 
 ## How the claims were selected
 
@@ -62,7 +65,7 @@ These proofs were completed, but a check found earlier work. They are not publis
   which read the file and the quotations from the paper but did not compile the file or run its own
   computation.
 - The AI referee did not compare each statement. It did not compare the Queneau files (`queneau-periods`) and
-  some of the Finch and VBB files with their sources.
+  some of the Finch and VBB files with their sources. `BoundedCycles.lean` also awaits independent review.
 - The searches for earlier work can be incomplete. Some CayleyPy table entries are results from older papers
   on interconnection networks with different names. `DETAILS.md` gives the earlier work that the agents found.
 - Some results refute a printed value only as a limit for large n. They do not show that the value is a bad fit

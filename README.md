@@ -26,7 +26,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
 | ITI | Al-Yakoob and Stevanović, [arXiv:2010.11014](https://arxiv.org/abs/2010.11014) |
-| Smolensky | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
+| Smolensky, Smolensky-2 | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
 
 ## Results
 
@@ -133,6 +133,13 @@ theorems have no Lean verification or external peer review.
 |---|---|---|
 | Smolensky, Section 3, conjectural formula: the Cayley graph of S_n with the involutions of at most k transpositions has diameter ⌈(n−1)/k⌉ | True for all k ≥ 1 and n ≥ k + 2. For 3 ≤ n ≤ k + 1, below the range of the tables of the paper, the diameter is 2 | [smolensky-2610.08385](smolensky-2610.08385) |
 | Smolensky, Section 3, printed formula for the permutations that move exactly k letters | Misprint. At k = 4, n = 9 the diameter is 3, as in the table of the paper; the printed formula gives 4 | [smolensky-2610.08385](smolensky-2610.08385) |
+| Smolensky-2, Section 3, cycles of length at most k | All four formulas proved for k = 5, 6, 7, 8 and every n ≥ k | [BoundedCycles.lean](smolensky-2610.08385/BoundedCycles.lean#L1122) |
+| Smolensky-2, general diameter | Closed formula for every n ≥ 4 and k ≥ 4 | [`closed_diameter`](smolensky-2610.08385/BoundedCycles.lean#L1169) |
+| Smolensky-2, distance of any permutation | Minimum cost of partitioning its disjoint cycles into blocks, for every k ≥ 2 | [`word_metric`](smolensky-2610.08385/BoundedCycles.lean#L773) |
+
+For [Smolensky-2](DETAILS.md#diameters-for-cycles-of-bounded-length) each move cycles between 2 and k letters of your choice.
+For example, with k = 9 the diameter goes from 2 at n = 12 to 3 at n = 13. Six disjoint
+transpositions still take only two moves. A 3-cycle and five transpositions require three.
 
 ### Circles of integers
 

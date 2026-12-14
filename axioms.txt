@@ -206,3 +206,12 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'A001840.floor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A001840.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A001840.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== smolensky-2610.08385/BoundedCycles.lean (exit 0, 33 s)
+'BoundedCycles.word_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.bounded_cycle_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.closed_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.diameter_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.diameter_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.diameter_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.diameter_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
