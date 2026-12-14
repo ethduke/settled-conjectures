@@ -11,6 +11,8 @@ keywords:
   - Lean 4
   - Mathlib
   - formal proof
+  - self-complementary graphs
+  - Trotignon conjecture
   - OEIS
   - A403472
   - A001840
@@ -22,7 +24,9 @@ keywords:
   - inverse problem
   - AI-written proofs
 abstract: >-
-  Lean 4 proofs of claims from arXiv papers and the OEIS. The collection includes proofs of
+  Lean 4 proofs of claims from arXiv papers and the OEIS. For Trotignon’s Conjecture 3.2
+  on self-complementary graphs of positive order divisible by four, the proofs establish
+  that the smallest counterexample has 16 vertices. The collection includes proofs of
   Kotěšovec's coefficient asymptotic for A403472 and Forberg's exponential floor formula
   for A001840. It also includes a formal classification of the Mostar indices of finite simple connected
   bipartite graphs and a verified exhaustive proof that 13 cannot occur. Claude and Codex wrote the proofs.

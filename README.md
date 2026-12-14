@@ -85,7 +85,7 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 
 | Claim | Result | Files |
 |---|---|---|
-| Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. A 16-vertex graph has none of the three | [trotignon-1308.6139](trotignon-1308.6139) |
+| Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. The smallest counterexample has 16 vertices | [trotignon-1308.6139](trotignon-1308.6139) |
 
 ### Mostar index
 
@@ -164,8 +164,8 @@ between consecutive multiples of $1/6$.
 
 ## How to check the proofs
 
-Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. Each file imports only
-Mathlib. Run each file in a Lake project that uses this Mathlib version:
+Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. [TrotignonMinimality.lean](trotignon-1308.6139/README.md#reproduce) imports the original counterexample and needs a two-file build.
+The other proofs import Mathlib directly. For example, in a Lake project with this Mathlib version run
 
 ```bash
 lake env lean finch-2605.03691/Conjecture4.lean

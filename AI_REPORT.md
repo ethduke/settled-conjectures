@@ -20,8 +20,10 @@ short "AI proof report" in place of a paper.
   The authoring session checked 18 coefficients of A403472 by direct cubing. For A001840 it compared
   series division with rational Taylor bounds through index 100,000. Two other Codex sessions
   reviewed one proof each, recompiled the files and checked the published terms independently.
+  For `TrotignonMinimality.lean`, Codex proved the lower bound and wrote the Python generator.
+  The Lean kernel checks the embedded certificates and their coverage. Independent review of this extension is pending.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-13.
+- Dates: 2026-11-29 to 2026-12-14.
 
 ## How the claims were selected
 

@@ -527,9 +527,10 @@ partitions it searches the set A ∪ C.
 Y. Cao, H. Chen and S. Wang ([Self-complementary (pseudo-)split graphs](https://arxiv.org/abs/2312.10413), LATIN
 2024) prove the conjecture for split graphs. They state it without the condition on 4k vertices. That form
 already fails on 9 vertices, for the Paley graph K3 □ K3 (a computer check, not in Lean). So the new point here
-is the form with 4k vertices. A computer search shows that every self-complementary graph on 4, 8 or 12 vertices
-satisfies the conjecture, so 16 is the smallest order of a counterexample. This search uses Gibbs's theorem on
-antimorphisms, and it is not proved in Lean. We found no earlier published counterexample. An unpublished 2023
+is the form with 4k vertices. Lean now proves that every self-complementary graph on 4, 8 or 12 vertices
+satisfies the conjecture. The [minimality proof](trotignon-1308.6139/README.md) derives the cycle restrictions
+on antimorphisms, reduces to six cycle types and verifies the witnesses in seven decision trees.
+Together with G16 this gives the exact minimum of 16 vertices. We found no earlier published counterexample. An unpublished 2023
 manuscript of Cao, Chen and Wang on this conjecture was not available to us.
 
 ## Mostar index
