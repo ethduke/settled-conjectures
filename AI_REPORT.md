@@ -22,6 +22,10 @@ short "AI proof report" in place of a paper.
   reviewed one proof each, recompiled the files and checked the published terms independently.
   For `TrotignonMinimality.lean`, Codex proved the lower bound and wrote the Python generator.
   The Lean kernel checks the embedded certificates and their coverage. Independent review of this extension is pending.
+  For `Wang624.lean`, Codex formalized the two partition definitions, proved their equivalence
+  to Trotignon’s after relabeling and applied the original graph theorem.
+  For `WangMinimum.lean`, Codex adapted the orbit proof, generated six new decision trees and
+  proved the symmetry requirement and the exact minimum. Independent review is pending.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
 - Dates: 2026-11-29 to 2026-12-14.
 

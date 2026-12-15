@@ -13,6 +13,7 @@ keywords:
   - formal proof
   - self-complementary graphs
   - Trotignon conjecture
+  - Wang conjecture 6.24
   - OEIS
   - A403472
   - A001840
@@ -24,9 +25,11 @@ keywords:
   - inverse problem
   - AI-written proofs
 abstract: >-
-  Lean 4 proofs of claims from arXiv papers and the OEIS. For Trotignon’s Conjecture 3.2
+  Lean 4 proofs of claims from research papers, a doctoral thesis and the OEIS. For Trotignon’s Conjecture 3.2
   on self-complementary graphs of positive order divisible by four, the proofs establish
-  that the smallest counterexample has 16 vertices. The collection includes proofs of
+  that the smallest counterexample has 16 vertices. The same graph is a smallest counterexample
+  to Shenghua Wang’s Conjecture 6.24 on positive even orders. A separate lower bound verifies
+  the required symmetry of the partition at every smaller order in scope. The collection includes proofs of
   Kotěšovec's coefficient asymptotic for A403472 and Forberg's exponential floor formula
   for A001840. It also includes a formal classification of the Mostar indices of finite simple connected
   bipartite graphs and a verified exhaustive proof that 13 cannot occur. Claude and Codex wrote the proofs.

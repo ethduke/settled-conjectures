@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from fourteen sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from fifteen sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -24,6 +24,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | A001840 | [OEIS A001840](https://oeis.org/A001840), exponential floor proposed by Forberg |
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
+| Wang | Shenghua Wang, [doctoral thesis, 2024, p. 121](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
 | ITI | Al-Yakoob and Stevanović, [arXiv:2010.11014](https://arxiv.org/abs/2010.11014) |
 | Smolensky | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
@@ -86,6 +87,7 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Claim | Result | Files |
 |---|---|---|
 | Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. The smallest counterexample has 16 vertices | [trotignon-1308.6139](trotignon-1308.6139) |
+| Wang, Conjecture 6.24, requiring a self-complementary rectangle or diamond partition | False. The same graph is also smallest for Wang’s claim, at 16 vertices among positive even orders | [WangMinimum.lean](trotignon-1308.6139/WangMinimum.lean#L531) |
 
 ### Mostar index
 
@@ -164,7 +166,7 @@ between consecutive multiples of $1/6$.
 
 ## How to check the proofs
 
-Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. [TrotignonMinimality.lean](trotignon-1308.6139/README.md#reproduce) imports the original counterexample and needs a two-file build.
+Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. For the [self-complementary graph proofs](trotignon-1308.6139/README.md#reproduce), build the original counterexample first, then `TrotignonMinimality.lean` and `Wang624.lean`. The proof in `WangMinimum.lean` imports both.
 The other proofs import Mathlib directly. For example, in a Lake project with this Mathlib version run
 
 ```bash
