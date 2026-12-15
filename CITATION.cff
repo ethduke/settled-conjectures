@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use these proofs, please cite this repository."
 title: "Settled conjectures: Lean 4 proofs of claims from arXiv papers and the OEIS"
 type: software
+version: "v1.7.0"
+date-released: 2026-12-15
 authors:
   - name: "ethduke"
 doi: 10.5281/zenodo.25024813
@@ -27,9 +29,9 @@ keywords:
 abstract: >-
   Lean 4 proofs of claims from research papers, a doctoral thesis and the OEIS. For Trotignon’s Conjecture 3.2
   on self-complementary graphs of positive order divisible by four, the proofs establish
-  that the smallest counterexample has 16 vertices. The same graph is a smallest counterexample
-  to Shenghua Wang’s Conjecture 6.24 on positive even orders. A separate lower bound verifies
-  the required symmetry of the partition at every smaller order in scope. The collection includes proofs of
+  the same counterexample orders as for Shenghua Wang’s Conjecture 6.24 on positive even orders.
+  These are all multiples of four starting at 16. A single construction witnesses both failures.
+  At order 16, the proofs classify one isomorphism class for Trotignon and exactly 443 for Wang. The collection includes proofs of
   Kotěšovec's coefficient asymptotic for A403472 and Forberg's exponential floor formula
   for A001840. It also includes a formal classification of the Mostar indices of finite simple connected
   bipartite graphs and a verified exhaustive proof that 13 cannot occur. Claude and Codex wrote the proofs.

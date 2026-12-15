@@ -1,8 +1,10 @@
-# Minimum counterexample order for Trotignon 3.2 and Wang 6.24
+# Counterexample orders for Trotignon 3.2 and Wang 6.24
+
+**Both conjectures fail at precisely 16, 20, 24, 28, … vertices.** At every such order the same graph refutes both. The [proof guide](ALL_ORDERS.md) describes the construction and the [three theorems](AllOrders.lean#L52). Run `lake env bash /path/to/check_orders.sh` with the pinned Mathlib to verify these results separately from the classification below.
 
 **The minimum is 16 vertices for both conjectures.** Trotignon’s domain is the positive multiples of four, as in [Trotignon, §3, page 10](https://arxiv.org/pdf/1308.6139#page=10). Dropping the divisibility condition changes the question.
 
-[The original proof](TrotignonSelfComplementary.lean#L814) supplies a self-complementary graph on 16 vertices with no induced five-cycle, skew partition or symmetric partition. [The new theorem](TrotignonMinimality.lean#L2472) proves that 16 is the least order admitting such a counterexample. Both files use the same definitions. The statement makes no uniqueness claim.
+[The original proof](TrotignonSelfComplementary.lean#L814) supplies a self-complementary graph on 16 vertices with no induced five-cycle, skew partition or symmetric partition. [The new theorem](TrotignonMinimality.lean#L2472) proves that 16 is the least order admitting such a counterexample. Both files use the same definitions. At order 16, [the uniqueness results](#uniqueness-at-order-16) differ. The original graph is unique up to isomorphism for Trotignon. Wang has [exactly 443 isomorphism classes](#exactly-443-classes-for-wang).
 
 ## Wang’s Conjecture 6.24
 
@@ -57,6 +59,83 @@ The six trees have 655 leaves. Each branch can stop as soon as the specified pai
 
 The seven trees have 6,246 leaves. Each fork covers both answers to one adjacency question. The checker propagates that answer through the permutation and tests a concrete witness at every leaf. A leaf can cover multiple completions of a partially specified graph. The count is therefore a count of proof cases, not of isomorphism classes.
 
+## Uniqueness at order 16
+
+The two minimum orders coincide. The two sets of minimum counterexamples differ.
+
+| Claim | Isomorphism classes at order 16 | Lean theorem |
+|---|---:|---|
+| Trotignon 3.2 | Exactly one | [Trotignon.unique_minimum](TrotignonUnique.lean#L453) |
+| Wang 6.24 | Exactly 443 | [Wang.exact_minimum624](WangCount.lean#L58) |
+
+### Why Trotignon has only one
+
+Take an arbitrary self-complementary simple graph on 16 vertices. A complementing permutation has at most one fixed point and every other cycle has length divisible by four. Thus it has no fixed point here. Its possible cycle lengths are 16, 8+8, 12+4, 8+4+4 and 4+4+4+4. Cubing a permutation of type 12+4 gives four 4-cycles and still exchanges adjacency and nonadjacency.
+
+For each 4-cycle we can choose a starting vertex so its first consecutive pair forms an edge. Replacing the permutation by its inverse and reversing the cyclic orders flips every first opposite pair while preserving those first edges. Permuting the blocks then puts the present opposite pairs first. This leaves at most half of the opposite pairs absent.
+
+Each branch asks about one orbit of unordered pairs. The two children cover both possible answers. The [checker](Order16Check.lean) proves that a leaf supplies an induced five-cycle, a skew partition, a symmetric partition or a bijection preserving adjacency in both directions to the original `G16`. The last alternative is the only one possible for a counterexample.
+
+| Cycle lengths | Absent first opposite pairs in 4-cycles | Induced C₅ | Skew | Symmetric | Isomorphic to G16 |
+|---|---:|---:|---:|---:|---:|
+| 16 | — | 40 | 2 | 8 | 0 |
+| 8+8 | — | 1,360 | 236 | 32 | 64 |
+| 8+4+4 | 0 | 1,127 | 693 | 102 | 0 |
+| 8+4+4 | 1 | 1,002 | 595 | 79 | 0 |
+| 4+4+4+4 | 0 | 38,765 | 11,301 | 361 | 0 |
+| 4+4+4+4 | 1 | 36,616 | 10,074 | 375 | 0 |
+| 4+4+4+4 | 2 | 37,138 | 10,579 | 369 | 32 |
+| **Total** | | **116,048** | **33,480** | **1,326** | **96** |
+
+The 150,950 leaves are proof cases. A single leaf may cover many labeled completions, and the same graph may occur in several cases. All 96 isomorphism leaves give explicit maps to one graph.
+
+### A different minimum counterexample for Wang
+
+[Wang.H16](WangDistinct.lean#L18) has a vertex of degree 10. Every vertex of `G16` has degree 6 or 9. Since graph isomorphisms preserve degree, these graphs cannot be isomorphic. Both are self-complementary and have no induced five-cycle.
+
+The new graph has an [ordinary diamond partition](WangDistinct.lean#L393). In Wang’s order its parts are {6,10,14}, {7,15}, {0,1,2,3,4,5,8,9,12,13} and {11}. This is a skew partition after relabeling, so the graph satisfies Trotignon’s conclusion.
+
+However, no isomorphism to its complement permutes the parts of **any** diamond or rectangle partition. To see why the search is small, let σ = (0 1 2 3)(4 5 6 7)(8 9 10 11)(12 13 14 15). This permutation flips adjacency. Any automorphism must send vertex 8 to one of the two degree-10 vertices, 8 and 10. Degrees and adjacency to already fixed vertices force an automorphism fixing 8 to be the identity. Since σ² sends 8 to 10, the only automorphisms are the identity and σ². Therefore the only complementing permutations are σ and its inverse, which preserve the same unordered partitions.
+
+If σ permutes four labels, the permutation of labels and one starting label per cycle determine all vertex labels. The proof checks 24 × 4⁴ = 6,144 possibilities. Each assignment omits a label or violates a required pair for each partition type. This shorter proof of nonuniqueness is independent of the full count.
+
+## Exactly 443 classes for Wang
+
+[Wang.exact_minimum624](WangCount.lean) proves that 16 is the least order and that the quotient of the order-16 counterexamples by graph isomorphism has cardinality **443**. [Wang.enumerate624](WangCount.lean) states the same classification directly using the original predicates. It gives a family indexed by `Fin 443`, proves each graph fails the conjecture, separates every pair of indices and assigns each counterexample a unique index up to isomorphism. A choice of complementing permutation is never part of the counted object.
+
+The [graph6 file](wang16.g6) has one graph per line. The [CSV](wang16.csv) uses zero-based indices and 16 decimal adjacency rows per graph, with vertex j in bit j. The entry at index 48 is isomorphic to G16. H16 is entry 58. The auxiliary column counting complementing permutations comes from the Python replay. It gives 412 classes with two, two with four, and 29 with eight. The count of 443 classes itself is proved in Lean.
+
+### Coverage
+
+Use the same cycle reductions as for Trotignon. [WangCover.lean](WangCover.lean) checks the induced cycle, preserved partition or explicit isomorphism at each leaf. [WangUpper.lean](WangUpper.lean) proves coverage of the cycle types. A partition leaf must give the action on the four labels. Each isomorphism leaf checks a bijection against one of the 443 matrices in [WangData.lean](WangData.lean).
+
+| Cycles | Absent first opposite pairs | Induced C₅ | Preserved diamond | Preserved rectangle | Isomorphism |
+|---|---:|---:|---:|---:|---:|
+| 16 | — | 40 | 2 | 8 | 0 |
+| 8+8 | — | 1,360 | 236 | 32 | 64 |
+| 8+4+4 | 0 | 1,127 | 693 | 102 | 0 |
+| 8+4+4 | 1 | 1,002 | 595 | 79 | 0 |
+| 4+4+4+4 | 0 | 46,513 | 13,621 | 1,191 | 16,512 |
+| 4+4+4+4 | 1 | 40,804 | 10,842 | 875 | 10,128 |
+| 4+4+4+4 | 2 | 42,534 | 11,016 | 902 | 9,312 |
+| **Total** | | **133,380** | **37,005** | **3,189** | **36,016** |
+
+These 209,590 leaves are proof cases. Several labelings can lead to the same class. A leaf can also settle many possible graphs at once.
+
+### Distinctness and exclusion of every symmetry
+
+For vertices i and j, let d(j) be degree, c(i,j) the common-neighbor count and e(i,j) the adjacency bit. [WangInvariant.lean](WangInvariant.lean) proves that isomorphisms preserve the vertex value
+
+`b(i) = ∑ⱼ (32 d(j) + 2 c(i,j) + e(i,j) + 1)⁷`
+
+and the graph score ∑ᵢ b(i)². The scores in the catalog are increasing except for the tie at indices 173 and 174. For this pair Lean checks a search through partial bijections preserving b and adjacency. No full bijection survives. The proof does not assume that a numerical score is collision-free.
+
+Each representative is self-complementary and has no induced five-cycle. To exclude a preserved partition we have to consider every isomorphism to the complement. Entry 48 inherits the stronger no-partition theorem for G16. For each other entry, choose the standard rotation t of its four 4-cycles. Any complementing permutation is t composed with an automorphism. The same partial-bijection checker searches for all automorphisms. At each complete branch, a relabeling puts the resulting complementing permutation into the standard four-cycle form.
+
+[WangExclusions.lean](WangExclusions.lean) checks all 24 actions on labels and all 256 choices of starting labels. The checker uses bit sets to test many relabeled graphs together. Each candidate misses a label or requires pairs whose sets of compatible graphs have empty intersection. The induced-cycle test works the same way with the ten pairs of a five-cycle. [WangLower.lean](WangLower.lean) combines these facts. [WangCount.lean](WangCount.lean) proves that the map from the indices to the quotient is bijective.
+
+Combining this with Trotignon's classification, exactly 442 of Wang's 443 classes admit an ordinary rectangle or diamond, yet none of those partitions can be preserved by a complementing permutation. G16 is the sole class that has neither ordinary partition.
+
 ## Reproduce
 
 Use Lean 4.33.1 with Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. From the root of a Lake project with that dependency, set `src` to the directory containing the Lean files and run the following in Bash.
@@ -66,17 +145,31 @@ src="$PWD/trotignon-1308.6139"
 out=$(mktemp -d)
 lake env bash -ec '
   export LEAN_PATH="$1:$LEAN_PATH"
-  for f in TrotignonSelfComplementary TrotignonMinimality Wang624 WangMinimum; do
-    lean -DwarningAsError=true -R "$2" -o "$1/$f.olean" "$2/$f.lean"
+  for f in TrotignonSelfComplementary TrotignonMinimality Wang624 WangMinimum \
+           Light Order16Tables Order16Cycles Order16Four0 Order16Four1 Order16Four2 \
+           Order16Check TrotignonUnique WangDistinct \
+           WangData WangShort WangFour0 WangFour1 WangFour2 \
+           WangColumns WangPaths WangMask WangMasks WangTests \
+           WangTrials0 WangTrials1 WangTrials2 WangTrials3 WangTrials4 \
+           WangGroup0 WangGroup1 WangGroup2 WangGroup3 WangGroup4 \
+           WangModel WangInvariant WangExclusions WangLower WangCover \
+           WangUpper WangCount; do
+    lean -j2 -DwarningAsError=true -Dexponentiation.threshold=1024 -R "$2" -o "$1/$f.olean" "$2/$f.lean"
   done
 ' bash "$out" "$src"
 ```
 
-The axiom reports should list only `propext`, `Classical.choice` and `Quot.sound`. The certificates are embedded. To regenerate and compare both sets of trees with Python 3.10 or later, run the following optional checks.
+The modules from `Light` through `WangDistinct` check the uniqueness and nonuniqueness results. `Light.lean` contains the compact certificate language. `Order16Tables.lean` encodes the two answers for each pair orbit. `Order16Cycles.lean` and `Order16Four0.lean` through `Order16Four2.lean` contain the checked data. `Order16Check.lean` proves their soundness, and `TrotignonUnique.lean` handles the cycle reductions. `WangDistinct.lean` can be checked separately after the first four modules. The large files can take several minutes. Run the commands sequentially to limit memory use.
+
+The 27 modules from `WangData` through `WangCount` check the exact count. To verify Wang's count alone, keep the first four modules, `Light`, `Order16Tables`, `Order16Check` and those 27 modules. The complete build can take tens of minutes. The graph catalog and proof certificates are embedded in the Lean sources. The optional Python check below reconstructs the upper-bound trees, tests the representatives against all complementing permutations and checks pairwise nonisomorphism separately. Run `export_graphs.py` to regenerate the CSV and graph6 files from the Lean matrices.
+
+The axiom reports should list only `propext`, `Classical.choice` and `Quot.sound`. The certificates are embedded. The following optional Python 3.10+ checks regenerate the two sets of lower-bound trees and independently replay the order-16 witnesses.
 
 ```bash
 python3 "$src/check_trees.py"
 python3 "$src/check_wang.py"
+python3 "$src/check_order16.py"
+python3 "$src/check_count.py"
 ```
 
 ## Prior work checked on December 14–15, 2026
@@ -93,4 +186,8 @@ A separate search for Wang’s claim covered scholarly and web search, the [auth
 
 On December 15 we repeated the search with Tavily, web search and GitHub code search. Four Tavily queries covered Conjecture 6.24, the two partition names, the exact minimum, the title of the 2023 manuscript and Lean proofs. We found no earlier independent public proof of Wang’s minimum. The search cannot rule out unindexed or unpublished work.
 
-Codex wrote both lower-bound proofs, the certificate generators and the Wang formalization. Independent human review of the formal statements remains open.
+Four additional Tavily searches and a web search on December 15 covered isomorphism classes, the enumeration of order-16 self-complementary graphs, both conjectures and the cited 2023 manuscript. We found no earlier public classification for Trotignon or demonstration of nonuniqueness at Wang’s minimum. General graph catalogs may include the same underlying graphs. The unavailable manuscript remains a gap, and no priority claim is made.
+
+Four further Tavily queries and a web search covered Wang's exact count, partition-preserving antimorphisms, order-16 enumeration and the 2023 manuscript. Two follow-up Tavily queries included the number 443. We found no earlier public classification for Wang under these hypotheses. The cited manuscript remains unavailable for comparison.
+
+Codex wrote the classification of the 443 classes, both lower-bound proofs, the order-16 proofs, the certificate generators and the Wang formalization. Independent human review of the formal statements remains open.

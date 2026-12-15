@@ -25,9 +25,17 @@ short "AI proof report" in place of a paper.
   For `Wang624.lean`, Codex formalized the two partition definitions, proved their equivalence
   to Trotignon’s after relabeling and applied the original graph theorem.
   For `WangMinimum.lean`, Codex adapted the orbit proof, generated six new decision trees and
-  proved the symmetry requirement and the exact minimum. Independent review is pending.
+  proved the symmetry requirement and the exact minimum. Codex also wrote the order-16
+  classification proof for Trotignon, the second Wang witness, its nonisomorphism proof and
+  a separate Python replay. For the exact count Codex enumerated 443 representatives, wrote the
+  Lean upper and lower bounds, proved the cardinality of the isomorphism quotient and wrote
+  a Python replay that independently searches for isomorphisms and complementing permutations.
+  Codex constructed the two families for arbitrary orders, generated the three finite state
+  certificates, proved the induction and combined it with both minimum theorems.
+  The new standard-library modules were also checked on a temporary RunPod CPU instance.
+  Independent human review is pending.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-14.
+- Dates: 2026-11-29 to 2026-12-15.
 
 ## How the claims were selected
 

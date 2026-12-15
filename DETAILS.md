@@ -541,6 +541,18 @@ The [separate lower bound](trotignon-1308.6139/WangMinimum.lean#L520) checks the
 smaller positive even order. It certifies a permutation of the four parts for each partition witness.
 The [exact minimum](trotignon-1308.6139/WangMinimum.lean#L531) is again 16.
 
+[The all-orders proof](trotignon-1308.6139/ALL_ORDERS.md) constructs a common counterexample at every order
+$8m$ and $8m+4$ for $m\ge 2$. Lean checks three finite sets of states, then proves by induction that
+no induced five-cycle or ordinary partition can occur. The previous minimum proofs and the cycle
+restrictions give the converse. Infinitely many pairwise nonisomorphic common examples follow.
+
+[At order 16](trotignon-1308.6139/README.md#uniqueness-at-order-16), Lean proves that all counterexamples
+to Trotignon’s statement are isomorphic to G16. Wang’s conclusion also fails on H16, which has an
+ordinary diamond partition and a vertex of degree 10. G16 has only degrees 6 and 9. The [classification](trotignon-1308.6139/WangCount.lean#L58)
+proves that exactly 443 isomorphism classes attain Wang’s minimum. Exactly 442 have an ordinary
+partition, with G16 the unique exception. The [catalog](trotignon-1308.6139/wang16.g6)
+uses one graph6 line per representative.
+
 ## Mostar index
 
 The Mostar index of a connected graph is the sum over all edges uv of |n_u − n_v|, where n_u is the number of
