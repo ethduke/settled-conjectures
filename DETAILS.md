@@ -527,10 +527,31 @@ partitions it searches the set A ∪ C.
 Y. Cao, H. Chen and S. Wang ([Self-complementary (pseudo-)split graphs](https://arxiv.org/abs/2312.10413), LATIN
 2024) prove the conjecture for split graphs. They state it without the condition on 4k vertices. That form
 already fails on 9 vertices, for the Paley graph K3 □ K3 (a computer check, not in Lean). So the new point here
-is the form with 4k vertices. A computer search shows that every self-complementary graph on 4, 8 or 12 vertices
-satisfies the conjecture, so 16 is the smallest order of a counterexample. This search uses Gibbs's theorem on
-antimorphisms, and it is not proved in Lean. We found no earlier published counterexample. An unpublished 2023
+is the form with 4k vertices. Lean now proves that every self-complementary graph on 4, 8 or 12 vertices
+satisfies the conjecture. The [minimality proof](trotignon-1308.6139/README.md) derives the cycle restrictions
+on antimorphisms, reduces to six cycle types and verifies the witnesses in seven decision trees.
+Together with G16 this gives the exact minimum of 16 vertices. We found no earlier published counterexample. An unpublished 2023
 manuscript of Cao, Chen and Wang on this conjecture was not available to us.
+
+[Wang’s Conjecture 6.24](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) asks for a partition with additional symmetry.
+The [formal proof](trotignon-1308.6139/Wang624.lean#L91) rules out the two ordinary partition types on
+the same graph and therefore also rules out either with any extra condition.
+See the [translation and scope](trotignon-1308.6139/README.md#wangs-conjecture-624).
+The [separate lower bound](trotignon-1308.6139/WangMinimum.lean#L520) checks the extra symmetry on every
+smaller positive even order. It certifies a permutation of the four parts for each partition witness.
+The [exact minimum](trotignon-1308.6139/WangMinimum.lean#L531) is again 16.
+
+[The all-orders proof](trotignon-1308.6139/ALL_ORDERS.md) constructs a common counterexample at every order
+$8m$ and $8m+4$ for $m\ge 2$. Lean checks three finite sets of states, then proves by induction that
+no induced five-cycle or ordinary partition can occur. The previous minimum proofs and the cycle
+restrictions give the converse. Infinitely many pairwise nonisomorphic common examples follow.
+
+[At order 16](trotignon-1308.6139/README.md#uniqueness-at-order-16), Lean proves that all counterexamples
+to Trotignon’s statement are isomorphic to G16. Wang’s conclusion also fails on H16, which has an
+ordinary diamond partition and a vertex of degree 10. G16 has only degrees 6 and 9. The [classification](trotignon-1308.6139/WangCount.lean#L58)
+proves that exactly 443 isomorphism classes attain Wang’s minimum. Exactly 442 have an ordinary
+partition, with G16 the unique exception. The [catalog](trotignon-1308.6139/wang16.g6)
+uses one graph6 line per representative.
 
 ## Mostar index
 

@@ -20,11 +20,25 @@ short "AI proof report" in place of a paper.
   The authoring session checked 18 coefficients of A403472 by direct cubing. For A001840 it compared
   series division with rational Taylor bounds through index 100,000. Two other Codex sessions
   reviewed one proof each, recompiled the files and checked the published terms independently.
+  For `TrotignonMinimality.lean`, Codex proved the lower bound and wrote the Python generator.
+  The Lean kernel checks the embedded certificates and their coverage. Independent review of this extension is pending.
+  For `Wang624.lean`, Codex formalized the two partition definitions, proved their equivalence
+  to Trotignon’s after relabeling and applied the original graph theorem.
+  For `WangMinimum.lean`, Codex adapted the orbit proof, generated six new decision trees and
+  proved the symmetry requirement and the exact minimum. Codex also wrote the order-16
+  classification proof for Trotignon, the second Wang witness, its nonisomorphism proof and
+  a separate Python replay. For the exact count Codex enumerated 443 representatives, wrote the
+  Lean upper and lower bounds, proved the cardinality of the isomorphism quotient and wrote
+  a Python replay that independently searches for isomorphisms and complementing permutations.
+  Codex constructed the two families for arbitrary orders, generated the three finite state
+  certificates, proved the induction and combined it with both minimum theorems.
+  The new standard-library modules were also checked on a temporary RunPod CPU instance.
+  Independent human review is pending.
   For `BoundedCycles.lean`, Codex derived the formula, wrote the proof and checked it in the
   pinned Lean environment. It also tested the diameter and word lengths by character sums.
   The file reuses the rank and word-distance arguments in `ExplicitDiameters.lean`.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-14.
+- Dates: 2026-11-29 to 2026-12-15.
 
 ## How the claims were selected
 

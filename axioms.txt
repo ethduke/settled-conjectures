@@ -156,6 +156,34 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'Trotignon.isSelfComplementary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Trotignon.hasSkewPartition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+== trotignon-1308.6139/TrotignonMinimality.lean (exit 0, 107 s)
+'Trotignon.no_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trotignon.smallest_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/Wang624.lean (exit 0, 6 s)
+'Wang.rectangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.diamond_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.G16_no_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.G16_counterexample624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.not_conjecture624' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/WangMinimum.lean (exit 0, 25 s)
+'Wang.below_sixteen624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.no_smaller624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.smallest_counterexample624' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/TrotignonUnique.lean (exit 0, 15 s)
+'Trotignon.unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/WangDistinct.lean (exit 0, 33 s)
+'Wang.two_minimum624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.nonunique_minimum624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.H16_counterexample624' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/WangCount.lean (exit 0)
+'Wang.exact_minimum624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.enumerate624' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == mostar-2312.13083/MostarOddRealizable.lean (exit 0, 64 s)
 'MostarOdd.main_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MostarOdd.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -206,6 +234,11 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'A001840.floor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A001840.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A001840.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/AllOrders.lean (exit 0)
+'Orders.joint_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trotignon.counterexample_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.counterexample_order624_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == smolensky-2610.08385/BoundedCycles.lean (exit 0, 33 s)
 'BoundedCycles.word_metric' depends on axioms: [propext, Classical.choice, Quot.sound]

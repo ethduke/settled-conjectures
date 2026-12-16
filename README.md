@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from fourteen sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from fifteen sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -24,6 +24,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | A001840 | [OEIS A001840](https://oeis.org/A001840), exponential floor proposed by Forberg |
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
+| Wang | Shenghua Wang, [doctoral thesis, 2024, p. 121](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
 | ITI | Al-Yakoob and Stevanović, [arXiv:2010.11014](https://arxiv.org/abs/2010.11014) |
 | Smolensky, Smolensky-2 | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
@@ -85,7 +86,9 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 
 | Claim | Result | Files |
 |---|---|---|
-| Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. A 16-vertex graph has none of the three | [trotignon-1308.6139](trotignon-1308.6139) |
+| Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. The minimum is 16, with a unique counterexample up to isomorphism | [TrotignonUnique.lean](trotignon-1308.6139/TrotignonUnique.lean#L453) |
+| Wang, Conjecture 6.24, requiring a self-complementary rectangle or diamond partition | False. The minimum positive even order is 16, with exactly 443 isomorphism classes | [WangCount.lean](trotignon-1308.6139/WangCount.lean#L58) |
+| Trotignon and Wang, all orders | A common counterexample exists at every multiple of four from 16. These are exactly the counterexample orders for each conjecture. | [AllOrders.lean](trotignon-1308.6139/AllOrders.lean#L52) · [Proof guide](trotignon-1308.6139/ALL_ORDERS.md) |
 
 ### Mostar index
 
@@ -171,14 +174,14 @@ between consecutive multiples of $1/6$.
 
 ## How to check the proofs
 
-Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. Each file imports only
-Mathlib. Run each file in a Lake project that uses this Mathlib version:
+Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. For the [self-complementary graph proofs](trotignon-1308.6139/README.md#reproduce), build the original counterexample first, then `TrotignonMinimality.lean` and `Wang624.lean`. The proof in `WangMinimum.lean` imports both.
+The order-16 classification proofs have [additional modules and build instructions](trotignon-1308.6139/README.md#reproduce). For example, in a Lake project with this Mathlib version run
 
 ```bash
 lake env lean finch-2605.03691/Conjecture4.lean
 ```
 
-Each file takes between 5 seconds and 3 minutes on a laptop, except `CubicPancakeGirth.lean`, which takes
+Most files take between 5 seconds and 3 minutes on a laptop. An exception is `CubicPancakeGirth.lean`, which takes
 about 6 minutes.
 
 Each main theorem uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. No proof uses `sorry` or
