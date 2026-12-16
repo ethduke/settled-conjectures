@@ -34,6 +34,9 @@ short "AI proof report" in place of a paper.
   certificates, proved the induction and combined it with both minimum theorems.
   The new standard-library modules were also checked on a temporary RunPod CPU instance.
   Independent human review is pending.
+  For `BoundedCycles.lean`, Codex derived the formula, wrote the proof and checked it in the
+  pinned Lean environment. It also tested the diameter and word lengths by character sums.
+  The file reuses the rank and word-distance arguments in `ExplicitDiameters.lean`.
   For `ExactSupport.lean`, Codex developed the proof of the corrected formula and formalized it.
   The authoring session checked all 276 parameter pairs with 4 ≤ k ≤ n ≤ 26 by exact character
   calculations and compiled the standalone proof. A local Lean check proved the diameter theorem
@@ -80,7 +83,7 @@ These proofs were completed, but a check found earlier work. They are not publis
   which read the file and the quotations from the paper but did not compile the file or run its own
   computation.
 - The AI referee did not compare each statement. It did not compare the Queneau files (`queneau-periods`) and
-  some of the Finch and VBB files with their sources.
+  some of the Finch and VBB files with their sources. `BoundedCycles.lean` also awaits independent review.
 - The searches for earlier work can be incomplete. Some CayleyPy table entries are results from older papers
   on interconnection networks with different names. `DETAILS.md` gives the earlier work that the agents found.
 - Some results refute a printed value only as a limit for large n. They do not show that the value is a bad fit
