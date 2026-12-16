@@ -1,0 +1,12 @@
+Catalog class count 443 distinct signatures 431
+4/ patterns 4 final candidates 2 C5-free 2 without standard symmetry 0 matched classes 0
+8/ patterns 4 final candidates 16 C5-free 16 without standard symmetry 0 matched classes 0
+4/4/ patterns 20 final candidates 48 C5-free 42 without standard symmetry 0 matched classes 0
+12/ patterns 16 final candidates 64 C5-free 32 without standard symmetry 0 matched classes 0
+8/4/ patterns 20 final candidates 1024 C5-free 608 without standard symmetry 0 matched classes 0
+4/4/4/ patterns 100 final candidates 14336 C5-free 5040 without standard symmetry 0 matched classes 0
+16/ patterns 4 final candidates 256 C5-free 72 without standard symmetry 0 matched classes 0
+12/4/ patterns 66 final candidates 2048 C5-free 1232 without standard symmetry 0 matched classes 0
+8/8/ patterns 20 final candidates 65536 C5-free 11168 without standard symmetry 64 matched classes 1
+8/4/4/ patterns 100 final candidates 622592 C5-free 200320 without standard symmetry 0 matched classes 0
+4/4/4/4/ patterns 448 final candidates 25739264 C5-free 2461376 without standard symmetry 62592 matched classes 443

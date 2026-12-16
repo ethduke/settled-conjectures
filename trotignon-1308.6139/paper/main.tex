@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\G}{G_{16}}
+\newcommand{\Hh}{H_{16}}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Preprint}\quad Self-complementary graphs and four-part partitions}
+\hypersetup{pdftitle={Counterexamples to the Partition Conjectures of Trotignon and Wang on Self-Complementary Graphs},pdfauthor={ethduke},pdfsubject={Graph theory},pdfkeywords={self-complementary graphs, skew partitions, symmetric partitions, Lean 4}}
+\title{Counterexamples to the Partition Conjectures of Trotignon and Wang on Self-Complementary Graphs}
+\author{ethduke}
+\date{16 December 2026 \quad $\cdot$ \quad Preprint $\cdot$ Software v1.9.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For self-complementary graphs without an induced five-cycle, Trotignon
+asked for a skew or symmetric partition. We interpret Wang's additional
+condition as requiring some isomorphism to the complement to permute
+the four parts. Both conjectures fail precisely at orders divisible
+by four starting at 16. At order 16, up to isomorphism, there is one
+counterexample to Trotignon and 443 to Wang. Let $D_n$ count graphs
+up to isomorphism that admit an ordinary partition but no preserved
+one. We prove $D_{4k}\geq\binom{k-1}{3}$ for $k\geq4$ and
+$D_n=2^{\Theta(n^2)}$ along multiples of four. The construction
+encodes binary matrices in a fixed graph on 16 vertices. Lean 4
+checks the classification, existence and growth theorems.
+\end{abstract}
+
+\section{Two partition questions}
+All graphs are finite, simple and of positive order. A \emph{complementing
+permutation} is a permutation of the vertices that interchanges edges and
+nonedges on distinct pairs. A graph admitting such a permutation is
+\emph{self-complementary}. Throughout, $C_5$-free means having no induced
+cycle of length five.
+
+Partition the vertices into four nonempty sets $A,B,C,D$. Write $AB$
+for all pairs with one endpoint in $A$ and the other in $B$, and
+similarly for the other pairs of parts. Unlisted pairs are unrestricted.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Partition & Required edges & Required nonedges\\
+\midrule
+Skew & $CD$ & $AB$\\
+Symmetric & $AB,CD$ & $AD,BC$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Trotignon \cite[Conjecture 3.2]{t} asks whether every $C_5$-free
+self-complementary graph of order $4k$, $k\geq 1$, has one of these
+partitions. Wang \cite[Conjecture 6.24]{w} asks for a self-complementary
+partition at even order. Following Figure~1.10 and the proof of
+Lemma~5.6 in \cite{w}, we interpret this to mean that \emph{there
+exists} an isomorphism to the complement that permutes the four
+parts as an unordered family. All counts for Wang use this convention.
+
+In Wang's notation, a diamond yields a skew partition in the order
+$(V_3,V_4,V_1,V_2)$ and a rectangle yields a symmetric partition in the
+order $(V_1,V_2,V_4,V_3)$. Both changes of labels are reversible.
+Trotignon's term \emph{symmetric} describes cross-part adjacencies alone.
+
+\begin{theorem}\label{thm}
+Both conjectures have minimum counterexample order 16. At that order
+there is exactly one isomorphism class of counterexamples to Trotignon's
+conjecture and exactly 443 to Wang's.
+\end{theorem}
+
+
+\newpage
+\section{Two explicit graphs}
+Use vertices $0,\ldots,15$. In the table the integer $r_i$
+in position $i$, starting at zero, encodes the neighbors of $i$.
+Specifically, $ij$ is an edge if $\lfloor r_i/2^j\rfloor$ is odd.
+\begin{center}\small
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Graph & $i$ & \multicolumn{8}{c}{Consecutive adjacency rows}\\
+\midrule
+$\G$ & $0$--$7$ &3934&57665&15481&34565&61669&7700&50071&30800\\
+     & $8$--$15$ &41035&48233&33325&62117&2740&52118&10450&12122\\
+\midrule
+$\Hh$ & $0$--$7$ &34246&58721&9529&46484&9836&45846&35219&60489\\
+      & $8$--$15$ &26223&12592&39327&50368&26152&5054&39298&19691\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case the matrix is symmetric with zero diagonal. For $\G$ and
+$\Hh$ respectively the following permutations reverse adjacency on all
+$\binom{16}{2}=120$ pairs, as can be checked from the rows.
+\begin{align*}
+s&=(0\ 1\ 2\ 3\ 4\ 5\ 6\ 7)(8\ 9\ 10\ 11\ 12\ 13\ 14\ 15),\\
+t&=(0\ 1\ 2\ 3)(4\ 5\ 6\ 7)(8\ 9\ 10\ 11)(12\ 13\ 14\ 15).
+\end{align*}
+Both graphs are $C_5$-free. To reproduce this finite check,
+consider the $4{,}368$ five-element subsets $S$ in each graph. In every
+case some vertex of $S$ has degree different from two in the induced
+subgraph. A simple 2-regular graph on five vertices must be a five-cycle.
+
+\subsection{Why the first graph rules out both conjectures}
+The following two tests reduce the partition search on $\G$ to
+subsets. For each nonempty proper subset $X$ put $Y=V\setminus X$.
+\begin{enumerate}
+\item A skew partition with $X=A\cup B$ exists exactly when both
+$G[X]$ and $\overline{G}[Y]$ are disconnected. Indeed, the components
+on each side can then be divided into two nonempty groups, giving the
+four parts. Conversely, a skew partition separates both pairs of parts
+in the indicated graphs.
+\item For a symmetric partition take $X=A\cup C$. Put
+$M_x=N(x)\cap Y$ and fix $x_0\in X$. The sets $M_x$ must take
+exactly the two values $M_{x_0}$ and $Y\setminus M_{x_0}$, both
+nonempty. Conversely, take these two sets for $B,D$ and group the
+vertices of $X$ by their neighborhoods to obtain $A,C$.
+\end{enumerate}
+Checking all $65{,}534$ choices of $X$ from the rows of $\G$ gives
+zero successes in either test. For the connectivity test, start with
+one vertex on a side and repeatedly add all neighbors within that side
+until the set stops growing. The side is connected exactly when the
+result fills it. Thus $\G$ has neither partition, which also excludes
+every partition satisfying Wang's additional condition.
+
+\newpage
+\subsection{Why the second graph separates the two conjectures}
+The graph $\Hh$ has a skew partition. The following choice makes $AB$
+empty of edges and $CD$ complete.
+\[
+ A=\{0,1,2,3,4,5,8,9,12,13\},\quad B=\{11\},\quad
+ C=\{6,10,14\},\quad D=\{7,15\}.
+\]
+Vertex 8 has degree 10 in $\Hh$, whereas all degrees in $\G$ are 6 or
+9. In particular, the graphs are nonisomorphic. We must rule out
+preservation of \emph{every} admissible partition of $\Hh$.
+
+\begin{lemma}
+The only complementing permutations of $\Hh$ are $t$ and $t^{-1}$.
+\end{lemma}
+\begin{proof}
+An automorphism sends vertex 8 to either 8 or 10, the only vertices of
+degree 10. If it fixes 8, the rows force the remaining vertices to be
+fixed in the following order.
+\[
+4,0,1,2,3,5,6,7,9,10,11,12,13,14,15.
+\]
+At each step, among the remaining vertices, the listed vertex is unique
+with its degree and adjacency pattern to the fixed vertices. For
+example, of the degree-7 vertices $0,2,4,6$, only 4 is nonadjacent to
+8. The stabilizer of 8 is therefore trivial. Since $t^2$ is an
+automorphism taking 8 to 10, the automorphisms are precisely the
+identity and $t^2$. Composing with $t$ gives all complementing
+permutations.
+\end{proof}
+
+A partition is preserved by $t$ exactly when it is preserved by its
+inverse. Represent the partition by a surjection $p$ onto four labels.
+Preservation means that for some permutation $\pi$ of the labels,
+$p(tv)=\pi(p(v))$ for all $v$. Thus for each $a\in\{0,4,8,12\}$
+we have $p(a+j)=\pi^j(p(a))$ for $0\leq j<4$.
+There are $24\cdot4^4=6{,}144$ choices of $\pi$ and initial labels.
+Even allowing choices inconsistent on return to the initial vertex,
+each resulting assignment misses a label or violates at least one
+required pair for each of the two partition types. Hence $\Hh$ refutes
+Wang's conjecture.
+
+\section{Reduction to finite cases}
+An odd power of a complementing permutation still reverses adjacency,
+so it cannot fix an unordered pair. This excludes two fixed points,
+a nontrivial odd cycle (raise to its length), and a cycle of twice an
+odd length (raise to half its length). At even order there are therefore
+no fixed points and all cycle lengths are divisible by four.
+
+Below 16 only orders 4, 8 and 12 remain. The cycle types to check are
+$4$, $8$, $4+4$, $8+4$ and $4+4+4$. A 12-cycle is covered by
+taking its cube. At order 16 the same operation reduces $12+4$ to
+$4+4+4+4$. This change is legitimate because Wang's condition only
+asks for the existence of one suitable complementing permutation.
+
+The quantifier matters. The supplementary computation in
+\href{https://github.com/ethduke/settled-conjectures/blob/v1.9.0/trotignon-1308.6139/review/reviewer_class/sensitivity.py}{\texttt{sensitivity.py}} gives a 12-vertex
+example where a chosen 12-cycle preserves no admissible partition
+but its cube preserves a diamond. At the other extreme, requiring
+only that the same four blocks admit the same pattern in the
+complement would impose no restriction. For a diamond one can
+exchange the complete and empty pairs, and for a rectangle one
+can interchange $V_2$ and $V_3$. This would fail to distinguish
+the two panels of Figure~1.10 in \cite{w}.
+
+\newpage
+\section{Certificates for minimality and uniqueness}
+Relabel each cycle consecutively. In each four-cycle choose the first
+pair to be an edge. Reversing the permutation globally and starting
+each four-cycle $(a,b,c,d)$ as $(b,a,d,c)$ keeps this edge and exchanges
+the two opposite pairs, exactly one of which is an edge. After this
+choice and reordering blocks, at most half the four-cycles have a
+nonedge as their first opposite pair. Write $q$ for their number.
+
+For a fixed permutation, one adjacency decision determines an entire
+orbit of unordered pairs by alternation. A certificate branches on both
+answers to such a decision. Each leaf gives a witness supported by the
+decided pairs. By induction on the tree, every completion satisfies one
+of the leaf conclusions. Below order 16 the six normalized trees for
+Wang give 363 induced five-cycles, 188 diamonds and 104 rectangles. For each
+partition leaf the checker verifies surjectivity, the cross-part
+conditions and the action on labels. The resulting bound for Wang
+implies the same bound for Trotignon.
+
+At order 16 the partition tests require only the ordinary conditions.
+The last column counts leaves carrying an explicit bijection to $\G$
+that preserves adjacency in both directions.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Cycle lengths & $q$ & Induced $C_5$ & Skew & Symmetric & $\cong\G$\\
+\midrule
+$16$ & --- & 40 & 2 & 8 & 0\\
+$8+8$ & --- & 1,360 & 236 & 32 & 64\\
+$8+4+4$ & 0 & 1,127 & 693 & 102 & 0\\
+$8+4+4$ & 1 & 1,002 & 595 & 79 & 0\\
+$4+4+4+4$ & 0 & 38,765 & 11,301 & 361 & 0\\
+$4+4+4+4$ & 1 & 36,616 & 10,074 & 375 & 0\\
+$4+4+4+4$ & 2 & 37,138 & 10,579 & 369 & 32\\
+\midrule
+Total & & 116,048 & 33,480 & 1,326 & 96\\
+\bottomrule
+\end{tabular}
+\end{center}
+A leaf can cover many completions. All 96 leaves compatible with a
+counterexample to Trotignon give the same isomorphism class. This proves the uniqueness assertion for Trotignon.
+
+\paragraph{Related work.}
+Cao, Chen and Wang \cite{ccw} prove the split-graph case. They also
+discuss the distinction between ordinary and preserved partitions,
+citing their 2023 manuscript \emph{On Trotignon's conjecture on
+self-complementary graphs} in reference~2. That manuscript was
+unavailable for comparison. We make no claim of priority.
+
+\paragraph{Checking coverage.}
+A direct implementation can maintain two disjoint sets of forced
+edges and forced nonedges. At a fork, insert the chosen pair and all
+its successive images, alternating sets. Reject a branch only if the
+sets intersect. For a cycle witness check the five edges and all five
+chords. For a partition check every prescribed pair. For a proposed
+isomorphism check all 120 pairs against the rows of $\G$.
+
+\newpage
+\section{The 443 classes for Wang's conjecture}
+We now classify the failures of the additional symmetry condition.
+The objects counted are graphs up to isomorphism. A choice of
+complementing permutation is auxiliary throughout.
+
+\paragraph{Coverage.}
+Use the same seven normalized cases at order 16. At a partition
+leaf supply an action on the four labels and check that the chosen
+complementing permutation induces it. The resulting trees have
+209,590 leaves. Of these, 133,380 exhibit an induced five-cycle,
+37,005 a preserved diamond and 3,189 a preserved rectangle. Each
+of the remaining 36,016 leaves gives an explicit isomorphism to
+an entry of a table of 443 graphs. Thus every counterexample is
+represented. To establish equality we check the entries separately.
+
+\paragraph{Distinguishing the entries.}
+Write $d_j$ for the degree of vertex $j$, $c_{ij}$ for the number
+of common neighbors of $i,j$, and $e_{ij}$ for the adjacency bit.
+Associate to each vertex a number $b_i$ and to the graph a score $S$,
+given by
+\[
+ b_i=\sum_{j=0}^{15}(32d_j+2c_{ij}+e_{ij}+1)^7,
+ \qquad S=\sum_{i=0}^{15} b_i^2.
+\]
+Isomorphisms preserve these quantities by reindexing the sums.
+The table is ordered by increasing score, with a single tie at
+indices 173 and 174, numbered from zero. For the tied entries we
+extend a partial bijection one vertex at a time. We try every unused
+image with equal $b_i$ and the correct adjacencies to the earlier
+images. Every isomorphism would survive these tests, yet no branch
+reaches a full bijection.
+
+\paragraph{Testing every complementing permutation.}
+Each table entry is $C_5$-free and admits the permutation $t$ of
+Section 2. Entry 48 is isomorphic to $\G$, so it has no ordinary
+partition of either type. For every other entry we run the same
+partial-bijection search from the graph to itself. If $f$ is any
+complementing permutation, $t^{-1}f$ is an automorphism. Thus $f=ta$
+for some automorphism $a$ reached by the search.
+
+At each complete branch a checked relabeling $u$ satisfies
+$(ta)u=ut$. In the new coordinates we test all 6,144 choices of
+label action and seeds from Section 2.2. We perform the tests in
+parallel across graphs by representing each adjacency requirement by
+the set of table positions satisfying it in the corresponding
+coordinates. For each surjective candidate and each partition type,
+a subset of its required pairs already has empty intersection.
+The same method excludes induced five-cycles by intersecting the ten
+pair conditions for a cycle. The Lean checker verifies each relabeling
+and the membership of its graph in the relevant sets.
+
+This proves Theorem~\ref{thm}. Exactly 442 minimum counterexamples to
+Wang, up to isomorphism, admit an ordinary partition of one of the
+two types. The only exception is the class of $\G$.
+
+\newpage
+\section{Common counterexamples at every admissible order}\label{family}
+
+\begin{theorem}\label{spectrum}
+For each conjecture the positive counterexample orders are exactly
+the multiples of four at least 16. At each such order a single graph
+refutes both conjectures.
+\end{theorem}
+
+Section~3 and Theorem~\ref{thm} give necessity. For sufficiency write
+$n=8m$ or $8m+4$, where $m\ge2$. We give a construction and a finite
+certificate for all values of the parameter.
+
+\subsection{Two cyclically ordered sets}
+Take vertices $L_i,H_i$ indexed modulo $4m$. The $L_i$ induce the
+cycle in index order and the $H_i$ induce its complement. In each set,
+block $r$ consists of indices $2r,2r+1$. Join low block $r$ to high
+block $s$ completely if $(r+s)\bmod 2m<m$, and leave the pair empty
+otherwise. For order $8m+4$ introduce $a,b,c,d$ with precisely the
+edges $ab,ac,cd$ among them. Their other neighbors have the following
+indices, with both endpoints included in each interval.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Vertex & Low indices & High indices\\
+\midrule
+$a$ & $[0,2m-1]$ & All except $0,4m-1$\\
+$b$ & $2m-1,2m$ & $[2m,4m-1]$\\
+$c$ & $[2m,4m-1]$ & All except $2m-1,2m$\\
+$d$ & $0,4m-1$ & $[0,2m-1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The permutation $L_i\mapsto H_i$, $H_i\mapsto L_{i+2m}$ reverses
+adjacency. It exchanges the cycle with the complementary cycle and
+adds $m$ modulo $2m$ to the sum of the two block indices on each
+cross pair. Extend it by $(a\,b\,c\,d)$. Each successive row in the
+table is the image of the preceding row's nonneighbors among the old
+vertices, including the transition from $d$ to $a$. The permutation
+also reverses the six pairs among the new vertices.
+
+\subsection{A bounded description of all future pairs}
+Scan $m$ columns of eight vertices each, then the extra vertices if
+present. In column $i$, $0\le i<m$, the roles for $h,e\in\{0,1\}$ are
+\[
+ 2h+e:\ L_{2(hm+i)+e},\qquad
+ 4+2h+e:\ H_{2(hm+m-1-i)+e}.
+\]
+The high blocks run in reverse order. For a low vertex in column $i$
+and high vertex in column $j$, the sum of the block indices equals
+$(h_L+h_H)m+m-1+i-j$. Thus adjacency holds precisely when the halves
+agree and $i\le j$, or differ and $i>j$.
+
+Within either cycle, consecutive indices lie in the same column, in
+neighboring columns, or at opposite ends of the column sequence.
+For two low vertices in different columns in scan order, the cycle
+pairs are the consecutive-column pairs with the same half and bits
+$(1,0)$, and first-to-last pairs in different halves with bits $(0,1)$.
+For the high cycle reverse the bits and take the complement. Both
+tests apply when $m=2$. Inside one column each cycle pairs the two
+roles of each half. The four additional rows need only the roles and
+first and last flags. These rules specify the edge table used below.
+The formal proof checks the complementing permutation on that table.
+
+\subsection{Checking all column counts by induction}
+Use a separate test for each of the three forbidden structures. For
+a partition, assign each vertex one of four labels. Require all four
+and constrain pairs by the table in Section~1. For an induced cycle,
+give five vertices distinct labels in cyclic order and skip all
+others. The pair rule forbids repeated cycle labels and requires an
+edge exactly for cyclic neighbors. Skipped vertices impose no
+conditions. Every forbidden structure would give a legal assignment
+using all required labels.
+
+At a scan position the unprocessed vertices have at most 44 types.
+Four types represent $a,b,c,d$. Each of the eight roles has five
+possible locations relative to the current column. These are the
+current column, the next column if interior, the next column if last,
+a more distant interior column and a more distant last column.
+For the current vertex, adjacency to a future vertex depends only on
+its type and the scan position within a first, interior, last or
+additional group. Think of the scan as a word
+\[
+ F\,I^{m-2}\,L\,E^{\epsilon},\qquad \epsilon\in\{0,1\},
+\]
+where $F,I,L$ each consume eight roles and $E$ consumes four.
+
+A state consists of a set $S$ of labels seen and one permission set
+$P_j$ per type. Start with $S$ empty and all labels permitted. On
+choosing a permitted label $c$, insert it in $S$ and replace each
+remaining $P_j$ by
+\[
+ P_j\cap\{d:\ (c,d)\mbox{ satisfies the pair rule at type }j\}.
+\]
+A skip leaves the sets unchanged. At a column boundary promote the
+appropriate next column. If it is interior, copy each distant field
+to the corresponding next and distant fields. In either case keep
+the fields of the extra vertices. Unused fields can be discarded.
+
+\paragraph{The finite check.}
+At each position keep a list of states. A state covers another when
+its seen set and every permission set contain the corresponding sets
+of the other. The checker verifies the initial state, then verifies
+that every allowed move from every listed state produces a state
+covered by a listed successor. It checks both choices of next column
+after $F$ and $I$. It checks for a missing required label both after
+$L$ and after $E$. The counts below sum the list lengths over all
+positions, counting a state again if it occurs at another position.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Test & Required labels & State entries\\
+\midrule
+Skew partition & 4 & 5,106\\
+Symmetric partition & 4 & 2,213\\
+Induced five-cycle & 5 & 9,863\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificates supply the lists and indices of covering states.
+Lean checks each inclusion and each mask against the pair rules.
+The generator may discard any state covered by a retained state.
+
+\paragraph{Why the check suffices.}
+Fix a hypothetical legal assignment using all required labels.
+Induct along the actual word of columns. At each position some
+listed state includes all labels already seen and permits every
+assigned label on the unprocessed vertices. This holds initially.
+The next assigned label is permitted, and the pair rules retain
+all later assigned labels. Field promotion preserves their types.
+Passing to a covering state preserves both inclusions. At the chosen
+end the listed state must contain every required label, contradicting
+the terminal check. This excludes all three structures for every
+$m\ge2$ and proves Theorem~\ref{spectrum}. Distinct orders give
+pairwise nonisomorphic common counterexamples.
+
+\section{How many graphs does the symmetry condition exclude?}\label{growth}
+For $4\mid n$, let $T_n$ and $W_n$ count the isomorphism classes of
+counterexamples to Trotignon and Wang, respectively. Each Trotignon
+counterexample is a Wang counterexample, so
+$D_n=W_n-T_n$ counts precisely those classes admitting an ordinary
+partition of the required type but no preserved one. No choice of
+labels, partition or complementing permutation is part of a class.
+
+\begin{theorem}\label{gap}
+We have $D_{16}=442$. For every $k\geq4$, writing
+$a=\lfloor(k-3)/2\rfloor$, we have
+\[
+ D_{4k}\geq\binom{k-1}{3},\qquad D_{4k}(4k)!\geq 2^{a^2}.
+\]
+For every multiple of four $n\geq4096$,
+\[
+  2^{\lceil n^2/128\rceil}\leq D_n\leq 2^{n^2}.
+\]
+Consequently $\log_2 D_n=\Theta(n^2)$ along multiples of four.
+\end{theorem}
+
+The starting point is $\Hh$ from Section~2.2. Its four orbits under
+$t$ will let us vary first the sizes of groups and then their
+internal edges. The main issue is whether any such change can create
+a preserved partition, possibly one that splits a group.
+
+\subsection{Recognizing the original sixteen groups}
+Replace each vertex $i$ of $\Hh$ by a nonempty group $U_i$. Join
+two distinct groups completely if their indices are adjacent in $\Hh$,
+and leave them anticomplete otherwise. A \emph{module} is a set of
+vertices to which every outside vertex is either complete or
+anticomplete. Each $U_i$ is a module regardless of its internal edges.
+
+\begin{lemma}\label{modules}
+The maximal proper modules are exactly the sixteen groups. Every
+isomorphism between two such substitutions induces an automorphism of
+$\Hh$ on their groups.
+\end{lemma}
+\begin{proof}
+Say that $z$ distinguishes $i,j$ if it differs from both and is
+adjacent to just one of them. In $\Hh$, starting from any two distinct
+indices and adjoining all indices distinguishing two already present,
+two rounds suffice to obtain all sixteen. This small check can be
+reproduced from the rows in Section~2. For each initial pair $i,j$,
+form $S=\{i,j\}\cup\{z:z\text{ distinguishes }i,j\}$. For each
+$z\notin S$ check that it distinguishes $i$ and some $u\in S$.
+
+If a module meets two groups, it meets every group whose index
+distinguishes those two. Hence it meets all groups. Every index has
+both a neighbor and a nonneighbor among the other indices. An omitted
+vertex would therefore see both a neighbor and a nonneighbor in the
+module, which is impossible. Thus every proper module lies within
+one group. Isomorphisms preserve maximal proper modules, and the
+relations between groups recover precisely $\Hh$.
+\end{proof}
+
+\subsection{Excluding preserved partitions after substitution}
+Assume that each group induces a split graph, one whose vertices can
+be divided into a clique and an independent set, allowing either side
+to be empty. Suppose also that a complementing permutation $s$ maps
+each $U_i$ onto $U_{t(i)}$.
+
+\begin{lemma}\label{transfer}
+Every substitution satisfying these two assumptions contributes to
+$D_n$ at its order $n$.
+\end{lemma}
+\begin{proof}
+The graph is self-complementary by $s$. The intersection of a group
+with any induced subgraph is a module of that subgraph. A five-cycle
+has no proper module of size at least two, as one checks starting
+from an adjacent or a nonadjacent pair. An induced five-cycle would
+therefore lie in one group or project to a five-cycle in $\Hh$.
+Neither is possible. In a five-cycle both cliques and independent
+sets have size at most two. Finally the skew partition of $\Hh$
+lifts by taking unions of groups.
+
+Let $f$ be any complementing permutation. By Lemma~\ref{modules},
+$s^{-1}f$ induces either the identity or $t^2$ on the indices.
+Thus $f$ acts on groups by $t$ or $t^{-1}$. Inverting $f$ preserves
+the same unordered family of parts, so we may assume the action is
+$t$. If $f$ preserves a valid partition with color map $p$, then
+$p(fx)=\pi(p(x))$ for a permutation $\pi$ of the four colors.
+
+Choose one vertex over each of $0,4,8,12$ and take its first three
+images under $f$. This gives representatives of all sixteen groups.
+Their colors are determined by $\pi$ and the four initial colors.
+We do not assume that the fourth iterate returns to the same vertex,
+or that the representatives use all four colors.
+
+Test the $24\cdot4^4$ possibilities for each pattern as follows.
+First check every prescribed relation among the representatives.
+Next, for each color $c$, require at least one group $U_i$ such that
+a vertex of color $c$ there would be compatible with all fifteen
+representatives outside $U_i$. Ignore every internal constraint in
+$U_i$. This second test is necessary because each color occurs
+somewhere, even if it never occurs among the representatives.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Pattern & Tested & Pass first test & Pass both\\
+\midrule
+Diamond & 6,144 & 264 & 0\\
+Rectangle & 6,144 & 144 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intermediate counts come from the replay in \texttt{check\_gap.py}.
+Lean checks the rejection of every candidate. Thus no such $f$ exists.
+\end{proof}
+
+\subsection{Two ways to vary the groups}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+The value at 16 follows from Theorem~\ref{thm}. For the first bound
+take positive integers $b_0,b_1,b_2,b_3$ summing to $k$. Give every
+group in the $j$th orbit of $t$ size $b_j$. Make even-indexed groups
+cliques and odd-indexed groups independent. Mapping the vertex with
+local index $x$ in $U_i$ to the same local index in $U_{t(i)}$
+complements the graph. Lemma~\ref{transfer} applies. By
+Lemma~\ref{modules}, isomorphic substitutions have the same ordered
+quadruple of sizes, since both automorphisms of $\Hh$ preserve each
+orbit. Choosing three of the $k-1$ gaps between $k$ objects gives
+$\binom{k-1}{3}$ such quadruples.
+
+For the second bound put $m=k-3$ and $a=\lfloor m/2\rfloor$.
+Form a split graph $S$ on $m$ vertices. Take a clique of size $a$
+and an independent set of size $m-a$. Choose an arbitrary binary
+$a\times a$ matrix for the edges between the clique and the first
+$a$ independent vertices. If one independent vertex remains, give
+it no neighbors in $S$. Substitute
+$S,\overline S,S,\overline S$ at $0,1,2,3$, respectively,
+and keep the other twelve groups singletons. The same local-index
+map works, and complements of split graphs are split. We obtain
+$4m+12=4k$ vertices.
+
+Fix a common labeling for all these graphs. The matrix can be read
+back from group zero, giving $2^{a^2}$ distinct labeled graphs.
+Distinct matrices can produce isomorphic graphs. For example, at
+order 28 two matrices with a single one in the first column and
+different rows are related by swapping two local vertices in each
+enlarged group. Fix a representative per class. A class together
+with an isomorphism to that representative, recorded as a vertex
+permutation, recovers the labeled graph and hence the matrix.
+This costs at most $(4k)!$ permutations per class.
+
+Finally put $n=4k\geq4096$. We have $n\leq9a$. For $b=\lfloor
+n/256\rfloor\geq16$, induction gives $256(b+1)\leq2^b$.
+Thus $n!\leq n^n\leq2^{bn}$ and
+\[
+ a^2-bn\ \geq\ (1/81-1/256)n^2\ \geq\ n^2/128.
+\]
+The exponent on the left is integral. For the upper bound, one
+representative per class is specified by a binary adjacency matrix
+of $n^2$ entries.
+\end{proof}
+
+The factorial estimate gives the stronger one-sided bound
+$\log_2 D_n\geq n^2/64-O(n\log n)$. Our results leave open the
+leading constant and whether $T_n/W_n$ tends to zero.
+
+\subsection{Computational observations at order 16}
+We report two additional calculations separately from the Lean
+theorems. A direct search found a skew partition in each of the
+442 classes other than $\G$. We also tested whether each graph is
+Berge, meaning that neither the graph nor its complement contains
+an induced odd cycle of length at least five. For every odd subset
+size at least five, we checked connectedness and degree two at every
+vertex of the induced subgraph, on both sides of complementation.
+Exactly 399 classes passed. The other 44, including $\G$, have a
+shortest odd hole of length seven.
+
+As a cross-check we computed the clique number and chromatic number
+of all $443(2^{16}-1)=29{,}032{,}005$ nonempty induced subgraphs.
+By the strong perfect graph theorem \cite{spgt}, the Berge graphs
+are exactly those with equality on every induced subgraph. Both
+tests identified the same 399 entries. These computations are
+reproducible from the review scripts. The current substitution
+cannot extend this observation to an exponential family of Berge
+graphs. Every substitution contains $\Hh$, which has the induced
+seven-cycle $(1,0,2,4,9,12,14)$.
+
+
+\small
+\section*{Reproducibility}
+The \href{https://github.com/ethduke/settled-conjectures/tree/v1.9.0/trotignon-1308.6139}{proof directory}
+in the archived release \cite{archive} includes the classifications,
+constructions and counting bounds. The main Lean declarations follow.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+File & Declaration\\
+\midrule
+\texttt{TrotignonUnique.lean} & \texttt{Trotignon.unique\_minimum}\\
+\texttt{WangDistinct.lean} & \texttt{Wang.two\_minimum624}\\
+\texttt{WangCount.lean} & \texttt{Wang.exact\_minimum624}\\
+\texttt{WangCount.lean} & \texttt{Wang.enumerate624}\\
+\texttt{AllOrders.lean} & \texttt{Orders.joint\_all\_orders}\\
+\texttt{AllOrders.lean} & \texttt{Trotignon.counterexample\_order\_iff}\\
+\texttt{AllOrders.lean} & \texttt{Wang.counterexample\_order624\_iff}\\
+\texttt{GapCount.lean} & \texttt{Gap.cubic\_bound}\\
+\texttt{ExpCount.lean} & \texttt{Growth.factorial\_bound}\\
+\texttt{ExpGrowth.lean} & \texttt{Growth.explicit\_bounds}\\
+\texttt{ExpGrowth.lean} & \texttt{Growth.log\_gap\_theta}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use Lean 4.33.1 and Mathlib at the following revision.
+\begin{center}
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}
+\end{center}
+The proof directory contains the build order and commands. Lean
+checks both certificate soundness and the concrete data. The axiom
+reports for the main declarations list only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. No assumption about
+the correctness of the search programs enters these proofs.
+
+The script \texttt{check\_all.sh} checks 63 project modules and two
+audit modules. A clean build on a temporary RunPod CPU worker passed
+all 65. The optional \texttt{review/replay.sh} runs the computational
+tests, including the Berge and skew partition searches.
+The adjacency tables in Section 2 specify both examples completely.
+The proof directory also supplies \texttt{check\_wang.py} for the smaller orders
+and two independent replays, \texttt{check\_order16.py} for Trotignon
+and \texttt{check\_count.py} for Wang. The file \texttt{wang16.g6}
+lists all 443 graphs in the same order as the formalization.
+
+\paragraph{Research contributions and AI disclosure.}
+The author selected the research questions and directed the investigation. Claude produced the initial counterexample proof. GPT-6.3 Astra developed the general construction, minimality proofs, classification of minimum counterexamples, certificate generators and earlier manuscript draft. OpenAI Codex developed the counting arguments and their formal proofs and revised this manuscript. Three AI reviewers from the same model family tested the definitions, classification and constructions using separate calculations.
+
+Lean 4 mechanically verified the formalized mathematical results. Independent human review of the correspondence between the formal statements and the original conjectures remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{ccw}
+Y. Cao, H. Chen and S. Wang.
+Self-complementary (pseudo-)split graphs.
+\href{https://arxiv.org/abs/2312.10413}{arXiv:2312.10413} (2023).
+\bibitem{t}
+N. Trotignon. On the structure of self-complementary graphs.
+\emph{Electronic Notes in Discrete Mathematics} 22 (2005), 79--82.
+See \href{https://arxiv.org/abs/1308.6139}{arXiv:1308.6139}, p.~10.
+\bibitem{w}
+S. Wang. \emph{T-perfect Graphs and Self-complementary Graphs}.
+\href{https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf}{PhD thesis},
+The Hong Kong Polytechnic University (2024), pp.~19, 23--24, 94--95, 121.
+\bibitem{spgt}
+M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas.
+The strong perfect graph theorem.
+\emph{Annals of Mathematics} 164 (2006), 51--229.
+\href{https://arxiv.org/abs/math/0212070}{arXiv:math/0212070}.
+\bibitem{archive}
+ethduke. \emph{Settled conjectures}, v1.9.0.
+\href{https://github.com/ethduke/settled-conjectures/releases/tag/v1.9.0}{Software release on GitHub}.\\
+Zenodo collection \href{https://doi.org/10.5281/zenodo.25024813}{doi:10.5281/zenodo.25024813}.
+\end{thebibliography}
+\end{document}

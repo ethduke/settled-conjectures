@@ -1,0 +1,6 @@
+Tested 17496 signature/action combinations
+(('diamond',), ()) 12
+(('diamond',), ('diamond',)) 36
+(('diamond', 'rectangle'), ('diamond', 'rectangle')) 24
+((), ()) 48
+(('rectangle',), ('rectangle',)) 24

@@ -1,0 +1,4 @@
+1204116 pair comparisons of table, cyclic description and complementing maps OK
+H16 prime; both complementing permutations checked; domain solutions (kind, full) Counter({(0, False): 1304, (1, False): 664})
+2 prime; both complementing permutations checked; domain solutions (kind, full) Counter({(0, False): 1304, (1, False): 664})
+5 prime; both complementing permutations checked; domain solutions (kind, full) Counter({(0, False): 1304, (1, False): 664})

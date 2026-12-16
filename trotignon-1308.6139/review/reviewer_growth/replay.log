@@ -1,0 +1,10 @@
+m 2 distinct transitions so far 20
+m 3 distinct transitions so far 36
+m 4 distinct transitions so far 52
+m 5 distinct transitions so far 61
+m 6 distinct transitions so far 62
+m 7 distinct transitions so far 62
+m 8 distinct transitions so far 62
+type 0 entries 5106 legal transitions 25356 all covered
+type 1 entries 2213 legal transitions 7548 all covered
+type 2 entries 9863 legal transitions 39307 all covered

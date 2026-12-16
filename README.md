@@ -87,8 +87,11 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Claim | Result | Files |
 |---|---|---|
 | Trotignon, Conjecture 3.2: every self-complementary graph on 4k vertices has an induced 5-cycle, a skew partition or a symmetric partition | False. The minimum is 16, with a unique counterexample up to isomorphism | [TrotignonUnique.lean](trotignon-1308.6139/TrotignonUnique.lean#L453) |
-| Wang, Conjecture 6.24, requiring a self-complementary rectangle or diamond partition | False. The minimum positive even order is 16, with exactly 443 isomorphism classes | [WangCount.lean](trotignon-1308.6139/WangCount.lean#L58) |
+| Wang, Conjecture 6.24, requiring some isomorphism to the complement to permute the four parts of a rectangle or diamond | False. The minimum positive even order is 16, with exactly 443 isomorphism classes | [WangCount.lean](trotignon-1308.6139/WangCount.lean#L58) |
 | Trotignon and Wang, all orders | A common counterexample exists at every multiple of four from 16. These are exactly the counterexample orders for each conjecture. | [AllOrders.lean](trotignon-1308.6139/AllOrders.lean#L52) · [Proof guide](trotignon-1308.6139/ALL_ORDERS.md) |
+| Difference between Wang and Trotignon counts | The gap is 442 at order 16 and positive at every subsequent multiple of four. Its base-two logarithm grows quadratically. | [ExpGrowth.lean](trotignon-1308.6139/ExpGrowth.lean#L86) · [Paper](trotignon-1308.6139/paper/trotignon-wang.pdf) |
+
+[Wang’s definition](trotignon-1308.6139/README.md#wangs-conjecture-624) and the [clean build and review](trotignon-1308.6139/review/README.md) explain the scope of the counts.
 
 ### Mostar index
 

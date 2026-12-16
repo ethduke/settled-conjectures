@@ -1,0 +1,14 @@
+Positive controls passed for preserved partitions, C5, C7 and complement of C7
+All 443 matrices match Graph6, CSV, and the packed Lean data
+All pairs nonisomorphic. Pairs requiring exact VF2++ after invariants: 12
+No preserved partition in 443 graphs across 1064 complementing permutations
+Unique class with no ordinary partition: [48] isomorphic to G16
+Shortest odd hole lengths (0 means absent): Counter({0: 399, 7: 44})
+Berge count: 399
+Candidate 2: (2, 0, 0, 80, 4, 0)
+All-orders family 16 (8, 7, 7, 0, 0, 0)
+All-orders family 20 (2, 7, 7, 0, 0, 0)
+All-orders family 24 (12, 9, 9, 0, 0, 0)
+Both matrices at orders 20 and 24: H16 [(32, 7, 7, 968, 0, 0), (32, 7, 7, 968, 0, 0), (2592, 7, 7, 6064, 0, 0), (32, 7, 7, 6064, 0, 0)]
+Both matrices at orders 20 and 24: Berge 2 [(32, 0, 0, 280, 4, 0), (32, 0, 0, 248, 4, 0), (2592, 0, 0, 992, 4, 0), (32, 0, 0, 904, 4, 0)]
+All direct cut checks passed

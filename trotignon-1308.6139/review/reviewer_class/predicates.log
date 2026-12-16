@@ -1,0 +1,6 @@
+Controls passed on preserved split graph and odd holes and antiholes of orders 5, 7 and 11.
+No unconstrained partition at 48
+Checked classes 443 antiactions with no valid preserved partition 1064
+Unconstrained ordinary partition, skew preferred: absent 1, skew 442, only rectangle 0
+Smallest size of induced subgraph with chi > omega (0 if perfect): 0 count 399
+Smallest size of induced subgraph with chi > omega (0 if perfect): 7 count 44

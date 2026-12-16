@@ -1,5 +1,13 @@
 # Counterexample orders for Trotignon 3.2 and Wang 6.24
 
+**How often does the extra symmetry condition matter?** Let $T(n)$ and $W(n)$ count counterexamples to Trotignon and Wang up to graph isomorphism. At order 16 their difference $D(n)=W(n)-T(n)$ is 442. It is positive at every multiple of four from 16 onward. The new theorem gives
+
+$$
+\log_2 D(n)=\Theta(n^2)\quad (4\mid n,\ n\to\infty).
+$$
+
+See the [paper](paper/trotignon-wang.pdf) ([TeX](paper/main.tex)), [cubic bound](STRICT_GAP.md), [exponential bound](EXPONENTIAL_GAP.md), [Lean theorem](ExpGrowth.lean#L86) and [audit](review/README.md). For $4\mid n$ and $n\ge4096$ the explicit bounds are $2^{\lceil n^2/128\rceil}\le D(n)\le 2^{n^2}$.
+
 **Both conjectures fail at precisely 16, 20, 24, 28, … vertices.** At every such order the same graph refutes both. The [proof guide](ALL_ORDERS.md) describes the construction and the [three theorems](AllOrders.lean#L52). Run `lake env bash /path/to/check_orders.sh` with the pinned Mathlib to verify these results separately from the classification below.
 
 **The minimum is 16 vertices for both conjectures.** Trotignon’s domain is the positive multiples of four, as in [Trotignon, §3, page 10](https://arxiv.org/pdf/1308.6139#page=10). Dropping the divisibility condition changes the question.
@@ -17,7 +25,9 @@ In [Shenghua Wang’s 2024 thesis, p. 121](https://theses.lib.polyu.edu.hk/bitst
 | Rectangle | Symmetric | V₁, V₂, V₄, V₃ |
 | Diamond | Skew | V₃, V₄, V₁, V₂ |
 
-Following [p. 19](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=34) and [the proof of Lemma 5.6](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=110), the formalization allows an isomorphism to the complement to permute the four parts. The upper bound is independent of this choice. [Wang.G16_no_partition](Wang624.lean#L91) excludes either partition with **any** additional condition, including the condition that is always true.
+**Interpretation used throughout.** Following [Wang’s Figure 1.10](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=34) and [the proof of Lemma 5.6](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=110), a partition is self-complementary if **some isomorphism from the graph to its complement permutes the four parts as an unordered family**. For a surjective color map $p$ this asks for an isomorphism $f$ and a permutation $\tau$ of the colors with $p(f(v))=\tau(p(v))$ for every vertex $v$. See [the exact predicate](Wang624.lean#L35) and [tests of other interpretations](review/reviewer_definition/REVIEW.md).
+
+The [original witness](Wang624.lean#L91) has neither ordinary partition. This gives the upper bound of 16 on the minimum order regardless of additional symmetry requirements. The matching lower bound, the count of 443 and the growth theorem use the interpretation above.
 
 [Wang.G16_counterexample624](Wang624.lean#L104) uses the original graph unchanged. [Wang.not_conjecture624](Wang624.lean#L109) refutes the conjecture. The [lower bound](WangMinimum.lean#L520) proves that every smaller positive even self-complementary graph without an induced five-cycle has a rectangle or diamond partition preserved by some isomorphism to its complement. Combining these gives [Wang.smallest_counterexample624](WangMinimum.lean#L531).
 
@@ -138,6 +148,8 @@ Combining this with Trotignon's classification, exactly 442 of Wang's 443 classe
 
 ## Reproduce
 
+For a full build of all 65 graph modules, including [Audit.lean](Audit.lean) and [SeedAudit.lean](SeedAudit.lean), run `lake env bash /path/to/check_all.sh` in the pinned Mathlib environment. The [review directory](review/README.md) contains the source hashes, build reports and separate computational checks. The commands below cover just the earlier finite classification.
+
 Use Lean 4.33.1 with Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. From the root of a Lake project with that dependency, set `src` to the directory containing the Lean files and run the following in Bash.
 
 ```bash
@@ -190,4 +202,4 @@ Four additional Tavily searches and a web search on December 15 covered isomorph
 
 Four further Tavily queries and a web search covered Wang's exact count, partition-preserving antimorphisms, order-16 enumeration and the 2023 manuscript. Two follow-up Tavily queries included the number 443. We found no earlier public classification for Wang under these hypotheses. The cited manuscript remains unavailable for comparison.
 
-Codex wrote the classification of the 443 classes, both lower-bound proofs, the order-16 proofs, the certificate generators and the Wang formalization. Independent human review of the formal statements remains open.
+Codex wrote the classification of the 443 classes, both lower-bound proofs, the order-16 proofs, the certificate generators and the Wang formalization. Codex also developed the two growth proofs. Three AI reviewers tested the results and independent human review of the formal statements remains open.

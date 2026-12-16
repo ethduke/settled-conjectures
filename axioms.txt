@@ -252,3 +252,56 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'BoundedCycles.diameter_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundedCycles.diameter_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundedCycles.diameter_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/GapCheck.lean (exit 0)
+'GapCheck.checked' depends on axioms: [propext]
+'GapCheck.reject' depends on axioms: [propext, Quot.sound]
+
+== trotignon-1308.6139/GapCount.lean (exit 0)
+'Gap.onlyW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.strict_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.tends_to_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/GapAudit.lean (exit 0)
+'Gap.Lift.no_wang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.count_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.inject_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/ExpFinite.lean (exit 0)
+'Growth.seed_steps' depends on axioms: [propext, Quot.sound]
+'Growth.ring_steps' depends on axioms: [propext, Quot.sound]
+'Growth.not_split' depends on axioms: [propext, Quot.sound]
+
+== trotignon-1308.6139/ExpGrowth.lean (exit 0)
+'Growth.log_gap_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.seed_steps' depends on axioms: [propext, Quot.sound]
+'Growth.Groups.respect' depends on axioms: [propext, Quot.sound]
+'Growth.Scheme.no_wang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.belongs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.model_inj' depends on axioms: [propext, Quot.sound]
+'Growth.factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.explicit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.exponential_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/Audit.lean (exit 0)
+'Trotignon.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.not_conjecture624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trotignon.smallest_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.smallest_counterexample624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trotignon.unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.enumerate624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicationAudit.T16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicationAudit.W16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicationAudit.excess16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicationAudit.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.counterexample_order624_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicationAudit.published_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.log_gap_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== trotignon-1308.6139/SeedAudit.lean (exit 0)
+'PublicationAudit.seed2_obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicationAudit.seed5_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

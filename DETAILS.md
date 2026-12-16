@@ -533,7 +533,7 @@ on antimorphisms, reduces to six cycle types and verifies the witnesses in seven
 Together with G16 this gives the exact minimum of 16 vertices. We found no earlier published counterexample. An unpublished 2023
 manuscript of Cao, Chen and Wang on this conjecture was not available to us.
 
-[Wang’s Conjecture 6.24](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) asks for a partition with additional symmetry.
+[Wang’s Conjecture 6.24](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) asks for a partition with additional symmetry. We interpret Wang’s symmetry requirement as existence of an isomorphism from the graph to its complement that permutes the four nonempty parts as an unordered family.
 The [formal proof](trotignon-1308.6139/Wang624.lean#L91) rules out the two ordinary partition types on
 the same graph and therefore also rules out either with any extra condition.
 See the [translation and scope](trotignon-1308.6139/README.md#wangs-conjecture-624).
@@ -552,6 +552,13 @@ ordinary diamond partition and a vertex of degree 10. G16 has only degrees 6 and
 proves that exactly 443 isomorphism classes attain Wang’s minimum. Exactly 442 have an ordinary
 partition, with G16 the unique exception. The [catalog](trotignon-1308.6139/wang16.g6)
 uses one graph6 line per representative.
+
+Let $D(n)=W(n)-T(n)$ count the additional isomorphism classes for Wang.
+[Choosing four group sizes](trotignon-1308.6139/STRICT_GAP.md) proves
+$D(4k)\geq\binom{k-1}{3}$ for $k\geq4$. [Encoding a binary matrix](trotignon-1308.6139/EXPONENTIAL_GAP.md)
+inside four groups yields $\log_2 D(n)=\Theta(n^2)$ along multiples of four.
+The [paper](trotignon-1308.6139/paper/trotignon-wang.pdf) gives the argument and
+distinguishes the Lean results from the separate Berge computations.
 
 ## Mostar index
 

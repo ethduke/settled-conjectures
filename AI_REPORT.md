@@ -33,6 +33,11 @@ short "AI proof report" in place of a paper.
   Codex constructed the two families for arbitrary orders, generated the three finite state
   certificates, proved the induction and combined it with both minimum theorems.
   The new standard-library modules were also checked on a temporary RunPod CPU instance.
+  For v1.9.0 Codex developed and formalized the cubic and exponential gap proofs and revised
+  the paper. Three AI reviewers from the same model family examined the source definitions,
+  classification and growth arguments. A clean RunPod build verified the 63 project modules
+  and two audit modules. The [review](trotignon-1308.6139/review/README.md) distinguishes
+  the computational Berge and skew partition observations from the Lean results.
   Independent human review is pending.
   For `BoundedCycles.lean`, Codex derived the formula, wrote the proof and checked it in the
   pinned Lean environment. It also tested the diameter and word lengths by character sums.
