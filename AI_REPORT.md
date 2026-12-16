@@ -34,8 +34,12 @@ short "AI proof report" in place of a paper.
   certificates, proved the induction and combined it with both minimum theorems.
   The new standard-library modules were also checked on a temporary RunPod CPU instance.
   Independent human review is pending.
+  For `ExactSupport.lean`, Codex developed the proof of the corrected formula and formalized it.
+  The authoring session checked all 276 parameter pairs with 4 ≤ k ≤ n ≤ 26 by exact character
+  calculations and compiled the standalone proof. A local Lean check proved the diameter theorem
+  with the definitions from `ExplicitDiameters.lean`. Independent review is pending.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-15.
+- Dates: 2026-11-29 to 2026-12-16.
 
 ## How the claims were selected
 

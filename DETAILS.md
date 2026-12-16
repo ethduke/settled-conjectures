@@ -714,8 +714,8 @@ formula is for the permutations that move exactly k letters: ⌈n/(k−1)⌉ for
 The second formula has a misprint. The table of the paper has the value 3 at k = 4, n = 9. A separate
 computation (not in Lean) compares the printed formula with the table rows for k = 4 to 8 and n ≤ 42. They
 disagree exactly when n ≡ k−1 mod 2(k−1). When the cases for odd k and even k are exchanged, the formula agrees
-with all these entries. The Lean file proves only the case k = 4, n = 9. It does not prove a corrected formula.
-It does not treat the third family of the section, the cycles of length at most k.
+with all these entries. The general proof of the correction is in
+[ExactSupport.lean](smolensky-2610.08385/ExactSupport.lean).
 
 The proof of the first formula uses the rank of a permutation: n minus the number of its cycles. A
 transposition changes the rank by at most 1, so a generator changes it by at most k, and an n-cycle has rank
@@ -727,9 +727,40 @@ The proof is elementary. That every permutation is a product of two involutions 
 near to known results: Subercaseaux (2026, Lemma 14) gives ⌈(n−1)/(k−1)⌉ for the permutations that move at
 most k letters, Phongpattanacharoen and Siemons treat one class of involutions, and Ghaffari and Mostaghim
 (Trans. Comb. 6(3), 2017) treat products of k transpositions. The generating set here is different from each
-of these. We found no earlier proof of this formula and no earlier note of the misprint. We could not read
-MathOverflow question 512777, which the paper cites. Two Lean projects formalize the main theorem of the paper
-(one by the author, one in google-deepmind/formal-papers-2026). They do not include Section 3.
+of these. We found no earlier proof of the involution formula or earlier note of the misprint.
+
+## Diameter for permutations moving exactly k letters
+
+In [Smolensky, Section 3](https://arxiv.org/html/2610.08385v1#S3), one move can contain several
+disjoint cycles, provided their lengths sum to k. For n ≥ k ≥ 4 put r = k−1. The theorem
+[`supp_diameter`](smolensky-2610.08385/ExactSupport.lean#L1646) proves the corrected diameter
+
+$$D(n,k)=\left\lceil\frac{n}{r}\right\rceil+
+[\text{k odd and } n\equiv r\pmod{2r}].$$
+
+There is a stronger result. For d ≥ 2, every permutation moving at most dr letters takes at most d
+moves, with one exception. When both d and k are odd, a product of disjoint swaps moving exactly dr
+letters takes d+1 moves, even if extra fixed letters are available. For instance, at n = 12 and k = 5,
+six disjoint swaps form the only cycle type at distance four.
+
+The two-move construction balances whole cycles between the factors and splits selected cycles.
+When a factor falls short of k letters, inserting cancelling swaps adjusts the supports. The induction
+usually removes one move and at least r letters. If no such cut is available, all cycles have the same
+length dividing r. Groups of these cycles can be handled in two or three moves.
+
+Two lower bounds establish sharpness. Above dr letters, take two cycles of lengths r and n−r
+for d ≥ 2. A transposition joining the two cycles raises the rank. Propagating this bound through
+a hypothetical word would force some point in the r-cycle to be fixed. For the exceptional products
+of swaps, count a private letter twice and a shared letter once in each factor. At equality the sign
+of the word is incompatible with an odd number of moves.
+
+A December 2026 search found no earlier proof of the corrected formula. Related work includes
+[the graph of permutations with a prescribed number of fixed points](https://arxiv.org/abs/1405.6462)
+and [its eigenvalues](https://arxiv.org/abs/2302.00929). The fixed-point parameter there is n−k.
+[The MathOverflow discussion](https://mathoverflow.net/questions/512777) and
+[Smolensky’s Lean project](https://github.com/special-linear/conjugacy_diameters_porc_lean)
+address eventual behavior. [DeepMind’s formalization](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.08385/README.md)
+excludes the Section 3 conjectures. Priority and independent review remain open.
 
 ## Circles with reciprocal products
 

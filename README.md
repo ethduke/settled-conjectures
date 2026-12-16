@@ -136,6 +136,7 @@ theorems have no Lean verification or external peer review.
 |---|---|---|
 | Smolensky, Section 3, conjectural formula: the Cayley graph of S_n with the involutions of at most k transpositions has diameter ⌈(n−1)/k⌉ | True for all k ≥ 1 and n ≥ k + 2. For 3 ≤ n ≤ k + 1, below the range of the tables of the paper, the diameter is 2 | [smolensky-2610.08385](smolensky-2610.08385) |
 | Smolensky, Section 3, printed formula for the permutations that move exactly k letters | Misprint. At k = 4, n = 9 the diameter is 3, as in the table of the paper; the printed formula gives 4 | [smolensky-2610.08385](smolensky-2610.08385) |
+| Smolensky, Section 3, corrected diameter for moves on exactly k letters | For n ≥ k ≥ 4 the diameter is ⌈n/(k−1)⌉, plus one when k is odd and n is an odd multiple of k−1 | [ExactSupport.lean](smolensky-2610.08385/ExactSupport.lean) |
 
 ### Circles of integers
 
