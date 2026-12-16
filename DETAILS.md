@@ -715,7 +715,7 @@ The second formula has a misprint. The table of the paper has the value 3 at k =
 computation (not in Lean) compares the printed formula with the table rows for k = 4 to 8 and n ≤ 42. They
 disagree exactly when n ≡ k−1 mod 2(k−1). When the cases for odd k and even k are exchanged, the formula agrees
 with all these entries. The Lean file proves only the case k = 4, n = 9. It does not prove a corrected formula.
-It does not treat the third family of the section, the cycles of length at most k.
+The [bounded-cycle proof](#diameters-for-cycles-of-bounded-length) treats the remaining family separately.
 
 The proof of the first formula uses the rank of a permutation: n minus the number of its cycles. A
 transposition changes the rank by at most 1, so a generator changes it by at most k, and an n-cycle has rank
@@ -730,6 +730,111 @@ most k letters, Phongpattanacharoen and Siemons treat one class of involutions, 
 of these. We found no earlier proof of this formula and no earlier note of the misprint. We could not read
 MathOverflow question 512777, which the paper cites. Two Lean projects formalize the main theorem of the paper
 (one by the author, one in google-deepmind/formal-papers-2026). They do not include Section 3.
+
+## Diameters for cycles of bounded length
+
+[Smolensky, Section 3](https://arxiv.org/html/2610.08385v1#S3) gives conjectural diameters for
+four choices of k and leaves the general formula open. In this family one move is a **single cycle**
+of any length from 2 through k, on any letters of the symmetric group $S_n$. In particular a
+permutation with two disjoint nontrivial cycles cannot be one move.
+
+[BoundedCycles.lean](smolensky-2610.08385/BoundedCycles.lean) proves all four formulas for
+$n\ge k$. Brackets denote an indicator.
+
+| k | Diameter | Theorem |
+|---|---|---|
+| 5 | $\lceil(n-1)/3\rceil+[n\equiv4\pmod6]$ | `diameter_five` |
+| 6 | $\lceil n/4\rceil+[n\equiv4\pmod8]$ | `diameter_six` |
+| 7 | $\lceil(n-1)/4\rceil$ | `diameter_seven` |
+| 8 | $\lceil(n-1)/5\rceil+[n\equiv6\pmod{10}]$ | `diameter_eight` |
+
+### A closed formula for all k and n at least four
+
+Put $h=\lfloor2k/3\rfloor$, $m=n-[3\nmid k]$ and $q=\lceil m/h\rceil$.
+The theorem `closed_diameter` gives
+
+$$D_k(n)=\max\bigl(2,\ q+[k\not\equiv1\pmod3\ \text{and}\ q\ \text{odd and}\ qh=m]\bigr).$$
+
+For the equivalent theorem `bounded_cycle_diameter`, the diameter is the least $d\ge2$
+for which $n\le B_k(d)$. The proof finds the largest degree $B_k(d)$ for which every
+permutation can be written in at most d moves.
+
+| k modulo 3 | even d | odd d |
+|---|---|---|
+| 0 | $dh$ | $dh-1$ |
+| 1 | $dh+1$ | $dh+1$ |
+| 2 | $dh+1$ | $dh$ |
+
+### The distance of each permutation
+
+For $k\ge2$, group the nontrivial disjoint cycles of the permutation into blocks.
+The weight of a block is the number of letters it moves plus the number of cycles in it.
+A single cycle of length at most k costs one move. Every other nonempty block of weight w
+costs $\max(2,\lceil(w-2)/(k-1)\rceil)$. The distance is the minimum sum of these costs.
+The identity has the empty partition and costs zero. For the distance between two permutations,
+apply the rule to their relative permutation.
+
+The Lean theorem `word_metric` states this as a least total budget. `Block` permits a
+budget $d\ge2$ exactly when $w\le d(k-1)+2$, and `Blocks.pair` combines disjoint products.
+The key lower bound is `overlap`. When two factors move a common letter, the weight of their
+product is at least two less than the sum of their weights. Thus one can merge intersecting
+blocks without increasing their total budget. Inserting the moves one by one produces a
+partition of the final permutation with budget equal to the length of the word.
+
+For the converse, `split_all` factors a permutation into two cycles with a prescribed first
+length between its number of nontrivial cycles and its number of moved letters. It allows a
+singleton for the identity. The two lengths add to the weight. The construction cuts each
+cycle at a marked letter and joins the resulting factors in pairs using a transposition and
+its inverse. A block of weight at most $2k$ therefore takes at most two moves.
+For a larger block, `take_move` removes a k-cycle, reducing the weight by at least $k-1$.
+Induction on the budget finishes the construction.
+
+### From word lengths to the diameter
+
+The cases $d=2,3$ follow from the weight bound. Each additional pair of moves increases
+capacity by $2h$. The lemma `peel_two_moves` extracts a factor of weight at most $2k$
+that removes at least $2h$ moved letters when at least $2h+2$ remain. It takes whole cycles
+and splits the last one if needed. If the permutation consists of transpositions with at
+most one 3-cycle, it can instead take h disjoint transpositions.
+
+For sharpness, `obstruction` gives a permutation beyond each capacity. Usually a product of
+disjoint transpositions suffices. If $3\mid k$ and d is even, the witness on $dh+1$ letters
+has one 3-cycle and $dk/3-1$ transpositions. Its weight is $dk+1$, and each block of a
+factorization of this permutation has weight at most k times its budget.
+
+### Earlier work and checks
+
+The closest earlier work we found on this generating set is
+[Cicirello (2022), Sections 3.2.3 and 3.3.1](https://www.cicirello.org/publications/applsci-12-05506.pdf#page=12).
+He gives the diameter for $k\le4$ and discusses an estimate for $k\ge5$. His
+*k-cycle distance* adds the costs of the individual cycles. For the edit distance studied
+here a move can involve several cycles. For example, three disjoint transpositions cost
+three when treated separately, but their weight is nine, so two moves suffice for $k=5$.
+
+Several ingredients have classical precedents.
+[Herzog, Kaplan and Lev (2004)](https://doi.org/10.1016/j.disc.2004.01.019) characterize
+factorizations into two cycles of prescribed lengths. The lower bound on the budget of
+a transitive block also follows from the classical transitive factorization inequality
+in [Irving, equation (1)](https://arxiv.org/pdf/math/0610735#page=1). The Lean proof uses
+the overlap inequality above. [Kishnani, Kundu and Mishra](https://arxiv.org/abs/2210.15354)
+study how many cycles of one prescribed length suffice to cover the alternating group.
+Here both parities occur and the lengths of the factors can vary from 2 through k.
+
+[Smolensky's Lean project](https://github.com/special-linear/conjugacy_diameters_porc_lean)
+proves eventual quasipolynomiality, including the finite-union case.
+[DeepMind's formalization notes](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.08385/README.md)
+place the Section 3 computations and conjectures outside the scope of that formalization.
+Our search through December 14, 2026 found no earlier proof of the four bounded-cycle
+formulas or the general diameter formula, and no earlier statement of the same minimum
+over blocks for the word length. We make no claim of priority.
+
+The formula agrees with all 182 numerical entries in the bounded-cycle rows of
+[Table 2](https://arxiv.org/pdf/2610.08385#page=13), through degree 42. A separate
+integer character calculation checked 219 pairs with $6\le n\le27$ and
+$4\le k\le\min(n,15)$. Through degree 17 it also checked 12,761 individual distances
+across these pairs of parameters. These computations are outside the Lean proof.
+The authoring session compared the statements with the paper. An independent referee
+has yet to review this file.
 
 ## Circles with reciprocal products
 
