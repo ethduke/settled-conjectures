@@ -27,7 +27,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | Wang | Shenghua Wang, [doctoral thesis, 2024, p. 121](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) |
 | Mostar | Alizadeh et al., [arXiv:2312.13083](https://arxiv.org/abs/2312.13083) |
 | ITI | Al-Yakoob and Stevanović, [arXiv:2010.11014](https://arxiv.org/abs/2010.11014) |
-| Smolensky, Smolensky-2 | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
+| Smolensky, Smolensky-2, Smolensky-3 | Smolensky, [arXiv:2610.08385](https://arxiv.org/abs/2610.08385) |
 
 ## Results
 
@@ -139,6 +139,7 @@ theorems have no Lean verification or external peer review.
 | Smolensky-2, Section 3, cycles of length at most k | All four formulas proved for k = 5, 6, 7, 8 and every n ≥ k | [BoundedCycles.lean](smolensky-2610.08385/BoundedCycles.lean#L1122) |
 | Smolensky-2, general diameter | Closed formula for every n ≥ 4 and k ≥ 4 | [`closed_diameter`](smolensky-2610.08385/BoundedCycles.lean#L1169) |
 | Smolensky-2, distance of any permutation | Minimum cost of partitioning its disjoint cycles into blocks, for every k ≥ 2 | [`word_metric`](smolensky-2610.08385/BoundedCycles.lean#L773) |
+| Smolensky-3, Section 3, corrected diameter for moves on exactly k letters | For n ≥ k ≥ 4 the diameter is ⌈n/(k−1)⌉, plus one when k is odd and n is an odd multiple of k−1 | [ExactSupport.lean](smolensky-2610.08385/ExactSupport.lean) |
 
 For [Smolensky-2](DETAILS.md#diameters-for-cycles-of-bounded-length) each move cycles between 2 and k letters of your choice.
 For example, with k = 9 the diameter goes from 2 at n = 12 to 3 at n = 13. Six disjoint
