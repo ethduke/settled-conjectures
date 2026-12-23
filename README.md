@@ -135,6 +135,10 @@ theorems have no Lean verification or external peer review.
 
 ### Diameters of symmetric groups
 
+The alphaXiv preprint [Exact diameters for two families of Cayley graphs of the symmetric group](https://www.alphaxiv.org/abs/2612.cayley-graph-diameters-symmetric-group)
+gives the proofs for Smolensky-2 and Smolensky-3, including the word length formula for bounded cycles
+and the parity correction for permutations moving exactly k letters.
+
 | Claim | Result | Files |
 |---|---|---|
 | Smolensky, Section 3, conjectural formula: the Cayley graph of S_n with the involutions of at most k transpositions has diameter ⌈(n−1)/k⌉ | True for all k ≥ 1 and n ≥ k + 2. For 3 ≤ n ≤ k + 1, below the range of the tables of the paper, the diameter is 2 | [smolensky-2610.08385](smolensky-2610.08385) |
