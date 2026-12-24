@@ -875,6 +875,81 @@ across these pairs of parameters. These computations are outside the Lean proof.
 The authoring session compared the statements with the paper. An independent referee
 has yet to review this file.
 
+## The distance for bounded cycles is NP-complete
+
+The input is a permutation p of n letters, written out in full, and two integers k and d. The question is
+whether p is a product of at most d cycles, each of length from 2 through k. This is NP-complete. The bound k is
+part of the input. The largest distance has a closed formula (`closed_diameter`), but there is no efficient
+algorithm for the distance of a given permutation unless P = NP.
+
+### What Lean checks
+
+[CycleHardness.lean](smolensky-2610.08385/CycleHardness.lean) gives reductions from 3-PARTITION. An instance is a multiset
+A of 3m natural numbers with sum mB. The question is whether A splits into triples that each have sum B.
+
+| Theorem | One cycle for each a in A, of length | k | A splits exactly when |
+|---|---|---|---|
+| `threePartition_reduction` | $2a+2T-1$ with $T=2mB+3$ | $B+3T$ | the distance is $2m$ |
+| `support_reduction` | $a+B+2$ | $4B+6$ | the distance is $m$ |
+
+In the first row, `two_mul_le_dist` shows that the distance is always at least $2m$. Lean does not define NP.
+Three steps stay outside Lean. The first is the strong NP-completeness of 3-PARTITION (Garey and Johnson).
+The second is the polynomial running time: n and k are polynomial in m and B. The third is membership in NP:
+for $k\ge2$, a list of at most n factors is a certificate.
+
+### Proof for bounded cycles
+
+By `word_metric`, the distance is the minimum total cost of a partition of the cycles into blocks. A block of
+s cycles, cost c and total length L has $L+s\le c(k-1)+2$. The shift T is large, so this gives $2s\le3c$.
+The sum over all blocks is $6m\le3d$, so the distance d is at least $2m$.
+
+If $d=2m$, then $2s=3c$ in every block. Thus every block has at least three cycles and there are at most m
+blocks. The total weight $2mk$ needs at least m blocks. So there are exactly m blocks, each has three cycles
+and cost 2, and each has weight $2k$. This means that its three numbers have sum B. Conversely, a triple with
+sum B gives a permutation of weight $2k$, which takes two moves by `two_moves`.
+
+### Factors that move at most k letters
+
+This is a theorem of Rutter, and only the Lean proof is new. In his terms it is k-shuffle code generation for
+permutations. It is in M. Mohr's thesis,
+[Aspects of Code Generation and Data Transfer Techniques for Modern Parallel Architectures](https://pp.ipd.kit.edu/uploads/publikationen/mohr18thesis.pdf)
+(KIT, 2018), Appendix A.3, Theorem 4. The proof in Lean uses the same idea. The permutation moves mk letters,
+so m factors cannot overlap, and they divide the cycles into m full bins. The lengths are shifted because
+the Lean statement does not require $B/4<a<B/2$.
+
+Rutter's proof uses factors that resolve several whole cycles at once. A single cycle cannot do this, so his
+proof does not apply to the first problem.
+
+### Fixed k
+
+For cycles and a fixed k, the distance takes polynomial time. This proof is not in Lean. If a cycle has length
+$l\ge2k$, the replacement of l by $l-(k-1)$ decreases the distance by exactly 1. Alone, the cycle costs
+$\lceil(l-1)/(k-1)\rceil$. In a block with other cycles the weight is at least $2k+4$, so the cost is at least 3
+and decreases by 1. After these steps all lengths are at most $2k-1$. The permutation is then a vector of at most
+$2k-2$ counts. A dynamic program adds one cycle at a time to an open block and records its weight. It takes
+$n^{O(k)}$ steps. A test on 1,500 random inputs agreed with the replacement rule.
+
+### Earlier work and checks
+
+[Buchwald, Mohr and Rutter](https://arxiv.org/abs/1504.07073) prove a greedy algorithm optimal for factors that
+move at most five letters. [Word Length and Diameter in Permutation Groups](https://arxiv.org/abs/2609.26307)
+treats generators that are listed in the input. Here k determines the generators.
+Our search through December 24, 2026 found no earlier proof for bounded cycles. It included the two theses
+that OpenAlex lists as citations of Buchwald, Mohr and Rutter. We make no claim of priority.
+
+A brute-force minimum over blocks agreed with the bounded-cycle reduction on 302 small instances
+(192 split, 110 do not). Independent review is pending.
+
+### Build
+
+In a Lake project with the pinned Mathlib version, set `REPO` to the path of this repository and run
+
+```bash
+mkdir -p build
+lake env lean -R "$REPO/smolensky-2610.08385" -o build/BoundedCycles.olean "$REPO/smolensky-2610.08385/BoundedCycles.lean"
+LEAN_PATH="$PWD/build:$(lake env printenv LEAN_PATH)" lean "$REPO/smolensky-2610.08385/CycleHardness.lean"
+```
+
 ## Circles with reciprocal products
 
 Conjecture 2 in OEIS A322069 is by Z.-W. Sun. It says that for every n > 6 there is a circular arrangement of

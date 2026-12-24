@@ -147,10 +147,16 @@ and the parity correction for permutations moving exactly k letters.
 | Smolensky-2, general diameter | Closed formula for every n ≥ 4 and k ≥ 4 | [`closed_diameter`](smolensky-2610.08385/BoundedCycles.lean#L1169) |
 | Smolensky-2, distance of any permutation | Minimum cost of partitioning its disjoint cycles into blocks, for every k ≥ 2 | [`word_metric`](smolensky-2610.08385/BoundedCycles.lean#L773) |
 | Smolensky-3, Section 3, corrected diameter for moves on exactly k letters | For n ≥ k ≥ 4 the diameter is ⌈n/(k−1)⌉, plus one when k is odd and n is an odd multiple of k−1 | [ExactSupport.lean](smolensky-2610.08385/ExactSupport.lean) |
+| New: write a given permutation as a product of at most d cycles of length at most k | NP-complete when k is part of the input. Lean checks the reduction from 3-PARTITION | [`threePartition_reduction`](smolensky-2610.08385/CycleHardness.lean#L303) |
+| Rutter (2018): the same question for factors that each move at most k letters | NP-complete, proved by Rutter. This repository adds a Lean proof of the reduction | [`support_reduction`](smolensky-2610.08385/CycleHardness.lean#L382) |
 
 For [Smolensky-2](DETAILS.md#diameters-for-cycles-of-bounded-length) each move cycles between 2 and k letters of your choice.
 For example, with k = 9 the diameter goes from 2 at n = 12 to 3 at n = 13. Six disjoint
 transpositions still take only two moves. A 3-cycle and five transpositions require three.
+
+The diameter for bounded cycles has a closed formula, but the distance of a given permutation is
+[NP-complete to decide](DETAILS.md#the-distance-for-bounded-cycles-is-np-complete). Rutter's theorem is in
+[Mohr's thesis](https://pp.ipd.kit.edu/uploads/publikationen/mohr18thesis.pdf), Appendix A.3, Theorem 4.
 
 ### Circles of integers
 
@@ -183,7 +189,7 @@ between consecutive multiples of $1/6$.
 ## How to check the proofs
 
 Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. For the [self-complementary graph proofs](trotignon-1308.6139/README.md#reproduce), build the original counterexample first, then `TrotignonMinimality.lean` and `Wang624.lean`. The proof in `WangMinimum.lean` imports both.
-The order-16 classification proofs have [additional modules and build instructions](trotignon-1308.6139/README.md#reproduce). For example, in a Lake project with this Mathlib version run
+The order-16 classification proofs have [additional modules and build instructions](trotignon-1308.6139/README.md#reproduce). `CycleHardness.lean` imports `BoundedCycles.lean`, so [build that file first](DETAILS.md#build). For example, in a Lake project with this Mathlib version run
 
 ```bash
 lake env lean finch-2605.03691/Conjecture4.lean
