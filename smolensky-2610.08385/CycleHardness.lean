@@ -377,26 +377,21 @@ lemma sum_pad (t : ℕ) (x : Multiset ℕ) :
   | empty => simp
   | cons a x ih => simp only [Multiset.map_cons, Multiset.sum_cons, Multiset.card_cons, ih]; ring
 
-/-- The same reduction for factors moving at most `k = 4 * B + 6` letters. The cycles have
-lengths `a + B + 2`, the degree is `m * k` and the target number of factors is `m`. -/
-theorem support_reduction (m B : ℕ) (A : Multiset ℕ)
-    (hA : Multiset.card A = 3 * m) (hS : A.sum = m * B) :
-    ∃ p : Perm (Fin (m * (4 * B + 6))), p.cycleType = A.map (· + (B + 2)) ∧
-      (ThreePartition A B ↔ dist (suppLe (m * (4 * B + 6)) (4 * B + 6)) p = m) := by
+/-- For factors moving at most `k = 4 * B + 6` letters, every permutation with cycles of
+lengths `a + B + 2` has word length `m` exactly for the yes-instances of 3-PARTITION. -/
+theorem dist_suppLe_eq_iff_threePartition {m B : ℕ} {A : Multiset ℕ} {p : Perm (Fin n)}
+    (hA : Multiset.card A = 3 * m) (hS : A.sum = m * B)
+    (hp : p.cycleType = A.map (· + (B + 2))) :
+    dist (suppLe n (4 * B + 6)) p = m ↔ ThreePartition A B := by
   have hsum : (A.map (· + (B + 2))).sum = m * (4 * B + 6) := by
     rw [sum_pad, hA, hS]; ring
-  obtain ⟨p, hp⟩ := (Perm.exists_with_cycleType_iff (α := Fin (m * (4 * B + 6)))
-    (m := A.map (· + (B + 2)))).mpr ⟨by rw [hsum, Fintype.card_fin], by
-      intro l hl
-      obtain ⟨a, -, rfl⟩ := Multiset.mem_map.mp hl
-      omega⟩
   have hs : p.support.card = m * (4 * B + 6) := by rw [← Perm.sum_cycleType, hp, hsum]
-  have hlow : ∀ j, ReachIn (suppLe (m * (4 * B + 6)) (4 * B + 6)) j p → m ≤ j := by
+  have hlow : ∀ j, ReachIn (suppLe n (4 * B + 6)) j p → m ≤ j := by
     intro j hj
     have := support_reach hj
     rw [hs] at this
     exact Nat.le_of_mul_le_mul_right this (by omega)
-  refine ⟨p, hp, ?_, ?_⟩
+  refine Iff.symm ⟨?_, ?_⟩
   · rintro ⟨P, hP, hx⟩
     have hc : Multiset.card P = m := by
       have e : (P.map Multiset.card).sum = 3 * m := by
@@ -416,8 +411,8 @@ theorem support_reduction (m B : ℕ) (A : Multiset ℕ)
   · intro hd
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · exact ⟨0, by simpa [eq_comm] using hA, by simp⟩
-    have hr : ReachIn (suppLe (m * (4 * B + 6)) (4 * B + 6)) m p := by
-      have := Nat.sInf_mem (s := {j | ReachIn (suppLe (m * (4 * B + 6)) (4 * B + 6)) j p})
+    have hr : ReachIn (suppLe n (4 * B + 6)) m p := by
+      have := Nat.sInf_mem (s := {j | ReachIn (suppLe n (4 * B + 6)) j p})
         (Nat.nonempty_of_pos_sInf (by unfold dist at hd; omega))
       unfold dist at hd
       rwa [hd] at this
@@ -466,6 +461,19 @@ theorem support_reduction (m B : ℕ) (A : Multiset ℕ)
       have h6 : Multiset.card x = 3 := h33 x h
       rw [h6] at h5
       exact ⟨by rw [Multiset.card_map, h6], by omega⟩
+
+/-- The same reduction in one statement. The degree is `m * k`. -/
+theorem support_reduction (m B : ℕ) (A : Multiset ℕ)
+    (hA : Multiset.card A = 3 * m) (hS : A.sum = m * B) :
+    ∃ p : Perm (Fin (m * (4 * B + 6))), p.cycleType = A.map (· + (B + 2)) ∧
+      (ThreePartition A B ↔ dist (suppLe (m * (4 * B + 6)) (4 * B + 6)) p = m) := by
+  obtain ⟨p, hp⟩ := (Perm.exists_with_cycleType_iff (α := Fin (m * (4 * B + 6)))
+    (m := A.map (· + (B + 2)))).mpr ⟨by
+      rw [sum_pad, hA, hS, Fintype.card_fin]; exact le_of_eq (by ring), by
+      intro l hl
+      obtain ⟨a, -, rfl⟩ := Multiset.mem_map.mp hl
+      omega⟩
+  exact ⟨p, hp, (dist_suppLe_eq_iff_threePartition hA hS hp).symm⟩
 end
 
 -- A yes-instance and a no-instance, so neither side of the equivalence is vacuous.
@@ -491,3 +499,4 @@ end BoundedCycles
 #print axioms BoundedCycles.dist_le_iff_threePartition
 #print axioms BoundedCycles.support_reduction
 #print axioms BoundedCycles.two_mul_le_dist
+#print axioms BoundedCycles.dist_suppLe_eq_iff_threePartition

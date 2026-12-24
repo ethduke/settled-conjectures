@@ -879,7 +879,7 @@ has yet to review this file.
 
 The input is a permutation p of n letters, written out in full, and two integers k and d. The question is
 whether p is a product of at most d cycles, each of length from 2 through k. This is NP-complete. The bound k is
-part of the input. The largest distance has a closed formula (`closed_diameter`), but there is no efficient
+part of the input. For $n,k\ge4$ the largest distance has a closed formula (`closed_diameter`), but there is no efficient
 algorithm for the distance of a given permutation unless P = NP.
 
 ### What Lean checks
@@ -892,14 +892,18 @@ A of 3m natural numbers with sum mB. The question is whether A splits into tripl
 | `threePartition_reduction` | $2a+2T-1$ with $T=2mB+3$ | $B+3T$ | the distance is $2m$ |
 | `support_reduction` | $a+B+2$ | $4B+6$ | the distance is $m$ |
 
-In the first row, `two_mul_le_dist` shows that the distance is always at least $2m$. Lean does not define NP.
+Both statements hold for every permutation with these cycle lengths (`dist_le_iff_threePartition` and
+`dist_suppLe_eq_iff_threePartition`), so any such permutation can be the output of the reduction. In the first
+row, `two_mul_le_dist` shows that the distance is always at least $2m$. Lean does not define NP.
 Three steps stay outside Lean. The first is the strong NP-completeness of 3-PARTITION (Garey and Johnson).
 The second is the polynomial running time: n and k are polynomial in m and B. The third is membership in NP:
-for $k\ge2$, a list of at most n factors is a certificate.
+for $k\ge2$ the distance is at most $n-1$, so a list of at most $\min(d,n)$ factors is a certificate, also
+when d is written in binary. For $k\le1$ only the identity is a product.
 
 ### Proof for bounded cycles
 
 By `word_metric`, the distance is the minimum total cost of a partition of the cycles into blocks. A block of
+cost 1 is a single cycle of length at most k. Every other block costs at least 2. In both cases a block of
 s cycles, cost c and total length L has $L+s\le c(k-1)+2$. The shift T is large, so this gives $2s\le3c$.
 The sum over all blocks is $6m\le3d$, so the distance d is at least $2m$.
 
@@ -922,23 +926,36 @@ proof does not apply to the first problem.
 
 ### Fixed k
 
-For cycles and a fixed k, the distance takes polynomial time. This proof is not in Lean. If a cycle has length
+For cycles and a fixed $k\ge2$, the distance takes polynomial time. This proof is not in Lean. If a cycle has length
 $l\ge2k$, the replacement of l by $l-(k-1)$ decreases the distance by exactly 1. Alone, the cycle costs
-$\lceil(l-1)/(k-1)\rceil$. In a block with other cycles the weight is at least $2k+4$, so the cost is at least 3
-and decreases by 1. After these steps all lengths are at most $2k-1$. The permutation is then a vector of at most
-$2k-2$ counts. A dynamic program adds one cycle at a time to an open block and records its weight. It takes
-$n^{O(k)}$ steps. A test on 1,500 random inputs agreed with the replacement rule.
+$\lceil(l-1)/(k-1)\rceil$. In a block with other cycles the weight is at least $2k+4$, so the cost is
+$\lceil(w-2)/(k-1)\rceil\ge3$ for the weight w. The new weight is $w-(k-1)$, and the same expression for it is at
+least 2, so the cost decreases by exactly 1. After these steps all lengths are at most $2k-1$. The permutation is then a vector of at most
+$2k-2$ counts. A dynamic program adds one cycle at a time to an open block. Its state is the vector of
+remaining counts, the weight w of the open block and whether that block is a single cycle. To close the block costs
+1 for a single cycle of length at most k, and $\max(2,\lceil(w-2)/(k-1)\rceil)$ otherwise. The weight alone is
+not sufficient: for $k=5$ a 5-cycle and two 2-cycles both have weight 6, but they cost 1 and 2.
+There are $n^{O(k)}$ states.
 
 ### Earlier work and checks
 
 [Buchwald, Mohr and Rutter](https://arxiv.org/abs/1504.07073) prove a greedy algorithm optimal for factors that
-move at most five letters. [Word Length and Diameter in Permutation Groups](https://arxiv.org/abs/2609.26307)
+move at most five letters. [Reichinger's bachelor thesis](https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/rutter/abschlussarbeiten/ba-reichinger.pdf)
+(Passau, 2019) gives algorithms for four and six letters and, for some inputs, seven. [Word Length and Diameter in Permutation Groups](https://arxiv.org/abs/2609.26307)
 treats generators that are listed in the input. Here k determines the generators.
 Our search through December 24, 2026 found no earlier proof for bounded cycles. It included the two theses
 that OpenAlex lists as citations of Buchwald, Mohr and Rutter. We make no claim of priority.
 
-A brute-force minimum over blocks agreed with the bounded-cycle reduction on 302 small instances
-(192 split, 110 do not). Independent review is pending.
+[check_hardness.py](smolensky-2610.08385/check_hardness.py) compares the bounded-cycle reduction with a
+brute-force minimum over blocks. It covers all instances with $m=2$, $B\le8$ and 60 random instances with $m=3$,
+$4\le B\le12$ (192 split, 226 do not). It also tests the replacement rule and the dynamic program on 1,500
+random inputs with $2\le k\le8$ and at most six cycles.
+
+An independent AI referee read the statements and proofs, compiled both files and checked the credit to Rutter
+against the thesis. It found no error in the two reductions. It found that the first text of the fixed-k proof
+omitted the single-cycle condition. The text above includes the correction. With its own code the referee computed
+the distances in $S_n$ for $2\le n\le9$ and $2\le k\le n$ by breadth-first search. They agreed with the block costs
+in all 590 cases. The referee read only part of the proof of `word_metric`. Human review is pending.
 
 ### Build
 

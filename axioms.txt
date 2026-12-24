@@ -257,6 +257,7 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'BoundedCycles.dist_le_iff_threePartition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundedCycles.support_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoundedCycles.two_mul_le_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedCycles.dist_suppLe_eq_iff_threePartition' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == trotignon-1308.6139/GapCheck.lean (exit 0)
 'GapCheck.checked' depends on axioms: [propext]
