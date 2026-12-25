@@ -46,8 +46,13 @@ short "AI proof report" in place of a paper.
   The authoring session checked all 276 parameter pairs with 4 ≤ k ≤ n ≤ 26 by exact character
   calculations and compiled the standalone proof. A local Lean check proved the diameter theorem
   with the definitions from `ExplicitDiameters.lean`. Independent review is pending.
+  For `CycleHardness.lean`, Claude Opus 5.6 found the reduction for bounded cycles, wrote the proofs
+  and compiled them. A search then showed that the reduction for bounded support is due to Rutter.
+  A brute-force check of the block costs agreed on 418 small instances. A separate Claude agent refereed
+  the file and the text. It passed both reductions and found a gap in the text for fixed k, now corrected.
+  After the review the authoring session added `dist_suppLe_eq_iff_threePartition`, which the referee did not see.
 - The tools were Claude Code and Codex with Lean 4.33.1 and Mathlib on a laptop.
-- Dates: 2026-11-29 to 2026-12-16.
+- Dates: 2026-11-29 to 2026-12-24.
 
 ## How the claims were selected
 
@@ -88,7 +93,7 @@ These proofs were completed, but a check found earlier work. They are not publis
   which read the file and the quotations from the paper but did not compile the file or run its own
   computation.
 - The AI referee did not compare each statement. It did not compare the Queneau files (`queneau-periods`) and
-  some of the Finch and VBB files with their sources. `BoundedCycles.lean` also awaits independent review.
+  some of the Finch and VBB files with their sources. `BoundedCycles.lean` also awaits a full independent review.
 - The searches for earlier work can be incomplete. Some CayleyPy table entries are results from older papers
   on interconnection networks with different names. `DETAILS.md` gives the earlier work that the agents found.
 - Some results refute a printed value only as a limit for large n. They do not show that the value is a bad fit
