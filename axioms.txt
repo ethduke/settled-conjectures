@@ -239,6 +239,9 @@ Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Times are wall-cl
 'A001840.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A001840.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+== oeis-a318199/A318199.lean (exit 0, 493 s)
+'A318199.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == trotignon-1308.6139/AllOrders.lean (exit 0)
 'Orders.joint_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Trotignon.counterexample_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024813.svg)](https://doi.org/10.5281/zenodo.25024813)
 
-This repository contains Lean 4 proofs that settle open claims from fifteen sources. Some proofs show that a claim
+This repository contains Lean 4 proofs that settle open claims from sixteen sources. Some proofs show that a claim
 is true. Other proofs show that a claim is false. The Lean kernel checks each proof.
 
 - [DETAILS.md](DETAILS.md) gives the background, the method and the earlier work for each result.
@@ -22,6 +22,7 @@ is true. Other proofs show that a claim is false. The Lean kernel checks each pr
 | A322069 | Sun, [OEIS A322069](https://oeis.org/A322069) |
 | A403472 | Manyama, [OEIS A403472](https://oeis.org/A403472), asymptotic conjectured by Kotěšovec |
 | A001840 | [OEIS A001840](https://oeis.org/A001840), exponential floor proposed by Forberg |
+| A318199 | Spezia, [OEIS A318199](https://oeis.org/A318199) |
 | KS | Konstantinova and Son En Gun, [arXiv:2201.05733](https://arxiv.org/abs/2201.05733) |
 | Trotignon | Trotignon, [arXiv:1308.6139](https://arxiv.org/abs/1308.6139) |
 | Wang | Shenghua Wang, [doctoral thesis, 2024, p. 121](https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136) |
@@ -180,6 +181,20 @@ $$[z^n]\frac{z}{(1-z)^2(1-z^3)}
 The [proof](DETAILS.md#the-exponential-floor-for-a001840) bounds the expression inside the last floor
 between consecutive multiples of $1/6$.
 
+### Runs of increasing terms
+
+| Claim | Result | Files |
+|---|---|---|
+| A318199: no run of consecutive increasing terms has more than 17 terms | False. The 18 terms from n = 10073436 to n = 10073453 increase | [A318199.lean](oeis-a318199/A318199.lean#L2941) |
+
+Here $a(n)$ is the largest integer $m$ with $m^n\le n^{p_n}$, where $p_n$ is the $n$-th prime. This
+is a formal check of a known counterexample, not a new one. Lien-Hung Su reported the run in the
+OEIS entry on September 27, 2026. A Lean disproof by rtflynn was
+[merged earlier](https://github.com/lefttosolve2/open-math-agents/pull/249372) at lefttosolve.
+The proof here was built independently. The kernel runs a verified sieve over 707 segments to fix
+the prime $p_{10073436}=180820951$ and the next 17 primes. It then compares the powers, which have
+about 1.27 billion decimal digits, by arithmetic on the leading 512 bits with proved error bounds.
+
 ## How to check the proofs
 
 Use Lean 4.33.1 and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. For the [self-complementary graph proofs](trotignon-1308.6139/README.md#reproduce), build the original counterexample first, then `TrotignonMinimality.lean` and `Wang624.lean`. The proof in `WangMinimum.lean` imports both.
@@ -189,8 +204,8 @@ The order-16 classification proofs have [additional modules and build instructio
 lake env lean finch-2605.03691/Conjecture4.lean
 ```
 
-Most files take between 5 seconds and 3 minutes on a laptop. An exception is `CubicPancakeGirth.lean`, which takes
-about 6 minutes.
+Most files take between 5 seconds and 3 minutes on a laptop. The exceptions are `CubicPancakeGirth.lean`, which takes
+about 6 minutes, and `A318199.lean`, which takes about 8 minutes and 7 GB of memory.
 
 Each main theorem uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. No proof uses `sorry` or
 `native_decide`. The file `axioms.txt` shows the output of `#print axioms` for each main theorem.
