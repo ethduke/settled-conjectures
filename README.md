@@ -136,8 +136,9 @@ theorems have no Lean verification or external peer review.
 
 ### Diameters of symmetric groups
 
-The alphaXiv preprint [Exact diameters for two families of Cayley graphs of the symmetric group](https://www.alphaxiv.org/abs/2612.cayley-graph-diameters-symmetric-group)
-gives the proofs for Smolensky-2 and Smolensky-3, including the word length formula for bounded cycles
+The preprint [Exact diameters for two families of Cayley graphs of the symmetric group](https://www.alphaxiv.org/abs/2612.cayley-graph-diameters-symmetric-group)
+is also available on [Hexagon](https://hexagonmath.org/2612.08446v1).
+It gives the proofs for Smolensky-2 and Smolensky-3, including the word length formula for bounded cycles
 and the parity correction for permutations moving exactly k letters.
 
 | Claim | Result | Files |
