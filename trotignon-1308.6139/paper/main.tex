@@ -1,19 +1,25 @@
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1.05in,headheight=15pt]{geometry}
-\usepackage{amsmath,amsthm,booktabs}
-\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.35in,textheight=9in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{RGB}{27,44,67}
+\definecolor{blue}{RGB}{32,79,126}
+\definecolor{pale}{RGB}{193,220,241}
+\definecolor{grid}{RGB}{239,242,246}
+\definecolor{accent}{RGB}{158,59,37}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
+\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\G}{G_{16}}
 \newcommand{\Hh}{H_{16}}
-\pagestyle{myheadings}
-\markright{\normalfont\small\textsc{Preprint}\quad Self-complementary graphs and four-part partitions}
-\hypersetup{pdftitle={Counterexamples to the Partition Conjectures of Trotignon and Wang on Self-Complementary Graphs},pdfauthor={ethduke},pdfsubject={Graph theory},pdfkeywords={self-complementary graphs, skew partitions, symmetric partitions, Lean 4}}
-\title{Counterexamples to the Partition Conjectures of Trotignon and Wang on Self-Complementary Graphs}
+\hypersetup{pdftitle={Counterexamples to the Partition Conjectures of Trotignon and Wang on Self-Complementary Graphs},pdfauthor={ethduke},pdfsubject={Graph theory},pdfkeywords={self-complementary graphs, skew partitions, symmetric partitions, Lean~4}}
+\title[Partition conjectures for self-complementary graphs]{Counterexamples to the Partition Conjectures of Trotignon and Wang on Self-Complementary Graphs}
 \author{ethduke}
-\date{16 December 2026 \quad $\cdot$ \quad Preprint $\cdot$ Software v1.9.0}
+\date{}\thanks{Version 3.}
+\keywords{Self-complementary graph, skew partition, symmetric partition, graph enumeration}
 \begin{document}
-\maketitle
 \begin{abstract}
 For self-complementary graphs without an induced five-cycle, Trotignon
 asked for a skew or symmetric partition. We interpret Wang's additional
@@ -23,12 +29,11 @@ by four starting at 16. At order 16, up to isomorphism, there is one
 counterexample to Trotignon and 443 to Wang. Let $D_n$ count graphs
 up to isomorphism that admit an ordinary partition but no preserved
 one. We prove $D_{4k}\geq\binom{k-1}{3}$ for $k\geq4$ and
-$D_n=2^{\Theta(n^2)}$ along multiples of four. The construction
-encodes binary matrices in a fixed graph on 16 vertices. Lean 4
+$D_n=2^{\Theta(n^2)}$ along multiples of four. We encode binary matrices by substituting graphs into a fixed graph of order 16. Lean~4
 checks the classification, existence and growth theorems.
 \end{abstract}
-
-\section{Two partition questions}
+\maketitle
+\section{Partition conjectures and main results}\label{intro}
 All graphs are finite, simple and of positive order. A \emph{complementing
 permutation} is a permutation of the vertices that interchanges edges and
 nonedges on distinct pairs. A graph admitting such a permutation is
@@ -37,16 +42,47 @@ cycle of length five.
 
 Partition the vertices into four nonempty sets $A,B,C,D$. Write $AB$
 for all pairs with one endpoint in $A$ and the other in $B$, and
-similarly for the other pairs of parts. Unlisted pairs are unrestricted.
+similarly for the other pairs of parts. Pairs of parts with no line between them are unrestricted.
+
 \begin{center}
-\begin{tabular}{lll}
-\toprule
-Partition & Required edges & Required nonedges\\
-\midrule
-Skew & $CD$ & $AB$\\
-Symmetric & $AB,CD$ & $AD,BC$\\
-\bottomrule
-\end{tabular}
+\resizebox{.86\linewidth}{!}{%
+\setlength{\unitlength}{1bp}%
+\begin{picture}(410,70)%
+\put(100,63){\makebox(0,0){\textsc{Skew}}}%
+\put(55,41){\makebox(0,0){$A$}}%
+\put(145,41){\makebox(0,0){$B$}}%
+\put(145,7){\makebox(0,0){$C$}}%
+\put(55,7){\makebox(0,0){$D$}}%
+\put(64,6.4){\color{blue}\rule{72bp}{1.2bp}}%
+\put(65,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(71,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(77,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(83,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(89,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(95,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(101,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(107,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(113,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(119,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(125,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(131,40.5){\color{accent}\rule{4bp}{1bp}}%
+\put(310,63){\makebox(0,0){\textsc{Symmetric}}}%
+\put(265,41){\makebox(0,0){$A$}}%
+\put(355,41){\makebox(0,0){$B$}}%
+\put(355,7){\makebox(0,0){$C$}}%
+\put(265,7){\makebox(0,0){$D$}}%
+\put(274,6.4){\color{blue}\rule{72bp}{1.2bp}}%
+\put(274,40.4){\color{blue}\rule{72bp}{1.2bp}}%
+\put(265,15){\color{accent}\rule{1bp}{3bp}}%
+\put(265,20){\color{accent}\rule{1bp}{3bp}}%
+\put(265,25){\color{accent}\rule{1bp}{3bp}}%
+\put(265,30){\color{accent}\rule{1bp}{3bp}}%
+\put(355,15){\color{accent}\rule{1bp}{3bp}}%
+\put(355,20){\color{accent}\rule{1bp}{3bp}}%
+\put(355,25){\color{accent}\rule{1bp}{3bp}}%
+\put(355,30){\color{accent}\rule{1bp}{3bp}}%
+\end{picture}}
+\par\small Solid lines require all edges. Dashed lines forbid all edges.
 \end{center}
 Trotignon \cite[Conjecture 3.2]{t} asks whether every $C_5$-free
 self-complementary graph of order $4k$, $k\geq 1$, has one of these
@@ -67,9 +103,57 @@ there is exactly one isomorphism class of counterexamples to Trotignon's
 conjecture and exactly 443 to Wang's.
 \end{theorem}
 
+\begin{theorem}\label{spectrum}
+For each conjecture the positive counterexample orders are exactly
+the multiples of four at least 16. At each such order a single graph
+refutes both conjectures.
+\end{theorem}
 
-\newpage
-\section{Two explicit graphs}
+For $4\mid n$, let $T_n$ and $W_n$ count the isomorphism classes of
+counterexamples to Trotignon and Wang, respectively. Each Trotignon
+counterexample is a Wang counterexample, so
+$D_n=W_n-T_n$ counts precisely those classes admitting an ordinary
+partition of the required type but no preserved one. No choice of
+labels, partition or complementing permutation is part of a class.
+
+\begin{theorem}\label{gap}
+We have $D_{16}=442$. For every $k\geq4$, writing
+$a=\lfloor(k-3)/2\rfloor$, we have
+\[
+ D_{4k}\geq\binom{k-1}{3},\qquad D_{4k}(4k)!\geq 2^{a^2}.
+\]
+For every multiple of four $n\geq4096$,
+\[
+  2^{\lceil n^2/128\rceil}\leq D_n\leq 2^{n^2}.
+\]
+Consequently $\log_2 D_n=\Theta(n^2)$ along multiples of four.
+\end{theorem}
+
+
+Sections~\ref{witness}--\ref{classes} establish Theorem~\ref{thm} by explicit witnesses and a finite classification. Section~\ref{family}
+constructs graphs with neither partition at each admissible order.
+Section~\ref{growth} instead substitutes graphs into a fixed example
+that admits a skew partition. Recovering the substituted groups
+from the resulting graph gives the lower bounds on $D_n$.
+
+\subsection*{Related work}
+Cao, Chen and Wang \cite{ccw} prove the split-graph case, with a
+self-complementary diamond partition at every even order. On page~3
+they also write that ``under the setting as Trotignon's, the graph always
+admits a partition that is self-complementary'', while this can fail
+for general graphs. They cite their 2023 manuscript \emph{On Trotignon's
+conjecture on self-complementary graphs} (their reference~2).
+
+The scope of that sentence is unclear to us. If it covers all
+$C_5$-free self-complementary graphs of even order, our results
+contradict it. The graph $\G$ has no partition of either type, and
+$\Hh$ has one but none that is preserved in the sense of Section~\ref{intro}.
+If it covers only split graphs, it agrees with their theorem and
+there is no conflict. Wang's later thesis states the general
+assertion as Conjecture 6.24 \cite{w}. We could not obtain the 2023
+manuscript for comparison, and we make no claim of priority.
+
+\section{Two witnesses of order 16}\label{witness}
 Use vertices $0,\ldots,15$. In the table the integer $r_i$
 in position $i$, starting at zero, encodes the neighbors of $i$.
 Specifically, $ij$ is an edge if $\lfloor r_i/2^j\rfloor$ is odd.
@@ -86,6 +170,610 @@ $\Hh$ & $0$--$7$ &34246&58721&9529&46484&9836&45846&35219&60489\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.94\linewidth}{!}{%
+\setlength{\unitlength}{1bp}%
+\begin{picture}(410,216)%
+\put(95,206){\makebox(0,0){\large$\G$}}%
+\put(20,179){\makebox(0,0){\scriptsize 0}}%
+\put(7,165){\makebox(0,0){\scriptsize 0}}%
+\put(15,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(35,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(55,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(105,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(125,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(30,179){\makebox(0,0){\scriptsize 1}}%
+\put(7,155){\makebox(0,0){\scriptsize 1}}%
+\put(15,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(105,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(165,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(40,179){\makebox(0,0){\scriptsize 2}}%
+\put(7,145){\makebox(0,0){\scriptsize 2}}%
+\put(15,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(55,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(75,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(125,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(145,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(50,179){\makebox(0,0){\scriptsize 3}}%
+\put(7,135){\makebox(0,0){\scriptsize 3}}%
+\put(15,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(105,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(125,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(60,179){\makebox(0,0){\scriptsize 4}}%
+\put(7,125){\makebox(0,0){\scriptsize 4}}%
+\put(15,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(75,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(95,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(145,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(165,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(70,179){\makebox(0,0){\scriptsize 5}}%
+\put(7,115){\makebox(0,0){\scriptsize 5}}%
+\put(15,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(125,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(145,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(80,179){\makebox(0,0){\scriptsize 6}}%
+\put(7,105){\makebox(0,0){\scriptsize 6}}%
+\put(15,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(35,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(95,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(105,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(165,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(90,179){\makebox(0,0){\scriptsize 7}}%
+\put(7,95){\makebox(0,0){\scriptsize 7}}%
+\put(15,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(145,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(165,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(100,179){\makebox(0,0){\scriptsize 8}}%
+\put(7,85){\makebox(0,0){\scriptsize 8}}%
+\put(15,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(35,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(55,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(110,179){\makebox(0,0){\scriptsize 9}}%
+\put(7,75){\makebox(0,0){\scriptsize 9}}%
+\put(15,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(55,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(75,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(125,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(145,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(120,179){\makebox(0,0){\scriptsize 10}}%
+\put(7,65){\makebox(0,0){\scriptsize 10}}%
+\put(15,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(55,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(75,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(130,179){\makebox(0,0){\scriptsize 11}}%
+\put(7,55){\makebox(0,0){\scriptsize 11}}%
+\put(15,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(25,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(65,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(75,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(95,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(135,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(145,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(165,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(140,179){\makebox(0,0){\scriptsize 12}}%
+\put(7,45){\makebox(0,0){\scriptsize 12}}%
+\put(15,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(35,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(75,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(95,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(150,179){\makebox(0,0){\scriptsize 13}}%
+\put(7,35){\makebox(0,0){\scriptsize 13}}%
+\put(15,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(35,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(45,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(85,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(95,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(105,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(155,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(165,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(160,179){\makebox(0,0){\scriptsize 14}}%
+\put(7,25){\makebox(0,0){\scriptsize 14}}%
+\put(15,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(35,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(55,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(95,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(105,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(115,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(125,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(170,179){\makebox(0,0){\scriptsize 15}}%
+\put(7,15){\makebox(0,0){\scriptsize 15}}%
+\put(15,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(25,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(35,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(45,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(55,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(65,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(75,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(85,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(95,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(105,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(115,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(125,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(135,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(145,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(155,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(165,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,206){\makebox(0,0){\large$\Hh$}}%
+\put(232,179){\makebox(0,0){\scriptsize 0}}%
+\put(219,165){\makebox(0,0){\scriptsize 0}}%
+\put(227,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(327,160){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(347,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,160){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(377,160){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(242,179){\makebox(0,0){\scriptsize 1}}%
+\put(219,155){\makebox(0,0){\scriptsize 1}}%
+\put(227,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,150){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(347,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(367,150){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,150){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(252,179){\makebox(0,0){\scriptsize 2}}%
+\put(219,145){\makebox(0,0){\scriptsize 2}}%
+\put(227,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,140){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,140){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,140){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(262,179){\makebox(0,0){\scriptsize 3}}%
+\put(219,135){\makebox(0,0){\scriptsize 3}}%
+\put(227,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(317,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,130){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,130){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(377,130){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(272,179){\makebox(0,0){\scriptsize 4}}%
+\put(219,125){\makebox(0,0){\scriptsize 4}}%
+\put(227,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(297,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(307,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,120){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(347,120){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,120){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(282,179){\makebox(0,0){\scriptsize 5}}%
+\put(219,115){\makebox(0,0){\scriptsize 5}}%
+\put(227,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(307,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(317,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,110){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(357,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,110){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,110){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(292,179){\makebox(0,0){\scriptsize 8}}%
+\put(219,105){\makebox(0,0){\scriptsize 8}}%
+\put(227,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(297,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(307,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,100){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(347,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,100){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(367,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,100){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(302,179){\makebox(0,0){\scriptsize 9}}%
+\put(219,95){\makebox(0,0){\scriptsize 9}}%
+\put(227,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(317,90){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,90){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(357,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,90){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(312,179){\makebox(0,0){\scriptsize 12}}%
+\put(219,85){\makebox(0,0){\scriptsize 12}}%
+\put(227,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(297,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(307,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,80){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,80){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(367,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,80){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(322,179){\makebox(0,0){\scriptsize 13}}%
+\put(219,75){\makebox(0,0){\scriptsize 13}}%
+\put(227,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(307,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(317,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(327,70){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(337,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(357,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,70){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(377,70){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(332,179){\makebox(0,0){\scriptsize 11}}%
+\put(219,65){\makebox(0,0){\scriptsize 11}}%
+\put(227,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(237,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(247,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(257,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(267,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(277,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(287,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(297,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(307,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(317,60){\color{pale}\rule{9.4bp}{9.4bp}}%
+\put(327,60){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(337,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(347,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(357,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(367,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(377,60){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(342,179){\makebox(0,0){\scriptsize 6}}%
+\put(219,55){\makebox(0,0){\scriptsize 6}}%
+\put(227,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(327,50){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(337,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(357,50){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,50){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(377,50){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(352,179){\makebox(0,0){\scriptsize 10}}%
+\put(219,45){\makebox(0,0){\scriptsize 10}}%
+\put(227,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(257,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(277,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(317,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(327,40){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(337,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(357,40){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,40){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(377,40){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(362,179){\makebox(0,0){\scriptsize 14}}%
+\put(219,35){\makebox(0,0){\scriptsize 14}}%
+\put(227,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(237,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(267,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(297,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(317,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(327,30){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(337,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(347,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(357,30){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(367,30){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(377,30){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(372,179){\makebox(0,0){\scriptsize 7}}%
+\put(219,25){\makebox(0,0){\scriptsize 7}}%
+\put(227,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(247,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(287,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(297,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(327,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(337,20){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(347,20){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(357,20){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(367,20){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(377,20){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(382,179){\makebox(0,0){\scriptsize 15}}%
+\put(219,15){\makebox(0,0){\scriptsize 15}}%
+\put(227,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(237,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(247,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(257,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(267,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(287,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(297,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(307,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(317,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(327,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(337,10){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(347,10){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(357,10){\color{accent}\rule{9.4bp}{9.4bp}}%
+\put(367,10){\color{ink}\rule{9.4bp}{9.4bp}}%
+\put(377,10){\color{grid}\rule{9.4bp}{9.4bp}}%
+\put(277,191){\makebox(0,0){$A$}}%
+\put(396,120){\makebox(0,0){$A$}}%
+\put(332,191){\makebox(0,0){$B$}}%
+\put(396,65){\makebox(0,0){$B$}}%
+\put(326.35,10){\color{blue}\rule{0.7bp}{160bp}}%
+\put(227,69.35){\color{blue}\rule{160bp}{0.7bp}}%
+\put(352,191){\makebox(0,0){$C$}}%
+\put(396,45){\makebox(0,0){$C$}}%
+\put(336.35,10){\color{blue}\rule{0.7bp}{160bp}}%
+\put(227,59.35){\color{blue}\rule{160bp}{0.7bp}}%
+\put(377,191){\makebox(0,0){$D$}}%
+\put(396,20){\makebox(0,0){$D$}}%
+\put(366.35,10){\color{blue}\rule{0.7bp}{160bp}}%
+\put(227,29.35){\color{blue}\rule{160bp}{0.7bp}}%
+\end{picture}}
+\caption{Adjacency matrices of the two witnesses. Navy and red cells denote edges.
+In $\Hh$ the light blue blocks $AB,BA$ are empty and the red blocks
+$CD,DC$ are complete. The row and column labels retain the original
+vertex numbers.}\label{matrices}
+\end{figure}
 In each case the matrix is symmetric with zero diagonal. For $\G$ and
 $\Hh$ respectively the following permutations reverse adjacency on all
 $\binom{16}{2}=120$ pairs, as can be checked from the rows.
@@ -98,7 +786,7 @@ consider the $4{,}368$ five-element subsets $S$ in each graph. In every
 case some vertex of $S$ has degree different from two in the induced
 subgraph. A simple 2-regular graph on five vertices must be a five-cycle.
 
-\subsection{Why the first graph rules out both conjectures}
+\subsection{Excluding both partitions in \texorpdfstring{$\G$}{G16}}
 The following two tests reduce the partition search on $\G$ to
 subsets. For each nonempty proper subset $X$ put $Y=V\setminus X$.
 \begin{enumerate}
@@ -120,10 +808,8 @@ until the set stops growing. The side is connected exactly when the
 result fills it. Thus $\G$ has neither partition, which also excludes
 every partition satisfying Wang's additional condition.
 
-\newpage
-\subsection{Why the second graph separates the two conjectures}
-The graph $\Hh$ has a skew partition. The following choice makes $AB$
-empty of edges and $CD$ complete.
+\subsection{A skew partition in \texorpdfstring{$\Hh$}{H16}}\label{second}
+The partition in Figure~\ref{matrices} has parts
 \[
  A=\{0,1,2,3,4,5,8,9,12,13\},\quad B=\{11\},\quad
  C=\{6,10,14\},\quad D=\{7,15\}.
@@ -162,7 +848,7 @@ each resulting assignment misses a label or violates at least one
 required pair for each of the two partition types. Hence $\Hh$ refutes
 Wang's conjecture.
 
-\section{Reduction to finite cases}
+\section{Reduction to finite cases}\label{reduction}
 An odd power of a complementing permutation still reverses adjacency,
 so it cannot fix an unordered pair. This excludes two fixed points,
 a nontrivial odd cycle (raise to its length), and a cycle of twice an
@@ -185,7 +871,7 @@ exchange the complete and empty pairs, and for a rectangle one
 can interchange $V_2$ and $V_3$. This would fail to distinguish
 the two panels of Figure~1.10 in \cite{w}.
 
-\newpage
+
 \section{Certificates for minimality and uniqueness}
 Relabel each cycle consecutively. In each four-cycle choose the first
 pair to be an edge. Reversing the permutation globally and starting
@@ -227,14 +913,7 @@ Total & & 116,048 & 33,480 & 1,326 & 96\\
 A leaf can cover many completions. All 96 leaves compatible with a
 counterexample to Trotignon give the same isomorphism class. This proves the uniqueness assertion for Trotignon.
 
-\paragraph{Related work.}
-Cao, Chen and Wang \cite{ccw} prove the split-graph case. They also
-discuss the distinction between ordinary and preserved partitions,
-citing their 2023 manuscript \emph{On Trotignon's conjecture on
-self-complementary graphs} in reference~2. That manuscript was
-unavailable for comparison. We make no claim of priority.
-
-\paragraph{Checking coverage.}
+\subsubsection*{Checking coverage.}
 A direct implementation can maintain two disjoint sets of forced
 edges and forced nonedges. At a fork, insert the chosen pair and all
 its successive images, alternating sets. Reject a branch only if the
@@ -242,13 +921,13 @@ sets intersect. For a cycle witness check the five edges and all five
 chords. For a partition check every prescribed pair. For a proposed
 isomorphism check all 120 pairs against the rows of $\G$.
 
-\newpage
-\section{The 443 classes for Wang's conjecture}
+
+\section{The 443 classes for Wang's conjecture}\label{classes}
 We now classify the failures of the additional symmetry condition.
 The objects counted are graphs up to isomorphism. A choice of
 complementing permutation is auxiliary throughout.
 
-\paragraph{Coverage.}
+\subsubsection*{Coverage.}
 Use the same seven normalized cases at order 16. At a partition
 leaf supply an action on the four labels and check that the chosen
 complementing permutation induces it. The resulting trees have
@@ -258,7 +937,7 @@ of the remaining 36,016 leaves gives an explicit isomorphism to
 an entry of a table of 443 graphs. Thus every counterexample is
 represented. To establish equality we check the entries separately.
 
-\paragraph{Distinguishing the entries.}
+\subsubsection*{Distinguishing the entries.}
 Write $d_j$ for the degree of vertex $j$, $c_{ij}$ for the number
 of common neighbors of $i,j$, and $e_{ij}$ for the adjacency bit.
 Associate to each vertex a number $b_i$ and to the graph a score $S$,
@@ -275,9 +954,9 @@ image with equal $b_i$ and the correct adjacencies to the earlier
 images. Every isomorphism would survive these tests, yet no branch
 reaches a full bijection.
 
-\paragraph{Testing every complementing permutation.}
+\subsubsection*{Testing every complementing permutation.}
 Each table entry is $C_5$-free and admits the permutation $t$ of
-Section 2. Entry 48 is isomorphic to $\G$, so it has no ordinary
+Section~\ref{witness}. Entry 48 is isomorphic to $\G$, so it has no ordinary
 partition of either type. For every other entry we run the same
 partial-bijection search from the graph to itself. If $f$ is any
 complementing permutation, $t^{-1}f$ is an automorphism. Thus $f=ta$
@@ -285,7 +964,7 @@ for some automorphism $a$ reached by the search.
 
 At each complete branch a checked relabeling $u$ satisfies
 $(ta)u=ut$. In the new coordinates we test all 6,144 choices of
-label action and seeds from Section 2.2. We perform the tests in
+label action and seeds from Section~\ref{second}. We perform the tests in
 parallel across graphs by representing each adjacency requirement by
 the set of table positions satisfying it in the corresponding
 coordinates. For each surjective candidate and each partition type,
@@ -298,16 +977,10 @@ This proves Theorem~\ref{thm}. Exactly 442 minimum counterexamples to
 Wang, up to isomorphism, admit an ordinary partition of one of the
 two types. The only exception is the class of $\G$.
 
-\newpage
+
 \section{Common counterexamples at every admissible order}\label{family}
 
-\begin{theorem}\label{spectrum}
-For each conjecture the positive counterexample orders are exactly
-the multiples of four at least 16. At each such order a single graph
-refutes both conjectures.
-\end{theorem}
-
-Section~3 and Theorem~\ref{thm} give necessity. For sufficiency write
+Section~\ref{reduction} and Theorem~\ref{thm} give necessity. For sufficiency write
 $n=8m$ or $8m+4$, where $m\ge2$. We give a construction and a finite
 certificate for all values of the parameter.
 
@@ -365,7 +1038,7 @@ The formal proof checks the complementing permutation on that table.
 \subsection{Checking all column counts by induction}
 Use a separate test for each of the three forbidden structures. For
 a partition, assign each vertex one of four labels. Require all four
-and constrain pairs by the table in Section~1. For an induced cycle,
+and constrain pairs by the partition rules in Section~\ref{intro}. For an induced cycle,
 give five vertices distinct labels in cyclic order and skip all
 others. The pair rule forbids repeated cycle labels and requires an
 edge exactly for cyclic neighbors. Skipped vertices impose no
@@ -397,7 +1070,7 @@ appropriate next column. If it is interior, copy each distant field
 to the corresponding next and distant fields. In either case keep
 the fields of the extra vertices. Unused fields can be discarded.
 
-\paragraph{The finite check.}
+\subsubsection*{The finite check.}
 At each position keep a list of states. A state covers another when
 its seen set and every permission set contain the corresponding sets
 of the other. The checker verifies the initial state, then verifies
@@ -421,7 +1094,7 @@ The certificates supply the lists and indices of covering states.
 Lean checks each inclusion and each mask against the pair rules.
 The generator may discard any state covered by a retained state.
 
-\paragraph{Why the check suffices.}
+\subsubsection*{Why the check suffices.}
 Fix a hypothetical legal assignment using all required labels.
 Induct along the actual word of columns. At each position some
 listed state includes all labels already seen and permits every
@@ -434,28 +1107,8 @@ the terminal check. This excludes all three structures for every
 $m\ge2$ and proves Theorem~\ref{spectrum}. Distinct orders give
 pairwise nonisomorphic common counterexamples.
 
-\section{How many graphs does the symmetry condition exclude?}\label{growth}
-For $4\mid n$, let $T_n$ and $W_n$ count the isomorphism classes of
-counterexamples to Trotignon and Wang, respectively. Each Trotignon
-counterexample is a Wang counterexample, so
-$D_n=W_n-T_n$ counts precisely those classes admitting an ordinary
-partition of the required type but no preserved one. No choice of
-labels, partition or complementing permutation is part of a class.
-
-\begin{theorem}\label{gap}
-We have $D_{16}=442$. For every $k\geq4$, writing
-$a=\lfloor(k-3)/2\rfloor$, we have
-\[
- D_{4k}\geq\binom{k-1}{3},\qquad D_{4k}(4k)!\geq 2^{a^2}.
-\]
-For every multiple of four $n\geq4096$,
-\[
-  2^{\lceil n^2/128\rceil}\leq D_n\leq 2^{n^2}.
-\]
-Consequently $\log_2 D_n=\Theta(n^2)$ along multiples of four.
-\end{theorem}
-
-The starting point is $\Hh$ from Section~2.2. Its four orbits under
+\section{Growth of the difference \texorpdfstring{$W_n-T_n$}{W(n) minus T(n)}}\label{growth}
+The starting point is $\Hh$ from Section~\ref{second}. Its four orbits under
 $t$ will let us vary first the sizes of groups and then their
 internal edges. The main issue is whether any such change can create
 a preserved partition, possibly one that splits a group.
@@ -477,7 +1130,7 @@ Say that $z$ distinguishes $i,j$ if it differs from both and is
 adjacent to just one of them. In $\Hh$, starting from any two distinct
 indices and adjoining all indices distinguishing two already present,
 two rounds suffice to obtain all sixteen. This small check can be
-reproduced from the rows in Section~2. For each initial pair $i,j$,
+reproduced from the rows in Section~\ref{witness}. For each initial pair $i,j$,
 form $S=\{i,j\}\cup\{z:z\text{ distinguishes }i,j\}$. For each
 $z\notin S$ check that it distinguishes $i$ and some $u\in S$.
 
@@ -593,7 +1246,7 @@ The factorial estimate gives the stronger one-sided bound
 $\log_2 D_n\geq n^2/64-O(n\log n)$. Our results leave open the
 leading constant and whether $T_n/W_n$ tends to zero.
 
-\subsection{Computational observations at order 16}
+\section{Supplementary computations at order 16}
 We report two additional calculations separately from the Lean
 theorems. A direct search found a skew partition in each of the
 442 classes other than $\G$. We also tested whether each graph is
@@ -614,8 +1267,6 @@ cannot extend this observation to an exponential family of Berge
 graphs. Every substitution contains $\Hh$, which has the induced
 seven-cycle $(1,0,2,4,9,12,14)$.
 
-
-\small
 \section*{Reproducibility}
 The \href{https://github.com/ethduke/settled-conjectures/tree/v1.9.0/trotignon-1308.6139}{proof directory}
 in the archived release \cite{archive} includes the classifications,
@@ -639,30 +1290,47 @@ File & Declaration\\
 \bottomrule
 \end{tabular}
 \end{center}
-Use Lean 4.33.1 and Mathlib at the following revision.
+Use Lean~4.33.1 and Mathlib at the following revision.
 \begin{center}
 \texttt{0df444a360eaa60ab8c11dca51a86af692955474}
 \end{center}
 The proof directory contains the build order and commands. Lean
-checks both certificate soundness and the concrete data. The axiom
-reports for the main declarations list only \texttt{propext},
+checks both certificate soundness and the concrete data. The 62 axiom
+reports list only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}. No assumption about
 the correctness of the search programs enters these proofs.
 
-The script \texttt{check\_all.sh} checks 63 project modules and two
-audit modules. A clean build on a temporary RunPod CPU worker passed
-all 65. The optional \texttt{review/replay.sh} runs the computational
-tests, including the Berge and skew partition searches.
-The adjacency tables in Section 2 specify both examples completely.
+\subsection*{Independent kernel checks}
+The build of release v1.9.0 completed all 63 project modules and both
+audit modules. 
+We exported the eleven declarations in the table together with five
+audit declarations linking the counts and bounds to their definitions.
+The resulting dependency closure contained $28{,}205$ declarations.
+Nanoda in strict mode and con-leche with \texttt{--verified} each
+accepted the same export. The
+\href{https://github.com/ethduke/settled-conjectures/tree/37b46c64cba3e9b2ffa3d7744ac0040186a31b7c/trotignon-1308.6139/review/kernels}{verification record}
+provides the source hashes, build logs, export digest and checker versions.
+These checks concern the formal statements. Independent human review
+of their correspondence to the original conjectures remains pending.
+
+\subsection*{Computational replay}
+Run \texttt{check\_all.sh} for the Lean build and
+\texttt{review/replay.sh} for the supplementary computations.
+The accompanying \texttt{check\_examples.py} reads the adjacency rows
+directly from this manuscript's source and checks both witnesses.
 The proof directory also supplies \texttt{check\_wang.py} for the smaller orders
 and two independent replays, \texttt{check\_order16.py} for Trotignon
 and \texttt{check\_count.py} for Wang. The file \texttt{wang16.g6}
 lists all 443 graphs in the same order as the formalization.
 
-\paragraph{Research contributions and AI disclosure.}
-The author selected the research questions and directed the investigation. Claude produced the initial counterexample proof. GPT-6.3 Astra developed the general construction, minimality proofs, classification of minimum counterexamples, certificate generators and earlier manuscript draft. OpenAI Codex developed the counting arguments and their formal proofs and revised this manuscript. Three AI reviewers from the same model family tested the definitions, classification and constructions using separate calculations.
-
-Lean 4 mechanically verified the formalized mathematical results. Independent human review of the correspondence between the formal statements and the original conjectures remains pending.
+\subsection*{Author contributions and AI assistance}
+The author selected the questions and directed the research.
+Claude Opus 5.5 produced the initial counterexample proof.
+GPT-6.3 Astra developed the general construction, minimality proofs,
+classification, certificate generators and an earlier draft.
+OpenAI Codex developed the counting arguments and their formal proofs,
+prepared figures and revised the text. Three AI reviewers from the
+same model family separately tested the definitions and constructions.
 
 \begin{thebibliography}{9}
 \bibitem{ccw}
@@ -684,7 +1352,7 @@ The strong perfect graph theorem.
 \href{https://arxiv.org/abs/math/0212070}{arXiv:math/0212070}.
 \bibitem{archive}
 ethduke. \emph{Settled conjectures}, v1.9.0.
-\href{https://github.com/ethduke/settled-conjectures/releases/tag/v1.9.0}{Software release on GitHub}.\\
+\href{https://github.com/ethduke/settled-conjectures/releases/tag/v1.9.0}{Software release on GitHub}.
 Zenodo collection \href{https://doi.org/10.5281/zenodo.25024813}{doi:10.5281/zenodo.25024813}.
 \end{thebibliography}
 \end{document}

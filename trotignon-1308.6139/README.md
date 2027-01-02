@@ -6,7 +6,11 @@ $$
 \log_2 D(n)=\Theta(n^2)\quad (4\mid n,\ n\to\infty).
 $$
 
-See the [paper](paper/trotignon-wang.pdf) ([TeX](paper/main.tex)), [cubic bound](STRICT_GAP.md), [exponential bound](EXPONENTIAL_GAP.md), [Lean theorem](ExpGrowth.lean#L86) and [audit](review/README.md). For $4\mid n$ and $n\ge4096$ the explicit bounds are $2^{\lceil n^2/128\rceil}\le D(n)\le 2^{n^2}$.
+See the [paper, version 3](paper/trotignon-wang.pdf) ([TeX](paper/main.tex)), [cubic bound](STRICT_GAP.md), [exponential bound](EXPONENTIAL_GAP.md), [Lean theorem](ExpGrowth.lean#L86) and [audit](review/README.md). For $4\mid n$ and $n\ge4096$ the explicit bounds are $2^{\lceil n^2/128\rceil}\le D(n)\le 2^{n^2}$.
+
+[![Partition rules and adjacency matrices for the two minimum witnesses](poster/preview.png)](poster/poster.pdf)
+
+[A1 poster](poster/poster.pdf) · [Poster source](poster/poster.tex) · [Witness checker](paper/check_examples.py)
 
 **Both conjectures fail at precisely 16, 20, 24, 28, … vertices.** At every such order the same graph refutes both. The [proof guide](ALL_ORDERS.md) describes the construction and the [three theorems](AllOrders.lean#L52). Run `lake env bash /path/to/check_orders.sh` with the pinned Mathlib to verify these results separately from the classification below.
 
