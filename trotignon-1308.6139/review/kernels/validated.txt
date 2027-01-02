@@ -1,0 +1,5 @@
+Release manifest, 65 compiled modules, 62 axiom reports OK
+11 paper theorems and 5 audit theorems present. Only standard axioms.
+nano exit 0, hashes confirmed, elapsed seconds 1164
+leche exit 0, hashes confirmed, elapsed seconds 1363
+con-leche accepted 28205 declarations. These are saved records.

@@ -1,0 +1,68 @@
+Figure 4: 40320 permutations, 4 antimorphisms, 4 preserve (a), 0 preserve (b).
+Split order 12: a preserved diamond exists. No common partition for three antimorphisms.
+C5-free order 12: the specified 12-cycle preserves no suitable partition. Its cube preserves a diamond.
+Positive controls passed for preserved partitions, C5, C7 and complement of C7
+All 443 matrices match Graph6, CSV, and the packed Lean data
+All pairs nonisomorphic. Pairs requiring exact VF2++ after invariants: 12
+No preserved partition in 443 graphs across 1064 complementing permutations
+Unique class with no ordinary partition: [48] isomorphic to G16
+Shortest odd hole lengths (0 means absent): Counter({0: 399, 7: 44})
+Berge count: 399
+Candidate 2: (2, 0, 0, 80, 4, 0)
+All-orders family 16 (8, 7, 7, 0, 0, 0)
+All-orders family 20 (2, 7, 7, 0, 0, 0)
+All-orders family 24 (12, 9, 9, 0, 0, 0)
+Both matrices at orders 20 and 24: H16 [(32, 7, 7, 968, 0, 0), (32, 7, 7, 968, 0, 0), (2592, 7, 7, 6064, 0, 0), (32, 7, 7, 6064, 0, 0)]
+Both matrices at orders 20 and 24: Berge 2 [(32, 0, 0, 280, 4, 0), (32, 0, 0, 248, 4, 0), (2592, 0, 0, 992, 4, 0), (32, 0, 0, 904, 4, 0)]
+All direct cut checks passed
+Catalog class count 443 distinct signatures 431
+4/ patterns 4 final candidates 2 C5-free 2 without standard symmetry 0 matched classes 0
+8/ patterns 4 final candidates 16 C5-free 16 without standard symmetry 0 matched classes 0
+4/4/ patterns 20 final candidates 48 C5-free 42 without standard symmetry 0 matched classes 0
+12/ patterns 16 final candidates 64 C5-free 32 without standard symmetry 0 matched classes 0
+8/4/ patterns 20 final candidates 1024 C5-free 608 without standard symmetry 0 matched classes 0
+4/4/4/ patterns 100 final candidates 14336 C5-free 5040 without standard symmetry 0 matched classes 0
+16/ patterns 4 final candidates 256 C5-free 72 without standard symmetry 0 matched classes 0
+12/4/ patterns 66 final candidates 2048 C5-free 1232 without standard symmetry 0 matched classes 0
+8/8/ patterns 20 final candidates 65536 C5-free 11168 without standard symmetry 64 matched classes 1
+8/4/4/ patterns 100 final candidates 622592 C5-free 200320 without standard symmetry 0 matched classes 0
+4/4/4/4/ patterns 448 final candidates 25739264 C5-free 2461376 without standard symmetry 62592 matched classes 443
+Controls passed on preserved split graph and odd holes and antiholes of orders 5, 7 and 11.
+No unconstrained partition at 48
+Checked classes 443 antiactions with no valid preserved partition 1064
+Unconstrained ordinary partition, skew preferred: absent 1, skew 442, only rectangle 0
+Smallest size of induced subgraph with chi > omega (0 if perfect): 0 count 399
+Smallest size of induced subgraph with chi > omega (0 if perfect): 7 count 44
+1 0 []
+3 12 [('D', (2, 3, 0, 1), [2, 0, 3, 0, 2, 1, 2, 0, 3, 0, 2, 1])]
+antimorphisms 12
+G16 to index 48 [0, 7, 11, 12, 2, 5, 9, 14, 1, 13, 10, 4, 3, 15, 8, 6]
+Graph6, CSV, packed catalog and prior computational checks agree for all 443 rows.
+Induced nonempty subgraphs checked 29032005
+Tested 17496 signature/action combinations
+(('diamond',), ()) 12
+(('diamond',), ('diamond',)) 36
+(('diamond', 'rectangle'), ('diamond', 'rectangle')) 24
+((), ()) 48
+(('rectangle',), ('rectangle',)) 24
+1204116 pair comparisons of table, cyclic description and complementing maps OK
+H16 prime; both complementing permutations checked; domain solutions (kind, full) Counter({(0, False): 1304, (1, False): 664})
+2 prime; both complementing permutations checked; domain solutions (kind, full) Counter({(0, False): 1304, (1, False): 664})
+5 prime; both complementing permutations checked; domain solutions (kind, full) Counter({(0, False): 1304, (1, False): 664})
+m 2 distinct transitions so far 20
+m 3 distinct transitions so far 36
+m 4 distinct transitions so far 52
+m 5 distinct transitions so far 61
+m 6 distinct transitions so far 62
+m 7 distinct transitions so far 62
+m 8 distinct transitions so far 62
+type 0 entries 5106 legal transitions 25356 all covered
+type 1 entries 2213 legal transitions 7548 all covered
+type 2 entries 9863 legal transitions 39307 all covered
+H16 shortest odd holes in graph and complement [[1, 0, 2, 4, 9, 12, 14], [3, 0, 13, 15, 8, 7, 1]]
+H16 ordinary skew split [[{1, 7, 11, 12, 14, 15}, {2, 4}], [{0, 3, 5, 6, 9, 10, 13}, {8}]]
+2 shortest odd holes in graph and complement [None, None]
+2 ordinary skew split [[{0, 1, 6, 10, 11, 14, 15}, {9, 13}], [{2, 4, 5, 7, 8, 12}, {3}]]
+5 shortest odd holes in graph and complement [None, None]
+5 ordinary skew split [[{3, 4, 5, 10, 11, 14, 15}, {8, 12}], [{0}, {1, 2, 6, 7, 9, 13}]]
+Explicit matrix collision at order 28, handled by the factorial bound

@@ -4,6 +4,8 @@ A clean build on a temporary RunPod CPU worker compiled **65 of 65 modules** on 
 
 The [source manifest](SOURCES.sha256) identifies the exact inputs. [Module hashes](modules.csv) include the outputs from this Linux build. The [build log](build.log) contains interleaved progress lines from parallel jobs. See the [axiom reports](axioms.txt), [cross-check of the quotients](../Audit.lean) and [finite seed tests](../SeedAudit.lean).
 
+The [independent kernel report](kernels/README.md) documents a later build and replay of the published theorem statements with Nanoda and con-leche.
+
 ## Reproduce
 
 Run the first command from a Lake project using the pinned Mathlib version. The parallel builder uses up to nine processes. On a smaller machine, reduce both worker limits of 9 in [build.py](build.py). The second command needs Python 3.10+, NetworkX 3.5 and a C++17 compiler. Each script prints its temporary directory.

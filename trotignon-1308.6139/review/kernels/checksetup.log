@@ -1,0 +1,9 @@
+lean.tar.zst: OK
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+✔ [2/6] Built Export (2.3s)
+✔ [3/6] Built Main (1.4s)
+✔ [4/6] Built Main:c.o (153ms)
+✔ [5/6] Built Export:c.o (1.0s)
+✔ [6/6] Built lean4export:exe (1.2s)
+Build completed successfully (6 jobs).
+OK

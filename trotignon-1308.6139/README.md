@@ -146,6 +146,14 @@ Each representative is self-complementary and has no induced five-cycle. To excl
 
 Combining this with Trotignon's classification, exactly 442 of Wang's 443 classes admit an ordinary rectangle or diamond, yet none of those partitions can be preserved by a complementing permutation. G16 is the sole class that has neither ordinary partition.
 
+## Langlands-style independent proof checks
+
+On 2 January 2027, **Nanoda and con-leche both accepted the same 28,205-declaration export** from [v1.9.0](https://github.com/ethduke/settled-conjectures/tree/v1.9.0/trotignon-1308.6139). The export covers the [11 theorems listed in the paper](review/kernels/paper.txt) and five statements from [Audit.lean](Audit.lean), including the counts at order 16 and the explicit growth bounds.
+
+The clean build compiled all 65 modules. The exported proofs use only `propext`, `Classical.choice` and `Quot.sound`. The checks apply to the stated interpretation of Wang’s condition, under which some isomorphism to the complement may permute the four parts.
+
+See the [verification report and replay instructions](review/kernels/README.md). To validate the saved logs and hashes without rebuilding Lean, run `python3 -IS review/kernels/validate.py` from this directory.
+
 ## Reproduce
 
 For a full build of all 65 graph modules, including [Audit.lean](Audit.lean) and [SeedAudit.lean](SeedAudit.lean), run `lake env bash /path/to/check_all.sh` in the pinned Mathlib environment. The [review directory](review/README.md) contains the source hashes, build reports and separate computational checks. The commands below cover just the earlier finite classification.

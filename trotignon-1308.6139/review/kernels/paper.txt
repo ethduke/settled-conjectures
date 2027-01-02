@@ -1,0 +1,11 @@
+Trotignon.unique_minimum
+Wang.two_minimum624
+Wang.exact_minimum624
+Wang.enumerate624
+Orders.joint_all_orders
+Trotignon.counterexample_order_iff
+Wang.counterexample_order624_iff
+Gap.cubic_bound
+Growth.factorial_bound
+Growth.explicit_bounds
+Growth.log_gap_theta

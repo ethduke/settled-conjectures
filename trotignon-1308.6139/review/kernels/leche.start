@@ -1,0 +1,7 @@
+Sat Jan  2 06:05:37 UTC 2027
+1798869937
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+con-leche --verified --jobs=2 --progress=60s proof.ndjson
+4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06  /root/bin/con-leche
+ea9821e5160aec1bca572c12decaecf4c4521e7a1f7d5fd1ea58f7fcab415fd6  proof.ndjson
+1a949edf85b6faefb4e9fdbdbb982b0b234c3ed415cf94e195959e5fef7a5aa4  proof.json

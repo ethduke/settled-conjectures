@@ -92,7 +92,7 @@ All files are in [cayleypy-2603.22195](cayleypy-2603.22195).
 | Trotignon and Wang, all orders | A common counterexample exists at every multiple of four from 16. These are exactly the counterexample orders for each conjecture. | [AllOrders.lean](trotignon-1308.6139/AllOrders.lean#L52) · [Proof guide](trotignon-1308.6139/ALL_ORDERS.md) |
 | Difference between Wang and Trotignon counts | The gap is 442 at order 16 and positive at every subsequent multiple of four. Its base-two logarithm grows quadratically. | [ExpGrowth.lean](trotignon-1308.6139/ExpGrowth.lean#L86) · [Paper](trotignon-1308.6139/paper/trotignon-wang.pdf) |
 
-[Wang’s definition](trotignon-1308.6139/README.md#wangs-conjecture-624) and the [clean build and review](trotignon-1308.6139/review/README.md) explain the scope of the counts.
+[Wang’s definition](trotignon-1308.6139/README.md#wangs-conjecture-624) and the [clean build and review](trotignon-1308.6139/review/README.md) explain the scope of the counts. In a separate [Langlands-style verification](trotignon-1308.6139/review/kernels/README.md), Nanoda and con-leche accepted the same 28,205-declaration proof export covering the 11 theorems listed in the paper and five audit statements.
 
 ### Mostar index
 

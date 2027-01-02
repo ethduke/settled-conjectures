@@ -1,0 +1,32 @@
+con-leche: reading proof.ndjson
+con-leche: parse done: 28205 fold records — the file's 28205, 0 built-in prelude records synthesised t=6.4s (parse 6.4s)
+con-leche: checking: 28205 declarations on 2 workers t=6.4s
+con-leche: check 8185 (29%) t=79.7s busy=1/2, oldest theorem Trotignon.Minimality.checked_s8_4._proof_1_1 (#8185) 19.481s
+con-leche: check 8222 (29%) t=140.5s busy=1/2, oldest theorem Trotignon.Minimality.checked_mixed._proof_1_1 (#8222) 50.812s
+con-leche: check 8821 (31%) t=201.6s busy=1/2
+con-leche: check 9247 (32%) t=262.4s busy=1/2
+con-leche: check 9689 (34%) t=323.7s busy=1/2
+con-leche: check 11602 (41%) t=383.7s busy=1/2
+con-leche: check 12218 (43%) t=443.9s busy=1/2
+con-leche: check 12842 (45%) t=504.0s busy=1/2
+con-leche: check 13473 (47%) t=566.4s busy=1/2
+con-leche: check 14329 (50%) t=626.6s busy=1/2
+con-leche: check 14554 (51%) t=686.9s busy=1/2
+con-leche: check 14742 (52%) t=747.3s busy=1/2
+con-leche: check 14984 (53%) t=807.6s busy=1/2
+con-leche: check 15134 (53%) t=867.8s busy=1/2
+con-leche: check 15734 (55%) t=928.5s busy=1/2
+con-leche: check 15999 (56%) t=988.7s busy=1/2
+con-leche: check 16220 (57%) t=1048.9s busy=1/2
+con-leche: check 16890 (59%) t=1109.1s busy=1/2
+con-leche: check 17153 (60%) t=1171.6s busy=1/2
+con-leche: check 17432 (61%) t=1233.6s busy=1/2
+con-leche: check 17655 (62%) t=1294.6s busy=1/2
+con-leche: check 19571 (69%) t=1356.3s busy=1/2
+con-leche: check done: 28205 declarations t=1362.1s (check 1355.7s)
+con-leche: done: parse 6.4s, check 1355.7s, 2 workers t=1362.1s
+con-leche: stats: phases: parse 6.4s (index 0.0s), check 1355.7s
+con-leche: stats: check pool: 1355.708s wall, 2 workers, 28205 records, busy 2711.318s (99.9%); tail 0.017s after the last start, 2 busy then, 0.004s worker-time in it (11.9%)
+con-leche: stats: slowest checks: 72.231s theorem Trotignon.skew_check._proof_1_1 (#2604); 60.298s theorem Trotignon.Minimality.checked_s4_4_4._proof_1_1 (#8219); 54.161s theorem Trotignon.Minimality.checked_mixed._proof_1_1 (#8222); 40.490s theorem Trotignon.sym_check._proof_1_1 (#2687); 29.471s theorem Trotignon.Minimality.checked_s8_4._proof_1_1 (#8185)
+con-leche: stats: peak RSS 7.72 GiB
+con-leche: accepted 28205 declarations (--verified)
